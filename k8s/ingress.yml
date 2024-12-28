@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dramatica-analysis-ingress
+  namespace: text-analysis
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  rules:
+    - host: api.dramatica-analysis.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dramatica-analysis-service
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - api.dramatica-analysis.com
+      secretName: dramatica-tls-secret 

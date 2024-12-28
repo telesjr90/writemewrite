@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dramatica-analysis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dramatica-analysis
+  template:
+    metadata:
+      labels:
+        app: dramatica-analysis
+    spec:
+      containers:
+        - name: api
+          image: dramatica-analysis:latest
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 3000
+          envFrom:
+            - configMapRef:
+                name: dramatica-config
+            - secretRef:
+                name: dramatica-secrets 
