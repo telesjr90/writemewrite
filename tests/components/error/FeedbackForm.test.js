@@ -1,7 +1,8 @@
+import { fireEvent, render, screen, waitFor } from '../../../src/__tests__/utils/test-utils';
 "use strict";
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+;
 import { FeedbackForm } from '../../../components/error/FeedbackForm';
 
 describe('FeedbackForm', () => {

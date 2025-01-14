@@ -1,7 +1,8 @@
+import { render, screen } from '../src/__tests__/utils/test-utils';
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+;
 
 describe('Test Setup', () => {
     it('has access to testing-library matchers', () => {

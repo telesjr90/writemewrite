@@ -1,270 +1,154 @@
-export interface CharacterTrait {
-    name: string;
-    confidence: number;
-    evidence: Array<{
-        text: string;
-        position: number;
-    }>;
+import { TextAnalysisMetrics } from './text-analysis';
+
+// Core Analysis Types
+export enum AnalysisStatus {
+  IDLE = 'idle',
+  ANALYZING = 'analyzing',
+  COMPLETE = 'complete',
+  ERROR = 'error'
 }
 
-export interface Relationship {
-    character1: string;
-    character2: string;
-    type: string;
-    strength: number;
-    dynamics: Array<{
-        type: string;
-        description: string;
-        evidence: string;
-    }>;
+export type AnalysisStage = 'initial' | 'standard' | 'deep';
+export type AnalysisPriority = 'high' | 'medium' | 'low';
+
+export interface AnalysisFeature {
+  id: string;
+  name: string;
+  stage: AnalysisStage;
+  priority: AnalysisPriority;
+  timeout: number;
+  dependencies?: string[];
 }
 
-export interface EmotionArc {
-    emotion: string;
-    intensity: number;
-    startPosition: number;
-    endPosition: number;
-    context: string;
-    modifiers: string[];
+export interface StageTimeouts {
+  initial: number;
+  standard: number;
+  deep: number;
 }
 
-export interface DetectedCharacter {
-    name: string;
-    occurrences: string[];
-    type?: string;
-    traits?: string[];
-    relationships?: Map<string, string>;
-    emotionalArcs?: Array<{
-        type: string;
-        strength: number;
-    }>;
+// Analysis Results
+export interface BaseAnalysisResult {
+  id: string;
+  type: string;
+  status: AnalysisStatus;
+  createdAt: string;
+  updatedAt: string;
 }
 
-export interface EmotionAnalysis {
-    dominantEmotions: Array<{
-        emotion: string;
-        intensity: number;
-        context: string;
-        position: number;
-        modifiers: string[];
-    }>;
-    emotionalRange: {
-        min: number;
-        max: number;
-        average: number;
-    };
-    patterns: Array<{
-        emotion: string;
-        frequency: number;
-        contexts: string[];
-        averageIntensity: number;
-    }>;
-    emotionalIntensity: number;
+export interface AnalysisResult extends BaseAnalysisResult {
+  metrics: TextAnalysisMetrics;
+  story: {
+    structure: StoryStructure[];
+    themes: Theme[];
+    characters: Character[];
+  };
+  connections: {
+    relationships: CharacterRelationship[];
+    arcs: CharacterArc[];
+  };
+  style: StyleAnalysis;
 }
 
-export interface TensionPoint {
-    position: number;
-    level: number;
-    cause: string;
-    resolution?: string;
-    context: string;
+// Story Structure Types
+export interface StoryStructure {
+  id: string;
+  title: string;
+  acts: Act[];
+  createdAt: string;
 }
 
-export interface SceneContext {
-    characters: string[];
-    location: string;
-    timeframe: string;
-    emotionalTone: string;
+export interface Act {
+  name: string;
+  scenes: Scene[];
 }
 
-export interface SceneStructure {
-    start: number;
-    end: number;
-    content: string;
+export interface Scene {
+  name: string;
+  description: string;
+  characters: string[];
+  tension: number;
+  wordCount: number;
 }
 
-export interface AnalyzedScene {
-    index: number;
-    content: string;
-    startPosition: number;
-    endPosition: number;
-    wordCount: number;
-    tensionPoints: TensionPoint[];
-    pacing: number;
-    dominantEmotion: string;
-    emotionalIntensity: number;
-    context: SceneContext;
+// Character Types
+export interface Character {
+  id: string;
+  name: string;
+  role: string;
+  traits: string[];
+  relationships: CharacterRelationship[];
+  arc: CharacterArc;
 }
 
-export interface SceneAnalysis {
-    sceneCount: number;
-    scenes: AnalyzedScene[];
-    averageSceneLength: number;
-    pacingVariability: number;
-    tensionArc: TensionPoint[];
-    emotionalProgression: Array<{
-        position: number;
-        emotion: string;
-        intensity: number;
-    }>;
+export interface CharacterRelationship {
+  characterId: string;
+  type: string;
+  strength: number;
 }
 
-export interface ThemePattern {
-    name: string;
-    patterns: RegExp[];
-    relatedThemes: string[];
-    category: string;
-    contextModifiers?: RegExp[];
+export interface CharacterArc {
+  startingState: string;
+  endingState: string;
+  progression: ArcProgression[];
 }
 
+export interface ArcProgression {
+  chapter: number;
+  state: string;
+}
+
+// Theme Types
 export interface Theme {
-    name: string;
-    strength: number;
-    confidence: number;
-    category: string;
-    references: string[];
-    occurrences: Array<{
-        text: string;
-        position: number;
-        context: string;
+  id: string;
+  name: string;
+  description: string;
+  strength: number;
+  occurrences: ThemeOccurrence[];
+  relatedThemes: RelatedTheme[];
+}
+
+export interface ThemeOccurrence {
+  chapter: number;
+  strength: number;
+}
+
+export interface RelatedTheme {
+  themeId: string;
+  relationship: string;
+  strength: number;
+}
+
+// Style Analysis
+export interface StyleAnalysis {
+  tone: string;
+  voice: string;
+  pacing: number;
+  readability: {
+    score: number;
+    level: string;
+    suggestions: string[];
+  };
+  sentiment: {
+    overall: number;
+    variations: Array<{
+      section: string;
+      score: number;
     }>;
-    development: Array<{
-        position: number;
-        strength: number;
-        context: string;
-    }>;
-    relatedThemes: string[];
+  };
 }
 
-export interface ThemeAnalysis {
-    themes: Theme[];
-    themeCount: number;
-    dominantThemes: string[];
-    themeConnections: Map<string, string[]>;
-    themeDevelopment: Map<string, Array<{
-        position: number;
-        strength: number;
-    }>>;
-    themeCategories: { [key: string]: string[] };
-    themeClusters: Array<{
-        themes: string[];
-        strength: number;
-        context: string;
-    }>;
-    themePatterns: Array<{
-        type: string;
-        themes: string[];
-        evidence: string;
-    }>;
-}
-
-export interface TextAnalysis {
-    characters: DetectedCharacter[];
-    themes: Theme[];
-    relationships: Map<string, any>;
-    metadata: {
-        processedLength: number;
-        chunkCount: number;
-        processingTime: number;
-        timestamp: number;
-        version: string;
-    };
-}
-
-export interface AnalysisChunk {
-    text: string;
-    startIndex: number;
-    options: AnalysisOptions;
-}
-
-export interface AnalysisOptions {
-    chunkSize?: number;
-    includeTraits?: boolean;
-    includeRelationships?: boolean;
-    sensitivity?: number;
-    contextWindow?: number;
-}
-
+// Analysis Progress
 export interface AnalysisProgress {
-    processed: number;
-    total: number;
-    status: 'idle' | 'processing' | 'complete' | 'error';
+  stage: AnalysisStage;
+  progress: number;
+  status: AnalysisStatus;
+  currentFeature?: string;
+  error?: string;
 }
 
-export interface CharacterNode {
-    id: string;
-    name: string;
-    mentions: number;
-    firstMention: number;
-    confidence: number;
-}
-
-export interface RelationshipDynamics {
-    current: Array<{
-        type: string;
-        description: string;
-        evidence: string;
-    }>;
-    history: Array<{
-        timestamp: number;
-        type: string;
-        description: string;
-    }>;
-    tensions: Array<{
-        type: string;
-        description: string;
-        severity: number;
-    }>;
-}
-
-export interface RelationshipContext {
-    text: string;
-    position: number;
-    emotionalContext: EmotionAnalysis;
-    relationshipIndicators: string[];
-    interactionType: string;
-}
-
-export interface AnalysisResult {
-    throughlines: {
-        mainCharacter: string;
-        impactCharacter: string;
-        relationship: string;
-        overallStory: string;
-    };
-    themes: {
-        mainTheme: string;
-        subThemes: string[];
-    };
-    beliefs: {
-        core: string;
-        supporting: string[];
-        conflicting: string[];
-    };
-    progression: {
-        stage: string;
-        nextSteps: string[];
-        recommendations: string[];
-    };
-    analysis: {
-        strengths: string[];
-        weaknesses: string[];
-        opportunities: string[];
-    };
-}
-
+// Analysis State Management
 export interface AnalysisState {
-    result: AnalysisResult | null;
-    loading: boolean;
-    error: string | null;
+  currentAnalysis: AnalysisProgress | null;
+  queue: AnalysisProgress[];
+  history: AnalysisProgress[];
 }
-
-export interface AnalysisRequest {
-    text?: string;
-    options?: {
-        includeThemes?: boolean;
-        includeBeliefs?: boolean;
-        includeProgression?: boolean;
-        includeAnalysis?: boolean;
-    };
-} 

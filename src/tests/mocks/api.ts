@@ -1,11 +1,15 @@
-import { AxiosInstance, AxiosResponse } from 'axios';
+
+export const mockApi = jest.fn();
 
 export const mockApiResponse = {
     success: true,
     data: {
-        id: '1',
-        title: 'Test Title',
-        content: 'Test Content'
+        id: '123',
+        type: 'test',
+        attributes: {
+            name: 'Test Item',
+            description: 'Test Description'
+        }
     }
 };
 
@@ -13,27 +17,23 @@ export const mockApiError = {
     response: {
         status: 400,
         data: {
-            message: 'Bad Request'
+            error: 'Bad Request',
+            message: 'Invalid input'
         }
     }
 };
 
-export const mockApi: jest.Mocked<Pick<AxiosInstance, 'request' | 'get' | 'post' | 'put' | 'delete'>> = {
-    request: jest.fn(),
-    get: jest.fn(),
-    post: jest.fn(),
-    put: jest.fn(),
-    delete: jest.fn()
+export const mockNetworkError = {
+    request: {},
+    message: 'Network Error'
 };
 
-export const mockApiSuccess = <T>(data: T): Promise<AxiosResponse<T>> =>
-    Promise.resolve({
-        data,
-        status: 200,
-        statusText: 'OK',
-        headers: {},
-        config: {}
-    });
-
-export const mockApiFailure = (error: any): Promise<never> =>
-    Promise.reject(error); 
+export const mockAuthError = {
+    response: {
+        status: 401,
+        data: {
+            error: 'Unauthorized',
+            message: 'Invalid credentials'
+        }
+    }
+};

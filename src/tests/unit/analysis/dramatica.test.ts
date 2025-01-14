@@ -1,5 +1,5 @@
 import { DramaticaEngine } from '../../../analysis/dramatica/engine';
-import { createTestEngine, mockAnalysisResult } from '../../utils/test-helpers';
+import { createTestEngine, mockAnalysisResult } from '../core/test-helpers';
 
 describe('DramaticaEngine Unit Tests', () => {
     let engine: DramaticaEngine;

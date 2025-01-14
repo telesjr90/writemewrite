@@ -1,99 +1,54 @@
-import { monitoring } from './monitoring';
-
-export enum LogLevel {
-  DEBUG = 'debug',
-  INFO = 'info',
-  WARN = 'warn',
-  ERROR = 'error'
-}
-
-interface LogEntry {
-  level: LogLevel;
+export interface LogEntry {
+  level: 'info' | 'warn' | 'error';
   message: string;
-  context?: Record<string, any>;
   timestamp: number;
-  userId?: string;
-  sessionId?: string;
+  data?: unknown;
 }
 
 class LoggingService {
-  private static instance: LoggingService;
-  private readonly MAX_LOGS = 1000;
   private logs: LogEntry[] = [];
+  private readonly MAX_LOGS = 1000;
 
-  private constructor() {}
-
-  static getInstance(): LoggingService {
-    if (!LoggingService.instance) {
-      LoggingService.instance = new LoggingService();
-    }
-    return LoggingService.instance;
+  info(message: string, data?: unknown): void {
+    this.log('info', message, data);
   }
 
-  debug(message: string, context?: Record<string, any>) {
-    this.log(LogLevel.DEBUG, message, context);
+  warn(message: string, data?: unknown): void {
+    this.log('warn', message, data);
   }
 
-  info(message: string, context?: Record<string, any>) {
-    this.log(LogLevel.INFO, message, context);
+  error(message: string, data?: unknown): void {
+    this.log('error', message, data);
   }
 
-  warn(message: string, context?: Record<string, any>) {
-    this.log(LogLevel.WARN, message, context);
+  getLogs(): LogEntry[] {
+    return [...this.logs];
   }
 
-  error(message: string, context?: Record<string, any>) {
-    this.log(LogLevel.ERROR, message, context);
+  clear(): void {
+    this.logs = [];
   }
 
-  private log(level: LogLevel, message: string, context?: Record<string, any>) {
+  private log(level: LogEntry['level'], message: string, data?: unknown): void {
     const entry: LogEntry = {
       level,
       message,
-      context,
       timestamp: Date.now(),
-      userId: this.getCurrentUserId(),
-      sessionId: this.getSessionId()
+      data,
     };
 
-    this.logs.unshift(entry);
+    this.logs.push(entry);
+
+    // Maintain log limit
     if (this.logs.length > this.MAX_LOGS) {
-      this.logs.pop();
+      this.logs.shift();
     }
 
-    // Send to monitoring service
-    monitoring.logEvent('application_log', {
-      level,
-      message,
-      ...context
-    });
-
-    // Console output in development
+    // Log to console in development
     if (process.env.NODE_ENV === 'development') {
-      const logMethod = console[level] || console.log;
-      logMethod(`[${level.toUpperCase()}] ${message}`, context);
+      console[level](message, data);
     }
-  }
-
-  getLogs(level?: LogLevel): LogEntry[] {
-    return level 
-      ? this.logs.filter(log => log.level === level)
-      : this.logs;
-  }
-
-  private getCurrentUserId(): string | undefined {
-    return localStorage.getItem('userId') || undefined;
-  }
-
-  private getSessionId(): string {
-    return sessionStorage.getItem('sessionId') || this.generateSessionId();
-  }
-
-  private generateSessionId(): string {
-    const sessionId = Math.random().toString(36).substring(2);
-    sessionStorage.setItem('sessionId', sessionId);
-    return sessionId;
   }
 }
 
-export const logging = LoggingService.getInstance(); 
+export const logging = new LoggingService();

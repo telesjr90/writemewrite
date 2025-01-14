@@ -1,6 +1,7 @@
+import { render, screen } from '../../../src/__tests__/utils/test-utils';
 import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+;
 import { TrendMetrics } from '../../../components/visualization/TrendMetrics';
 
 // Mock dependencies

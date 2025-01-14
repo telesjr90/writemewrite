@@ -1,7 +1,8 @@
+import { screen, within } from '../src/__tests__/utils/test-utils';
 "use strict";
 import { beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
-import { screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+;
+import userEvent from '../src/__tests__/utils/test-utils';
 import { performanceMonitor } from '../utils/performance';
 import { errorTracker } from '../utils/errorTracking';
 import { monitoringService } from '../utils/monitoring';

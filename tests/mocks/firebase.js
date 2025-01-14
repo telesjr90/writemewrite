@@ -1,30 +1,22 @@
-"use strict";
-import { vi } from 'vitest';
+'use strict';
 
-export const mockAuth = {
-    onAuthStateChanged: vi.fn(),
-    signInWithEmailAndPassword: vi.fn(),
-    signOut: vi.fn(),
-    createUserWithEmailAndPassword: vi.fn()
+const mockFirebase = {
+  database: {
+    ref: jest.fn().mockReturnThis(),
+    push: jest.fn(),
+    on: jest.fn(),
+    once: jest.fn(),
+    set: jest.fn(),
+    update: jest.fn(),
+    remove: jest.fn(),
+  },
+  auth: {
+    createUserWithEmailAndPassword: jest.fn(),
+    signInWithEmailAndPassword: jest.fn(),
+    signOut: jest.fn(),
+    onAuthStateChanged: jest.fn(),
+    currentUser: null,
+  },
 };
 
-export const mockFirestore = {
-    collection: vi.fn(),
-    doc: vi.fn(),
-    getDoc: vi.fn(),
-    getDocs: vi.fn(),
-    setDoc: vi.fn(),
-    updateDoc: vi.fn(),
-    deleteDoc: vi.fn(),
-    query: vi.fn(),
-    where: vi.fn(),
-    orderBy: vi.fn(),
-    limit: vi.fn()
-};
-
-export const mockApp = {};
-
-export const getAuth = vi.fn(() => mockAuth);
-export const getFirestore = vi.fn(() => mockFirestore);
-export const initializeApp = vi.fn(() => mockApp);
-// Add more mock implementations as needed 
+export default mockFirebase;

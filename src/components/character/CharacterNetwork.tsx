@@ -1,260 +1,153 @@
-import React, { useCallback, useEffect, useRef } from 'react';
-import cytoscape from 'cytoscape';
-import { performanceMonitor } from '../../performance/monitor';
-import { logger } from '../../logging/config';
-import { useOptimizedState } from '../../hooks/useOptimizedState';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { DataSet } from 'vis-data';
+import { Network } from 'vis-network';
+import { useCharacterMapping } from '../../hooks/useCharacterMapping';
+import { RelationType } from '../../types/character';
+
+// Define color scheme for relationship types
+const relationshipColors: Record<RelationType, string> = {
+  friend: '#4CAF50',
+  enemy: '#f44336',
+  family: '#2196F3',
+  colleague: '#9C27B0',
+  romantic: '#E91E63',
+  mentor: '#FF9800',
+  rival: '#795548',
+};
+
+const networkOptions = {
+  nodes: {
+    shape: 'dot',
+    size: 30,
+    font: {
+      size: 14,
+      face: 'Tahoma',
+    },
+    borderWidth: 2,
+    shadow: true,
+  },
+  edges: {
+    width: 2,
+    shadow: true,
+    smooth: {
+      type: 'continuous',
+    },
+  },
+  physics: {
+    stabilization: false,
+    barnesHut: {
+      gravitationalConstant: -80000,
+      springConstant: 0.001,
+      springLength: 200,
+    },
+  },
+  interaction: {
+    hover: true,
+    tooltipDelay: 200,
+    zoomView: true,
+    dragView: true,
+  },
+};
 
 interface CharacterNetworkProps {
-  characters: Character[];
-  onSelect?: (characterId: string) => void;
-  onRelationshipUpdate?: (relationships: Relationship[]) => void;
-}
-
-interface Character {
-  id: string;
-  name: string;
-  archetype?: string;
-  relationships?: Relationship[];
-}
-
-interface Relationship {
-  source: string;
-  target: string;
-  strength: number;
-  type: string;
-}
-
-interface NetworkState {
-  searchTerm: string;
-  zoom: number;
-  selectedCharacter: string | null;
-  graphData: {
-    nodes: any[];
-    edges: any[];
-    archetypes: Record<string, string>;
-    relationships: Relationship[];
-  };
+  onCharacterSelect?: (characterId: string) => void;
+  onRelationshipSelect?: (sourceId: string, targetId: string) => void;
 }
 
 export const CharacterNetwork: React.FC<CharacterNetworkProps> = ({
-  characters,
-  onSelect,
-  onRelationshipUpdate
+  onCharacterSelect,
+  onRelationshipSelect,
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const cy = useRef<cytoscape.Core | null>(null);
+  const networkRef = useRef<HTMLDivElement>(null);
+  const networkInstanceRef = useRef<Network | null>(null);
+  const { networkData, loading, error } = useCharacterMapping();
 
-  const { state, queueUpdate, updateImmediate } = useOptimizedState<NetworkState>(
-    {
-      searchTerm: '',
-      zoom: 1,
-      selectedCharacter: null,
-      graphData: {
-        nodes: [],
-        edges: [],
-        archetypes: {},
-        relationships: []
-      }
-    },
-    {
-      name: 'character-network',
-      batchDelay: 100, // Batch updates every 100ms
-      memoizeSelector: (state) => ({
-        ...state,
-        filteredNodes: state.searchTerm
-          ? state.graphData.nodes.filter(node =>
-              node.data.name.toLowerCase().includes(state.searchTerm.toLowerCase())
-            )
-          : state.graphData.nodes
-      })
+  // Create vis-network datasets
+  const { nodes, edges } = useMemo(() => {
+    if (!networkData) {
+      return { nodes: new DataSet([]), edges: new DataSet([]) };
     }
-  );
 
-  const analyzeRelationshipStrength = useCallback((characters: Character[]) => {
-    performanceMonitor.startMeasurement('analyze-relationships');
-    
-    const relationships = characters.flatMap(char => 
-      (char.relationships || []).map(rel => ({
-        source: char.id,
-        target: rel.target,
-        strength: rel.strength,
-        type: rel.type
+    const nodes = new DataSet(
+      networkData.nodes.map(node => ({
+        ...node,
+        color: {
+          background: '#ffffff',
+          border: '#2B7CE9',
+          highlight: { background: '#D2E5FF', border: '#2B7CE9' },
+          hover: { background: '#D2E5FF', border: '#2B7CE9' },
+        },
       }))
     );
 
-    performanceMonitor.endMeasurement('analyze-relationships');
-    return relationships;
-  }, []);
+    const edges = new DataSet(
+      networkData.edges.map(edge => ({
+        ...edge,
+        color: relationshipColors[edge.type as RelationType] || '#666666',
+        width: Math.max(1, edge.strength * 5),
+        title: `${edge.type} (Strength: ${Math.round(edge.strength * 100)}%)`,
+      }))
+    );
 
-  const detectArchetypes = useCallback((characters: Character[]) => {
-    performanceMonitor.startMeasurement('detect-archetypes');
-    
-    const archetypes = characters.reduce((acc, char) => ({
-      ...acc,
-      [char.id]: char.archetype || 'unknown'
-    }), {});
-
-    performanceMonitor.endMeasurement('detect-archetypes');
-    return archetypes;
-  }, []);
-
-  const generateGraphData = useCallback((
-    relationships: Relationship[],
-    archetypes: Record<string, string>
-  ) => {
-    performanceMonitor.startMeasurement('generate-graph-data');
-
-    const nodes = characters.map(char => ({
-      data: {
-        id: char.id,
-        name: char.name,
-        archetype: archetypes[char.id]
-      }
-    }));
-
-    const edges = relationships.map(rel => ({
-      data: {
-        source: rel.source,
-        target: rel.target,
-        strength: rel.strength,
-        type: rel.type
-      }
-    }));
-
-    performanceMonitor.endMeasurement('generate-graph-data');
     return { nodes, edges };
-  }, [characters]);
+  }, [networkData]);
 
-  const updateNetwork = useCallback(() => {
-    const relationships = analyzeRelationshipStrength(characters);
-    const archetypes = detectArchetypes(characters);
-    const { nodes, edges } = generateGraphData(relationships, archetypes);
-
-    queueUpdate({
-      graphData: {
-        nodes,
-        edges,
-        archetypes,
-        relationships
-      }
-    });
-
-    onRelationshipUpdate?.(relationships);
-  }, [characters, analyzeRelationshipStrength, detectArchetypes, generateGraphData, queueUpdate, onRelationshipUpdate]);
-
+  // Initialize network
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (networkRef.current && nodes && edges) {
+      const network = new Network(
+        networkRef.current,
+        { nodes, edges },
+        networkOptions
+      );
 
-    cy.current = cytoscape({
-      container: containerRef.current,
-      elements: [],
-      style: [
-        {
-          selector: 'node',
-          style: {
-            'background-color': '#666',
-            'label': 'data(name)'
-          }
-        },
-        {
-          selector: 'edge',
-          style: {
-            'width': 'data(strength)',
-            'line-color': '#999'
+      // Event handlers
+      network.on('selectNode', params => {
+        if (params.nodes.length > 0 && onCharacterSelect) {
+          onCharacterSelect(params.nodes[0]);
+        }
+      });
+
+      network.on('selectEdge', params => {
+        if (params.edges.length > 0 && onRelationshipSelect) {
+          const edge = edges.get(params.edges[0]);
+          if (edge) {
+            onRelationshipSelect(edge.from as string, edge.to as string);
           }
         }
-      ],
-      layout: {
-        name: 'cose',
-        animate: true,
-        animationDuration: 500,
-        nodeDimensionsIncludeLabels: true
-      }
-    });
+      });
 
-    cy.current.on('tap', 'node', (event) => {
-      const node = event.target;
-      updateImmediate({ selectedCharacter: node.id() });
-      onSelect?.(node.id());
-    });
+      networkInstanceRef.current = network;
 
-    cy.current.on('zoom', () => {
-      queueUpdate({ zoom: cy.current?.zoom() || 1 });
-    });
+      return () => {
+        network.destroy();
+      };
+    }
+  }, [nodes, edges, onCharacterSelect, onRelationshipSelect]);
 
-    return () => {
-      cy.current?.destroy();
-      cy.current = null;
-    };
-  }, [updateImmediate, queueUpdate, onSelect]);
+  if (loading) {
+    return <div>Loading character network...</div>;
+  }
 
-  useEffect(() => {
-    updateNetwork();
-  }, [updateNetwork]);
-
-  useEffect(() => {
-    if (!cy.current) return;
-
-    cy.current.json({ elements: [...state.graphData.nodes, ...state.graphData.edges] });
-    cy.current.layout({
-      name: 'cose',
-      animate: true,
-      animationDuration: 500,
-      nodeDimensionsIncludeLabels: true
-    }).run();
-  }, [state.graphData]);
-
-  const handleSearchChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    queueUpdate({ searchTerm: event.target.value });
-  }, [queueUpdate]);
-
-  const handleZoomIn = useCallback(() => {
-    cy.current?.zoom(cy.current.zoom() * 1.2);
-  }, []);
-
-  const handleZoomOut = useCallback(() => {
-    cy.current?.zoom(cy.current.zoom() / 1.2);
-  }, []);
-
-  const handleFitView = useCallback(() => {
-    cy.current?.fit();
-  }, []);
-
-  const handleResetLayout = useCallback(() => {
-    cy.current?.layout({
-      name: 'cose',
-      animate: true,
-      animationDuration: 500,
-      nodeDimensionsIncludeLabels: true
-    }).run();
-  }, []);
+  if (error) {
+    return <div>Error loading character network: {error}</div>;
+  }
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="flex items-center gap-4 p-4 border-b">
-        <input
-          type="text"
-          placeholder="Search characters..."
-          value={state.searchTerm}
-          onChange={handleSearchChange}
-          className="px-3 py-2 border rounded"
-        />
-        <div className="flex items-center gap-2">
-          <button onClick={handleZoomIn} className="p-2 hover:bg-gray-100 rounded">
-            Zoom In
-          </button>
-          <button onClick={handleZoomOut} className="p-2 hover:bg-gray-100 rounded">
-            Zoom Out
-          </button>
-          <button onClick={handleFitView} className="p-2 hover:bg-gray-100 rounded">
-            Fit View
-          </button>
-          <button onClick={handleResetLayout} className="p-2 hover:bg-gray-100 rounded">
-            Reset Layout
-          </button>
-        </div>
-      </div>
-      <div ref={containerRef} className="flex-1" />
+    <div
+      className="character-network-container"
+      style={{ height: '100%', width: '100%' }}
+    >
+      <div
+        ref={networkRef}
+        style={{
+          height: '100%',
+          width: '100%',
+          border: '1px solid #ddd',
+          borderRadius: '4px',
+          background: '#ffffff',
+        }}
+      />
     </div>
   );
-}; 
+};

@@ -1,4 +1,4 @@
-import { ContextAwarePatternMatcher } from '../../utils/analysis/PatternRecognitionModel';
+import { ContextAwarePatternMatcher } from '../core/analysis/PatternRecognitionModel';
 import { BeliefNode, BeliefRelation, Pattern } from '../../types/belief';
 
 describe('PatternRecognitionModel', () => {

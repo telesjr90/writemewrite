@@ -1,10 +1,11 @@
-import React, { useState, useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Domain, DomainType } from '../../types/domain';
+import styles from './DomainAnalysisContainer.module.scss';
 import { DomainAnalysisHeader } from './DomainAnalysisHeader';
 import { DomainAnalysisToolbar } from './DomainAnalysisToolbar';
-import { DomainRelationshipGraph } from './DomainRelationshipGraph';
 import { DomainMetricsCard } from './DomainMetricsCard';
 import { DomainMetricsChart } from './DomainMetricsChart';
+import { DomainRelationshipGraph } from './DomainRelationshipGraph';
 
 interface DomainAnalysisContainerProps {
   domain: Domain;
@@ -21,22 +22,27 @@ export const DomainAnalysisContainer = ({
   historicalMetrics,
   onRefresh,
   onExport,
-  isLoading = false
+  isLoading = false,
 }: DomainAnalysisContainerProps): JSX.Element => {
   const [selectedTypes, setSelectedTypes] = useState<DomainType[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [metricFilters, setMetricFilters] = useState<Record<string, { min: number; max: number }>>({});
+  const [metricFilters, setMetricFilters] = useState<
+    Record<string, { min: number; max: number }>
+  >({});
 
   const handleTypeFilter = useCallback((types: DomainType[]) => {
     setSelectedTypes(types);
   }, []);
 
-  const handleMetricFilter = useCallback((metric: string, min: number, max: number) => {
-    setMetricFilters(prev => ({
-      ...prev,
-      [metric]: { min, max }
-    }));
-  }, []);
+  const handleMetricFilter = useCallback(
+    (metric: string, min: number, max: number) => {
+      setMetricFilters(prev => ({
+        ...prev,
+        [metric]: { min, max },
+      }));
+    },
+    []
+  );
 
   const handleSearch = useCallback((query: string) => {
     setSearchQuery(query);
@@ -49,15 +55,20 @@ export const DomainAnalysisContainer = ({
     }
 
     // Search filter
-    if (searchQuery && !d.name.toLowerCase().includes(searchQuery.toLowerCase())) {
+    if (
+      searchQuery &&
+      !d.name.toLowerCase().includes(searchQuery.toLowerCase())
+    ) {
       return false;
     }
 
     // Metric filters
     for (const [metric, range] of Object.entries(metricFilters)) {
       const value = d.metrics[metric as keyof typeof d.metrics];
-      if (value < (range as { min: number; max: number }).min || 
-          value > (range as { min: number; max: number }).max) {
+      if (
+        value < (range as { min: number; max: number }).min ||
+        value > (range as { min: number; max: number }).max
+      ) {
         return false;
       }
     }
@@ -66,7 +77,7 @@ export const DomainAnalysisContainer = ({
   });
 
   return (
-    <div className="space-y-6">
+    <div className={styles.container}>
       <DomainAnalysisHeader
         domain={domain}
         onRefresh={onRefresh}
@@ -82,24 +93,23 @@ export const DomainAnalysisContainer = ({
         isLoading={isLoading}
       />
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className={styles.grid}>
         <DomainMetricsCard
           metrics={domain.metrics}
           title="Current Metrics"
           showTrends={true}
         />
-        <DomainMetricsChart
-          metrics={historicalMetrics}
-          timeRange="month"
-        />
+        <DomainMetricsChart metrics={historicalMetrics} timeRange="month" />
       </div>
 
-      <DomainRelationshipGraph
-        domain={domain}
-        relatedDomains={filteredDomains}
-        width={1200}
-        height={600}
-      />
+      <div className={styles.graphContainer}>
+        <DomainRelationshipGraph
+          domain={domain}
+          relatedDomains={filteredDomains}
+          width={1200}
+          height={600}
+        />
+      </div>
     </div>
   );
-}; 
+};

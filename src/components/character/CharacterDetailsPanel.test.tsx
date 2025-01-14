@@ -1,79 +1,135 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { Character } from '../../types';
 import { CharacterDetailsPanel } from './CharacterDetailsPanel';
-import { CharacterNode, CharacterArc } from '../../types/character';
+
+const mockCharacter: Character = {
+  id: '1',
+  name: 'John Doe',
+  description: 'A test character',
+  role: 'protagonist',
+  type: 'main',
+  traits: ['brave', 'intelligent'],
+  importance: 5,
+  relationships: [],
+  attributes: {
+    strength: 8,
+    intelligence: 7,
+    charisma: 6
+  },
+  arc: {
+    startingPoint: 'beginning',
+    endingPoint: 'end',
+    progression: ['start', 'middle', 'end']
+  }
+};
 
 describe('CharacterDetailsPanel', () => {
-  const mockCharacter: CharacterNode = {
-    id: '1',
-    name: 'John Doe',
-    type: 'major',
-    description: 'Main protagonist',
-    relationships: []
-  };
+  const mockOnSave = jest.fn();
+  const mockOnClose = jest.fn();
 
-  const mockArc: CharacterArc = {
-    id: '1',
-    characterId: '1',
-    name: 'John Doe',
-    arcPoints: [],
-    traits: [
-      { name: 'Courage', initialValue: 2, finalValue: 4 },
-      { name: 'Wisdom', initialValue: 1, finalValue: 3 }
-    ]
-  };
-
-  const mockOnUpdate = jest.fn();
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
 
   it('renders character details correctly', () => {
     render(
       <CharacterDetailsPanel
         character={mockCharacter}
-        arc={mockArc}
-        onUpdate={mockOnUpdate}
+        onSave={mockOnSave}
+        onClose={mockOnClose}
       />
     );
 
-    expect(screen.getByText('John Doe')).toBeInTheDocument();
-    expect(screen.getByText('Main protagonist')).toBeInTheDocument();
-    expect(screen.getByText('Courage')).toBeInTheDocument();
+    expect(screen.getByTestId('character-details-panel')).toBeInTheDocument();
+    expect(screen.getByTestId('name-input')).toHaveValue(mockCharacter.name);
+    expect(screen.getByTestId('description-input')).toHaveValue(mockCharacter.description);
+    expect(screen.getByTestId('role-input')).toHaveValue(mockCharacter.role);
   });
 
-  it('enables editing mode when edit button is clicked', () => {
+  it('handles input changes correctly', () => {
     render(
       <CharacterDetailsPanel
         character={mockCharacter}
-        arc={mockArc}
-        onUpdate={mockOnUpdate}
+        onSave={mockOnSave}
+        onClose={mockOnClose}
       />
     );
 
-    fireEvent.click(screen.getByRole('button'));
-    expect(screen.getByRole('textbox', { name: /description/i })).toBeInTheDocument();
+    const nameInput = screen.getByTestId('name-input');
+    fireEvent.change(nameInput, { target: { value: 'Jane Doe' } });
+    expect(nameInput).toHaveValue('Jane Doe');
+
+    const descriptionInput = screen.getByTestId('description-input');
+    fireEvent.change(descriptionInput, { target: { value: 'Updated description' } });
+    expect(descriptionInput).toHaveValue('Updated description');
+
+    const roleInput = screen.getByTestId('role-input');
+    fireEvent.change(roleInput, { target: { value: 'Antagonist' } });
+    expect(roleInput).toHaveValue('Antagonist');
   });
 
-  it('calls onUpdate with modified data when saving', () => {
+  it('calls onSave with updated character when save button is clicked', () => {
     render(
       <CharacterDetailsPanel
         character={mockCharacter}
-        arc={mockArc}
-        onUpdate={mockOnUpdate}
+        onSave={mockOnSave}
+        onClose={mockOnClose}
       />
     );
 
-    // Enter edit mode
-    fireEvent.click(screen.getByRole('button'));
+    const nameInput = screen.getByTestId('name-input');
+    fireEvent.change(nameInput, { target: { value: 'Jane Doe' } });
 
-    // Modify description
-    fireEvent.change(screen.getByRole('textbox', { name: /description/i }), {
-      target: { value: 'Updated description' }
+    const saveButton = screen.getByTestId('save-button');
+    fireEvent.click(saveButton);
+
+    expect(mockOnSave).toHaveBeenCalledWith({
+      ...mockCharacter,
+      name: 'Jane Doe'
     });
-
-    // Save changes
-    fireEvent.click(screen.getByText('Save Changes'));
-
-    expect(mockOnUpdate).toHaveBeenCalledWith(
-      expect.objectContaining({ description: 'Updated description' }),
-      expect.any(Object)
-    );
   });
-}); 
+
+  it('calls onClose when close button is clicked', () => {
+    render(
+      <CharacterDetailsPanel
+        character={mockCharacter}
+        onSave={mockOnSave}
+        onClose={mockOnClose}
+      />
+    );
+
+    const closeButton = screen.getByTestId('close-button');
+    fireEvent.click(closeButton);
+
+    expect(mockOnClose).toHaveBeenCalled();
+  });
+
+  it('disables save button when no changes are made', () => {
+    render(
+      <CharacterDetailsPanel
+        character={mockCharacter}
+        onSave={mockOnSave}
+        onClose={mockOnClose}
+      />
+    );
+
+    const saveButton = screen.getByTestId('save-button');
+    expect(saveButton).toBeDisabled();
+  });
+
+  it('enables save button when changes are made', () => {
+    render(
+      <CharacterDetailsPanel
+        character={mockCharacter}
+        onSave={mockOnSave}
+        onClose={mockOnClose}
+      />
+    );
+
+    const nameInput = screen.getByTestId('name-input');
+    fireEvent.change(nameInput, { target: { value: 'Jane Doe' } });
+
+    const saveButton = screen.getByTestId('save-button');
+    expect(saveButton).not.toBeDisabled();
+  });
+});

@@ -1,0 +1,177 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--card-background);
+  border-radius: $border-radius-md;
+  box-shadow: $box-shadow-sm;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.metricCard {
+  padding: 1rem;
+  background-color: var(--background-color);
+  border-radius: $border-radius-sm;
+  box-shadow: $box-shadow-xs;
+
+  h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+}
+
+.metricValue {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--text-color);
+  margin: 0.5rem 0;
+}
+
+.metricLabel {
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+}
+
+.violationsSection {
+  margin-bottom: 1.5rem;
+
+  h3 {
+    margin: 0 0 1rem 0;
+    color: var(--text-color);
+    font-size: 1.2rem;
+  }
+}
+
+.violationsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.violationItem {
+  padding: 1rem;
+  border-radius: $border-radius-sm;
+  background-color: var(--card-background);
+  box-shadow: $box-shadow-xs;
+
+  &.warning {
+    border-left: 4px solid var(--warning-color);
+  }
+
+  &.critical {
+    border-left: 4px solid var(--error-color);
+  }
+}
+
+.violationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.violationMetric {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.violationLevel {
+  padding: 0.25rem 0.5rem;
+  border-radius: $border-radius-sm;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+
+  &.warning {
+    background-color: var(--warning-background);
+    color: var(--warning-text);
+  }
+
+  &.critical {
+    background-color: var(--error-background);
+    color: var(--error-text);
+  }
+}
+
+.violationDetails {
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.recommendations {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+
+  h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-color);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    color: var(--text-color-secondary);
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+    padding-left: 1rem;
+    position: relative;
+
+    &::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--text-color-secondary);
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .container {
+    padding: 1rem;
+  }
+
+  .metricsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .violationsList {
+    grid-template-columns: 1fr;
+  }
+
+  .metricValue {
+    font-size: 1.5rem;
+  }
+}

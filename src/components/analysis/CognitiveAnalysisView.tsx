@@ -1,13 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { CognitiveAnalyzer } from '../../services/CognitiveAnalyzer';
-import { CognitiveAnalysis, ThoughtProcess } from '../../types/cognitive';
+import React, { useEffect, useState } from 'react';
 import { useAnalysis } from '../../contexts/AnalysisContext';
-import { Loader } from '../common/Loader';
+import { usePerformanceMonitor } from '../../hooks/usePerformanceMonitor';
+import { CognitiveAnalyzer } from '../../services/CognitiveAnalyzer';
+import { CognitiveAnalysis } from '../../types/cognitive';
 import { ErrorBoundary } from '../common/ErrorBoundary';
+import { Loader } from '../common/Loader';
 import { BiasPatternList } from './BiasPatternList';
+import styles from './CognitiveAnalysisView.module.scss';
 import { CognitiveMetrics } from './CognitiveMetrics';
 import { ProcessGraph } from './ProcessGraph';
-import { usePerformanceMonitor } from '../../hooks/usePerformanceMonitor';
 
 export const CognitiveAnalysisView: React.FC = () => {
   const { currentSystem } = useAnalysis();
@@ -30,9 +31,11 @@ export const CognitiveAnalysisView: React.FC = () => {
     try {
       setLoading(true);
       setError(null);
-      
+
       const measurementId = startMeasurement('cognitive-analysis');
-      const result = await analyzer.analyzeCognitiveProcess(currentSystem.nodes);
+      const result = await analyzer.analyzeCognitiveProcess(
+        currentSystem.nodes
+      );
       endMeasurement(measurementId);
 
       setAnalysis(result);
@@ -45,38 +48,37 @@ export const CognitiveAnalysisView: React.FC = () => {
   };
 
   if (loading) return <Loader />;
-  if (error) return <div className="text-red-500">Error: {error}</div>;
+  if (error) return <div className={styles.error}>Error: {error}</div>;
   if (!analysis) return null;
 
   return (
     <ErrorBoundary>
-      <div className="space-y-6 p-6">
-        <header className="mb-8">
-          <h1 className="text-2xl font-bold text-gray-900">
-            Cognitive Analysis Results
-          </h1>
-          <p className="mt-2 text-gray-600">
-            Analysis completed at {new Date(analysis.timestamp).toLocaleString()}
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <h1 className={styles.title}>Cognitive Analysis Results</h1>
+          <p className={styles.timestamp}>
+            Analysis completed at{' '}
+            {new Date(analysis.timestamp).toLocaleString()}
           </p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <section className="bg-white p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold mb-4">Cognitive Biases</h2>
+        <div className={styles.grid}>
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Cognitive Biases</h2>
             <BiasPatternList patterns={analysis.biases} />
           </section>
 
-          <section className="bg-white p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold mb-4">Cognitive Metrics</h2>
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Cognitive Metrics</h2>
             <CognitiveMetrics metrics={analysis.metrics} />
           </section>
         </div>
 
-        <section className="bg-white p-6 rounded-lg shadow">
-          <h2 className="text-xl font-semibold mb-4">Thought Process Map</h2>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Thought Process Map</h2>
           <ProcessGraph processes={analysis.thoughtProcesses} />
         </section>
       </div>
     </ErrorBoundary>
   );
-}; 
+};

@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import React, { useEffect, useRef, useState } from 'react';
 import { useResizeObserver } from '../../hooks/useResizeObserver';
+import { BeliefNode, BeliefRelation } from '../../types/belief';
+import styles from './BeliefGraph.module.scss';
 
 interface BeliefGraphProps {
   beliefs: BeliefNode[];
@@ -20,7 +21,7 @@ export const BeliefGraph: React.FC<BeliefGraphProps> = ({
   onRelationSelect,
   viewMode = '2d',
   interactionMode = 'pan',
-  theme = 'light'
+  theme = 'light',
 }) => {
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -38,20 +39,26 @@ export const BeliefGraph: React.FC<BeliefGraphProps> = ({
     svg.selectAll('*').remove();
 
     // Create main container group with zoom behavior
-    const g = svg.append('g')
-      .attr('class', 'graph-container');
+    const g = svg.append('g').attr('class', 'graph-container');
 
     // Setup force simulation
-    const simulation = d3.forceSimulation(beliefs)
-      .force('link', d3.forceLink(relations)
-        .id((d: any) => d.id)
-        .distance(100))
+    const simulation = d3
+      .forceSimulation(beliefs)
+      .force(
+        'link',
+        d3
+          .forceLink(relations)
+          .id((d: any) => d.id)
+          .distance(100)
+      )
       .force('charge', d3.forceManyBody().strength(-200))
       .force('center', d3.forceCenter(width / 2, height / 2))
       .force('collision', d3.forceCollide().radius(30));
 
     // Create arrow markers for directed edges
-    svg.append('defs').selectAll('marker')
+    svg
+      .append('defs')
+      .selectAll('marker')
       .data(['end'])
       .join('marker')
       .attr('id', 'arrow')
@@ -66,7 +73,8 @@ export const BeliefGraph: React.FC<BeliefGraphProps> = ({
       .attr('fill', theme === 'light' ? '#666' : '#999');
 
     // Create edges
-    const links = g.append('g')
+    const links = g
+      .append('g')
       .attr('class', 'links')
       .selectAll('line')
       .data(relations)
@@ -80,35 +88,42 @@ export const BeliefGraph: React.FC<BeliefGraphProps> = ({
       });
 
     // Create nodes
-    const nodes = g.append('g')
+    const nodes = g
+      .append('g')
       .attr('class', 'nodes')
       .selectAll('g')
       .data(beliefs)
       .join('g')
-      .attr('class', 'node')
-      .call(d3.drag<any, any>()
-        .on('start', dragStarted)
-        .on('drag', dragged)
-        .on('end', dragEnded));
+      .attr('class', d => `node${selectedNode === d.id ? ' selected' : ''}`)
+      .call(
+        d3
+          .drag<any, any>()
+          .on('start', dragStarted)
+          .on('drag', dragged)
+          .on('end', dragEnded)
+      );
 
     // Add circles for nodes
-    nodes.append('circle')
+    nodes
+      .append('circle')
       .attr('r', 10)
       .attr('fill', d => getNodeColor(d))
       .attr('stroke', theme === 'light' ? '#fff' : '#000')
       .attr('stroke-width', 2);
 
     // Add labels
-    nodes.append('text')
+    nodes
+      .append('text')
       .text(d => d.id)
       .attr('x', 12)
       .attr('y', 3)
       .attr('fill', theme === 'light' ? '#333' : '#ccc');
 
     // Setup zoom behavior
-    const zoom = d3.zoom<SVGSVGElement, unknown>()
+    const zoom = d3
+      .zoom<SVGSVGElement, unknown>()
       .scaleExtent([0.1, 4])
-      .on('zoom', (event) => {
+      .on('zoom', event => {
         g.attr('transform', event.transform.toString());
         setTransform(event.transform);
       });
@@ -123,8 +138,7 @@ export const BeliefGraph: React.FC<BeliefGraphProps> = ({
         .attr('x2', d => (d.target as any).x)
         .attr('y2', d => (d.target as any).y);
 
-      nodes
-        .attr('transform', d => `translate(${d.x},${d.y})`);
+      nodes.attr('transform', d => `translate(${d.x},${d.y})`);
     });
 
     // Drag handlers
@@ -156,26 +170,21 @@ export const BeliefGraph: React.FC<BeliefGraphProps> = ({
     return () => {
       simulation.stop();
     };
-  }, [beliefs, relations, dimensions, theme, onNodeSelect, onRelationSelect]);
+  }, [
+    beliefs,
+    relations,
+    dimensions,
+    theme,
+    onNodeSelect,
+    onRelationSelect,
+    selectedNode,
+  ]);
 
   return (
-    <div 
-      ref={containerRef} 
-      className="belief-graph-container"
-      style={{ width: '100%', height: '100%' }}
-    >
-      <svg
-        ref={svgRef}
-        style={{
-          width: '100%',
-          height: '100%',
-          overflow: 'visible',
-        }}
-      />
+    <div ref={containerRef} className={styles.container}>
+      <svg ref={svgRef} className={styles.svg} />
       {selectedNode && (
-        <div className="node-details">
-          {/* Node details panel */}
-        </div>
+        <div className={styles.nodeDetails}>{/* Node details panel */}</div>
       )}
     </div>
   );

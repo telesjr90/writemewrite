@@ -1,7 +1,7 @@
 import { BeliefAnalysisSystem } from '../../components/BeliefAnalysisSystem';
-import { PerformanceMonitor } from '../../utils/performance/PerformanceMonitor';
-import { SecurityContext } from '../../utils/security/SecurityContext';
-import { CacheManager } from '../../utils/performance/CacheManager';
+import { PerformanceMonitor } from '../core/performance/PerformanceMonitor';
+import { SecurityContext } from '../core/security/SecurityContext';
+import { CacheManager } from '../core/performance/CacheManager';
 
 describe('BeliefAnalysisSystem', () => {
   let system: BeliefAnalysisSystem;

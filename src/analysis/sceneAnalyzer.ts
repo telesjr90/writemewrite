@@ -16,6 +16,28 @@ interface TensionMarker {
     context: string;
 }
 
+interface AnalyzedScene {
+    index: number;
+    content: string;
+    startPosition: number;
+    endPosition: number;
+    wordCount: number;
+    tensionPoints: TensionPoint[];
+    pacing: number;
+    dominantEmotion: string;
+    emotionalIntensity: number;
+    context: SceneContext;
+    dialogueAnalysis: {
+        patterns: Array<{
+            type: string;
+            frequency: number;
+            examples: string[];
+        }>;
+        style: string;
+        density: number;
+    };
+}
+
 export class SceneAnalyzer {
     private emotionDetector: EmotionDetector;
     private scenePatterns: RegExp[];
@@ -23,6 +45,31 @@ export class SceneAnalyzer {
     private readonly locationPatterns: RegExp[];
     private readonly timePatterns: RegExp[];
     private readonly characterPatterns: RegExp[];
+    private dialoguePatterns: RegExp[] = [
+        /["'].*?["']/g,  // Basic quotes
+        /(?:said|asked|replied|whispered|shouted|called|muttered|exclaimed)/i,  // Speech verbs
+        /(?:conversation|dialogue|discussion|argument|debate)/i,  // Dialogue indicators
+        /(?:\?|\!)\s*["']/,  // Question or exclamation in dialogue
+        /["']\s*(?:,|\.)?\s*(?:he|she|they|I|we|you)/i  // Attribution after dialogue
+    ];
+
+    private dialogueStyles = new Map<string, RegExp[]>([
+        ['formal', [
+            /(?:indeed|certainly|perhaps|nevertheless|furthermore)/i,
+            /(?:shall|ought|must|may I|would you)/i,
+            /(?:sir|madam|mister|miss|doctor|professor)/i
+        ]],
+        ['casual', [
+            /(?:yeah|nah|hey|okay|cool|sure)/i,
+            /(?:gonna|wanna|gotta|dunno)/i,
+            /(?:dude|mate|pal|buddy|guys)/i
+        ]],
+        ['emotional', [
+            /(?:!{2,}|\?{2,})/,
+            /(?:oh|ah|wow|god|please|no|yes)/i,
+            /(?:love|hate|feel|believe|think|know)/i
+        ]]
+    ]);
 
     constructor() {
         this.emotionDetector = new EmotionDetector();
@@ -89,6 +136,7 @@ export class SceneAnalyzer {
                 const tensionPoints = this.analyzeTension(scene.content, context);
                 const pacing = this.analyzePacing(scene.content, context);
                 const emotions = this.emotionDetector.analyze(scene.content);
+                const dialogueAnalysis = this.analyzeDialoguePatterns(scene.content);
 
                 return {
                     index,
@@ -100,7 +148,8 @@ export class SceneAnalyzer {
                     pacing,
                     dominantEmotion: emotions.dominantEmotions[0]?.emotion || 'neutral',
                     emotionalIntensity: emotions.emotionalIntensity,
-                    context
+                    context,
+                    dialogueAnalysis
                 };
             });
 
@@ -110,13 +159,15 @@ export class SceneAnalyzer {
                 averageSceneLength: this.calculateAverageSceneLength(analyzedScenes),
                 pacingVariability: this.calculatePacingVariability(analyzedScenes),
                 tensionArc: this.constructTensionArc(analyzedScenes),
-                emotionalProgression: this.trackEmotionalProgression(analyzedScenes)
+                emotionalProgression: this.trackEmotionalProgression(analyzedScenes),
+                dialogueStatistics: this.calculateDialogueStatistics(analyzedScenes)
             };
 
             logger.debug('Scene analysis complete', {
                 sceneCount: result.sceneCount,
                 averageLength: result.averageSceneLength,
-                pacingVariability: result.pacingVariability
+                pacingVariability: result.pacingVariability,
+                dialogueStats: result.dialogueStatistics
             });
 
             return result;
@@ -384,18 +435,22 @@ export class SceneAnalyzer {
     }
 
     private analyzePacing(content: string, context: SceneContext): number {
-        // Analyze factors affecting pacing
+        // Enhanced pacing analysis with weighted factors
         const dialogueDensity = this.calculateDialogueDensity(content);
         const actionDensity = this.calculateActionDensity(content);
         const tensionPoints = this.analyzeTension(content, context);
         const emotions = this.emotionDetector.analyze(content);
+        const sentenceLength = this.calculateAverageSentenceLength(content);
+        const paragraphDensity = this.calculateParagraphDensity(content);
 
-        // Calculate weighted pacing score
+        // Calculate weighted pacing score with more factors
         return (
-            dialogueDensity * 0.3 +
-            actionDensity * 0.3 +
-            (tensionPoints.reduce((sum: number, p: TensionPoint) => sum + p.level, 0) / tensionPoints.length || 0) * 0.2 +
-            emotions.emotionalIntensity * 0.2
+            dialogueDensity * 0.25 +
+            actionDensity * 0.25 +
+            (tensionPoints.reduce((sum, p) => sum + p.level, 0) / tensionPoints.length || 0) * 0.2 +
+            emotions.emotionalIntensity * 0.15 +
+            (1 - Math.min(sentenceLength / 50, 1)) * 0.1 + // Shorter sentences = faster pace
+            paragraphDensity * 0.05
         );
     }
 
@@ -446,5 +501,123 @@ export class SceneAnalyzer {
         );
 
         return Math.min(1, Math.max(0, tensionScore));
+    }
+
+    private analyzeDialoguePatterns(content: string): {
+        patterns: Array<{
+            type: string;
+            frequency: number;
+            examples: string[];
+        }>;
+        style: string;
+        density: number;
+    } {
+        const dialogueMatches = content.match(this.dialoguePatterns[0]) || [];
+        const density = this.calculateDialogueDensity(content);
+
+        // Analyze dialogue style
+        const styleScores = new Map<string, number>();
+        this.dialogueStyles.forEach((patterns, style) => {
+            const score = patterns.reduce((sum, pattern) => {
+                const matches = content.match(pattern) || [];
+                return sum + matches.length;
+            }, 0);
+            styleScores.set(style, score);
+        });
+
+        // Determine dominant style
+        const dominantStyle = Array.from(styleScores.entries())
+            .sort((a, b) => b[1] - a[1])[0][0];
+
+        // Analyze patterns
+        const patterns = dialogueMatches.reduce((acc, dialogue) => {
+            const type = this.classifyDialogueType(dialogue);
+            const existing = acc.find(p => p.type === type);
+            if (existing) {
+                existing.frequency++;
+                if (existing.examples.length < 3) {
+                    existing.examples.push(dialogue);
+                }
+            } else {
+                acc.push({
+                    type,
+                    frequency: 1,
+                    examples: [dialogue]
+                });
+            }
+            return acc;
+        }, [] as Array<{
+            type: string;
+            frequency: number;
+            examples: string[];
+        }>);
+
+        return {
+            patterns,
+            style: dominantStyle,
+            density
+        };
+    }
+
+    private classifyDialogueType(dialogue: string): string {
+        if (dialogue.match(/\?$/)) return 'question';
+        if (dialogue.match(/!$/)) return 'exclamation';
+        if (dialogue.length < 10) return 'short';
+        if (dialogue.length > 50) return 'long';
+        return 'statement';
+    }
+
+    private calculateAverageSentenceLength(content: string): number {
+        const sentences = content.split(/[.!?]+/);
+        return sentences.reduce((sum, sentence) => 
+            sum + sentence.trim().split(/\s+/).length, 0
+        ) / sentences.length;
+    }
+
+    private calculateParagraphDensity(content: string): number {
+        const paragraphs = content.split(/\n\s*\n/);
+        return paragraphs.length / (content.length / 500); // Normalized to per 500 characters
+    }
+
+    private calculateDialogueStatistics(scenes: AnalyzedScene[]): {
+        averageDensity: number;
+        dominantStyle: string;
+        patternDistribution: Array<{
+            type: string;
+            frequency: number;
+        }>;
+    } {
+        const totalDensity = scenes.reduce((sum, scene) => sum + scene.dialogueAnalysis.density, 0);
+        const styleCount = new Map<string, number>();
+        const patternCount = new Map<string, number>();
+
+        scenes.forEach(scene => {
+            // Count styles
+            styleCount.set(
+                scene.dialogueAnalysis.style,
+                (styleCount.get(scene.dialogueAnalysis.style) || 0) + 1
+            );
+
+            // Count patterns
+            scene.dialogueAnalysis.patterns.forEach(pattern => {
+                patternCount.set(
+                    pattern.type,
+                    (patternCount.get(pattern.type) || 0) + pattern.frequency
+                );
+            });
+        });
+
+        const dominantStyle = Array.from(styleCount.entries())
+            .sort((a, b) => b[1] - a[1])[0][0];
+
+        const patternDistribution = Array.from(patternCount.entries())
+            .map(([type, frequency]) => ({ type, frequency }))
+            .sort((a, b) => b.frequency - a.frequency);
+
+        return {
+            averageDensity: totalDensity / scenes.length,
+            dominantStyle,
+            patternDistribution
+        };
     }
 } 

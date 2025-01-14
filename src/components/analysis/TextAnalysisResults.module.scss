@@ -1,0 +1,100 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.container {
+  @apply space-y-8 p-6;
+}
+
+.section {
+  @apply bg-white rounded-lg shadow p-6;
+}
+
+.sectionTitle {
+  @apply text-xl font-semibold mb-4;
+}
+
+.grid {
+  @apply grid grid-cols-1 gap-4;
+
+  &.twoColumns {
+    @apply md:grid-cols-2;
+  }
+
+  &.threeColumns {
+    @apply md:grid-cols-3;
+  }
+}
+
+.subsection {
+  h3 {
+    @apply text-sm font-medium text-gray-600 mb-3;
+  }
+}
+
+.list {
+  @apply mt-2 space-y-1;
+
+  li {
+    @apply text-sm;
+  }
+}
+
+.flexBetween {
+  @apply flex justify-between;
+}
+
+.score {
+  @apply text-3xl font-bold text-blue-600;
+}
+
+.targetAudience {
+  @apply text-sm text-gray-600 mt-2;
+}
+
+.toneContainer {
+  @apply space-y-4;
+}
+
+.toneHeader {
+  @apply flex items-center space-x-4;
+
+  .primary {
+    @apply text-lg font-medium;
+  }
+
+  .secondary {
+    @apply text-sm text-gray-500;
+  }
+}
+
+.strengthsList {
+  @apply space-y-2;
+
+  li {
+    @apply text-sm text-green-600;
+  }
+}
+
+.weaknessesList {
+  @apply space-y-2;
+
+  li {
+    @apply text-sm text-red-600;
+  }
+}
+
+.opportunitiesList {
+  @apply space-y-2;
+
+  li {
+    @apply text-sm text-blue-600;
+  }
+}
+
+.noResults {
+  @apply flex items-center justify-center h-64;
+
+  p {
+    @apply text-gray-500;
+  }
+}

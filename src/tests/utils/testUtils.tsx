@@ -1,56 +1,66 @@
-import React from 'react';
+import { ThemeProvider } from '@emotion/react';
 import { render, RenderOptions } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import type { Character, Story, TestContext } from '../../types';
+import React, { ReactElement } from 'react';
+import { theme } from '../../theme';
 
-interface AllProvidersProps {
-    children: React.ReactNode;
-}
-
-const AllProviders: React.FC<AllProvidersProps> = ({ children }) => {
-    return (
-        <div data-testid="test-wrapper">
-            {children}
-        </div>
-    );
+// Create wrapper with providers
+const AllTheProviders = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <ThemeProvider theme={theme}>
+      {children}
+    </ThemeProvider>
+  );
 };
 
 const customRender = (
-    ui: React.ReactElement,
-    options?: Omit<RenderOptions, 'wrapper'>
-) => ({
-    user: userEvent.setup(),
-    ...render(ui, { wrapper: AllProviders, ...options })
-});
+  ui: ReactElement,
+  options?: Omit<RenderOptions, 'wrapper'>
+) => render(ui, { wrapper: AllTheProviders, ...options });
 
-// Test data generators
-const generateTestId = (...parts: string[]): string => parts.join('-');
+// Mock components
+export const createMockComponent = (displayName: string) => {
+  const MockComponent = ({ children, ...props }: any) => (
+    <div data-testid={`mock-${displayName.toLowerCase()}`} {...props}>
+      {children}
+    </div>
+  );
+  MockComponent.displayName = displayName;
+  return MockComponent;
+};
 
-const createTestStory = (id: string = 'test-story'): Story => ({
-    id,
-    title: `Test Story ${id}`,
-    content: 'Test story content',
-    characters: [],
-    plotPoints: [],
-    themes: [],
-    metadata: {
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        version: '1.0.0'
-    }
-});
+// Test ID helper
+export const createTestId = (base: string, suffix?: string) =>
+  suffix ? `${base}-${suffix}` : base;
 
-const createTestContext = (overrides: Partial<TestContext> = {}): TestContext => ({
-    userId: 'test-user',
-    sessionId: 'test-session',
-    permissions: ['read', 'write'],
-    settings: {
-        theme: 'light',
-        language: 'en',
-        notifications: true
-    },
-    ...overrides
-});
+// Mock observers
+export const mockResizeObserver = () => {
+  const mock = jest.fn();
+  window.ResizeObserver = jest.fn().mockImplementation(() => ({
+    observe: mock,
+    unobserve: jest.fn(),
+    disconnect: jest.fn(),
+  }));
+  return mock;
+};
 
+export const mockIntersectionObserver = () => {
+  const mock = jest.fn();
+  window.IntersectionObserver = jest.fn().mockImplementation(() => ({
+    observe: mock,
+    unobserve: jest.fn(),
+    disconnect: jest.fn(),
+    takeRecords: jest.fn(),
+  }));
+  return mock;
+};
+
+// Mock emotion theme
+jest.mock('@emotion/react', () => ({
+  ...jest.requireActual('@emotion/react'),
+  useTheme: () => theme,
+}));
+
+// Re-export everything
 export * from '@testing-library/react';
-export { customRender as render, generateTestId, createTestStory, createTestContext }; 
+export { customRender as render };
+

@@ -1,7 +1,8 @@
+import { fireEvent, render, screen } from '../../src/__tests__/utils/test-utils';
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+;
 import { NarrativeProvider, useNarrative } from '../../contexts/NarrativeContext';
 
 describe('NarrativeContext', () => {

@@ -1,28 +1,42 @@
-export interface MonitoringService {
-  logMetrics(name: string, value: number): void;
-  logEvent(name: string, data: Record<string, unknown>): void;
-  getMetrics(): Record<string, number>;
+// Import statements would go here if needed
+
+export interface MetricData {
+  name: string;
+  value: number;
+  labels?: Record<string, string>;
+  timestamp?: number;
 }
 
-class DefaultMonitoringService implements MonitoringService {
-  private metrics: Record<string, number> = {};
-  private events: Array<{ name: string; data: Record<string, unknown>; timestamp: string }> = [];
+class MonitoringService {
+  private metrics: MetricData[] = [];
+  private readonly MAX_METRICS = 1000;
 
-  logMetrics(name: string, value: number): void {
-    this.metrics[name] = (this.metrics[name] || 0) + value;
+  logMetrics(data: MetricData): void {
+    const metric: MetricData = {
+      ...data,
+      timestamp: data.timestamp || Date.now(),
+    };
+
+    this.metrics.push(metric);
+
+    // Maintain metrics limit
+    if (this.metrics.length > this.MAX_METRICS) {
+      this.metrics.shift();
+    }
+
+    // In development, log to console
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Metric recorded:', metric);
+    }
   }
 
-  logEvent(name: string, data: Record<string, unknown>): void {
-    this.events.push({
-      name,
-      data,
-      timestamp: new Date().toISOString()
-    });
+  getMetrics(): MetricData[] {
+    return [...this.metrics];
   }
 
-  getMetrics(): Record<string, number> {
-    return { ...this.metrics };
+  clear(): void {
+    this.metrics = [];
   }
 }
 
-export const monitoring = new DefaultMonitoringService(); 
+export const monitoring = new MonitoringService();

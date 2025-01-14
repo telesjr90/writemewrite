@@ -1,85 +1,52 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
-import { monitoring } from '../services/monitoring';
+import { useCallback, useEffect, useState } from 'react';
+import { throughlineAnalysisService } from '../services/throughlineAnalysis';
+import { AnalysisUpdate } from '../types/throughline';
 
-interface WebSocketOptions {
-  url: string;
-  reconnectAttempts?: number;
-  reconnectInterval?: number;
-  onOpen?: () => void;
-  onClose?: () => void;
+interface WebSocketOptions<T> {
+  onMessage?: (data: T) => void;
+  onConnect?: () => void;
+  onDisconnect?: () => void;
   onError?: (error: Event) => void;
 }
 
-export function useWebSocket(options: WebSocketOptions) {
-  const [lastMessage, setLastMessage] = useState<string | null>(null);
-  const [readyState, setReadyState] = useState<number>(WebSocket.CONNECTING);
-  const wsRef = useRef<WebSocket | null>(null);
-  const reconnectAttemptsRef = useRef(0);
-  const maxReconnectAttempts = options.reconnectAttempts || 5;
-  const reconnectInterval = options.reconnectInterval || 3000;
-
-  const connect = useCallback(() => {
-    try {
-      const ws = new WebSocket(options.url);
-      wsRef.current = ws;
-
-      ws.onopen = () => {
-        setReadyState(WebSocket.OPEN);
-        reconnectAttemptsRef.current = 0;
-        options.onOpen?.();
-        monitoring.logEvent('websocket_connected');
-      };
-
-      ws.onclose = () => {
-        setReadyState(WebSocket.CLOSED);
-        options.onClose?.();
-        monitoring.logEvent('websocket_disconnected');
-
-        // Attempt reconnection
-        if (reconnectAttemptsRef.current < maxReconnectAttempts) {
-          reconnectAttemptsRef.current += 1;
-          setTimeout(connect, reconnectInterval);
-        }
-      };
-
-      ws.onerror = (error) => {
-        options.onError?.(error);
-        monitoring.logError('websocket_error', { error });
-      };
-
-      ws.onmessage = (event) => {
-        setLastMessage(event.data);
-        monitoring.logEvent('websocket_message_received', {
-          size: event.data.length
-        });
-      };
-    } catch (error) {
-      monitoring.logError('websocket_connection_error', { error });
-    }
-  }, [options, maxReconnectAttempts, reconnectInterval]);
+export function useWebSocket<T = AnalysisUpdate>(
+  url: string,
+  options: WebSocketOptions<T> = {}
+) {
+  const [connected, setConnected] = useState(false);
+  const { onMessage, onConnect, onDisconnect, onError } = options;
 
   useEffect(() => {
-    connect();
-    return () => {
-      if (wsRef.current) {
-        wsRef.current.close();
-      }
+    const messageHandler = (update: AnalysisUpdate) => {
+      onMessage?.(update as unknown as T);
     };
-  }, [connect]);
 
-  const sendMessage = useCallback((data: unknown) => {
-    if (wsRef.current?.readyState === WebSocket.OPEN) {
-      const message = JSON.stringify(data);
-      wsRef.current.send(message);
-      monitoring.logEvent('websocket_message_sent', {
-        size: message.length
+    throughlineAnalysisService.addListener(messageHandler);
+
+    throughlineAnalysisService
+      .connect(url)
+      .then(() => {
+        setConnected(true);
+        onConnect?.();
+      })
+      .catch(error => {
+        onError?.(error);
       });
-    }
+
+    return () => {
+      throughlineAnalysisService.removeListener(messageHandler);
+      throughlineAnalysisService.disconnect();
+      setConnected(false);
+      onDisconnect?.();
+    };
+  }, [url, onMessage, onConnect, onDisconnect, onError]);
+
+  const sendMessage = useCallback((data: T) => {
+    throughlineAnalysisService.sendUpdate(data as unknown as AnalysisUpdate);
   }, []);
 
   return {
-    lastMessage,
-    readyState,
-    sendMessage
+    connected,
+    sendMessage,
   };
-} 
+}

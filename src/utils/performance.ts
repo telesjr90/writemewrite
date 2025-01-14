@@ -1,132 +1,149 @@
+import React from 'react';
+
 /**
- * Interface defining the structure of performance metrics collected by the monitoring system.
- * @interface PerformanceMetrics
+ * Performance monitoring utility for tracking component and operation performance.
  */
-interface PerformanceMetrics {
-    /** Average latency of API calls in milliseconds */
-    apiLatency: number;
-    /** Average component render time in milliseconds */
-    renderTime: number;
-    /** Current memory usage in bytes */
-    memoryUsage: number;
+export class PerformanceMonitor {
+  private static instance: PerformanceMonitor;
+  private metrics: Map<string, PerformanceMetric>;
+  private observer: PerformanceObserver | null = null;
+
+  private constructor() {
+    this.metrics = new Map();
+    this.setupObserver();
+  }
+
+  /**
+   * Get the singleton instance of the performance monitor.
+   */
+  public static getInstance(): PerformanceMonitor {
+    if (!PerformanceMonitor.instance) {
+      PerformanceMonitor.instance = new PerformanceMonitor();
+    }
+    return PerformanceMonitor.instance;
+  }
+
+  /**
+   * Start measuring a performance metric.
+   * @param id - Unique identifier for the metric
+   * @param category - Category of the metric (e.g., 'render', 'operation')
+   */
+  public startMeasure(id: string, category: string): void {
+    performance.mark(`${id}-start`);
+    this.metrics.set(id, {
+      id,
+      category,
+      startTime: performance.now(),
+      duration: 0,
+      completed: false
+    });
+  }
+
+  /**
+   * End measuring a performance metric.
+   * @param id - Unique identifier for the metric
+   */
+  public endMeasure(id: string): void {
+    const metric = this.metrics.get(id);
+    if (!metric) return;
+
+    performance.mark(`${id}-end`);
+    performance.measure(id, `${id}-start`, `${id}-end`);
+
+    metric.duration = performance.now() - metric.startTime;
+    metric.completed = true;
+
+    this.checkThresholds(metric);
+  }
+
+  /**
+   * Get all metrics matching a category.
+   * @param category - Category to filter by
+   */
+  public getMetricsByCategory(category: string): PerformanceMetric[] {
+    return Array.from(this.metrics.values())
+      .filter(metric => metric.category === category);
+  }
+
+  /**
+   * Clear all metrics.
+   */
+  public clearMetrics(): void {
+    this.metrics.clear();
+    performance.clearMarks();
+    performance.clearMeasures();
+  }
+
+  private setupObserver(): void {
+    if (typeof window === 'undefined') return;
+
+    this.observer = new PerformanceObserver((list) => {
+      list.getEntries().forEach(entry => {
+        if (entry.entryType === 'measure') {
+          console.debug(`Performance Measure - ${entry.name}: ${entry.duration}ms`);
+        }
+      });
+    });
+
+    this.observer.observe({ entryTypes: ['measure'] });
+  }
+
+  private checkThresholds(metric: PerformanceMetric): void {
+    const thresholds = {
+      render: 100, // 100ms for render operations
+      operation: 1000, // 1000ms for general operations
+      analysis: 2000 // 2000ms for analysis operations
+    };
+
+    const threshold = thresholds[metric.category as keyof typeof thresholds] || 1000;
+    if (metric.duration > threshold) {
+      console.warn(
+        `Performance threshold exceeded for ${metric.id} (${metric.category}): ` +
+        `${metric.duration}ms (threshold: ${threshold}ms)`
+      );
+    }
+  }
+
+  /**
+   * Clean up resources.
+   */
+  public destroy(): void {
+    this.observer?.disconnect();
+    this.metrics.clear();
+  }
 }
 
 /**
- * Singleton class responsible for monitoring and collecting performance metrics.
- * @class PerformanceMonitor
+ * Performance metric data structure.
  */
-class PerformanceMonitor {
-    private static instance: PerformanceMonitor;
-    private apiMetrics: Map<string, number[]> = new Map();
-    private renderMetrics: Map<string, number[]> = new Map();
-    private memorySnapshots: number[] = [];
-
-    private constructor() {
-        this.startMemoryMonitoring();
-    }
-
-    /**
-     * Gets the singleton instance of PerformanceMonitor.
-     * @returns {PerformanceMonitor} The singleton instance
-     */
-    public static getInstance(): PerformanceMonitor {
-        if (!PerformanceMonitor.instance) {
-            PerformanceMonitor.instance = new PerformanceMonitor();
-        }
-        return PerformanceMonitor.instance;
-    }
-
-    /**
-     * Measures the duration of an API call and records the metric.
-     * @param {string} endpoint - The API endpoint being called
-     * @param {number} duration - The duration of the API call in milliseconds
-     */
-    public measureAPICall(endpoint: string, duration: number): void {
-        const metrics = this.apiMetrics.get(endpoint) || [];
-        metrics.push(duration);
-        this.apiMetrics.set(endpoint, metrics.slice(-100)); // Keep last 100 measurements
-    }
-
-    /**
-     * Records the render time for a component.
-     * @param {string} componentName - The name of the component
-     * @param {number} duration - The duration of the render in milliseconds
-     */
-    public measureRender(componentName: string, duration: number): void {
-        const metrics = this.renderMetrics.get(componentName) || [];
-        metrics.push(duration);
-        this.renderMetrics.set(componentName, metrics.slice(-100));
-    }
-
-    // Memory Usage Monitoring
-    private startMemoryMonitoring(): void {
-        if (performance.memory) {
-            setInterval(() => {
-                this.memorySnapshots.push(performance.memory.usedJSHeapSize);
-                if (this.memorySnapshots.length > 100) {
-                    this.memorySnapshots.shift();
-                }
-            }, 60000); // Every minute
-        }
-    }
-
-    // Get Performance Metrics
-    public getMetrics(): PerformanceMetrics {
-        return {
-            apiLatency: this.calculateAverageApiLatency(),
-            renderTime: this.calculateAverageRenderTime(),
-            memoryUsage: this.getCurrentMemoryUsage()
-        };
-    }
-
-    private calculateAverageApiLatency(): number {
-        let total = 0;
-        let count = 0;
-        
-        this.apiMetrics.forEach(metrics => {
-            metrics.forEach(metric => {
-                total += metric;
-                count++;
-            });
-        });
-
-        return count > 0 ? total / count : 0;
-    }
-
-    private calculateAverageRenderTime(): number {
-        let total = 0;
-        let count = 0;
-        
-        this.renderMetrics.forEach(metrics => {
-            metrics.forEach(metric => {
-                total += metric;
-                count++;
-            });
-        });
-
-        return count > 0 ? total / count : 0;
-    }
-
-    private getCurrentMemoryUsage(): number {
-        return this.memorySnapshots[this.memorySnapshots.length - 1] || 0;
-    }
-
-    // Clear old metrics
-    public reset(): void {
-        this.apiMetrics.clear();
-        this.renderMetrics.clear();
-        this.memorySnapshots = [];
-    }
+interface PerformanceMetric {
+  /** Unique identifier for the metric */
+  id: string;
+  /** Category of the metric */
+  category: string;
+  /** Start time of the measurement */
+  startTime: number;
+  /** Duration of the operation in milliseconds */
+  duration: number;
+  /** Whether the measurement is complete */
+  completed: boolean;
 }
 
-export const performanceMonitor = PerformanceMonitor.getInstance();
+/**
+ * React hook for measuring component performance.
+ * @param componentName - Name of the component to measure
+ */
+export function usePerformanceMonitor(componentName: string) {
+  const monitor = PerformanceMonitor.getInstance();
 
-export const performanceService = {
-    trackMetric: (name: string, value: number): void => {
-        // Implementation
-    },
-    measureRender: (componentName: string, duration: number): void => {
-        // Implementation
-    },
-    // ... other methods
-}; 
+  React.useEffect(() => {
+    const id = `${componentName}-${Date.now()}`;
+    monitor.startMeasure(id, 'render');
+
+    return () => {
+      monitor.endMeasure(id);
+    };
+  }, [componentName]);
+
+  return monitor;
+}

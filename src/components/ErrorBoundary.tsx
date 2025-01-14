@@ -1,5 +1,4 @@
 import React from 'react';
-import { BeliefSystemError } from '../errors/types';
 
 interface Props {
   children: React.ReactNode;
@@ -22,33 +21,43 @@ export class ErrorBoundary extends React.Component<Props, State> {
   }
 
   public static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error };
+    return {
+      hasError: true,
+      error
+    };
   }
 
-  public componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error('Error caught by boundary:', error, errorInfo);
-    
-    // Convert to BeliefSystemError if it's not already a known error type
-    const systemError = error instanceof BeliefSystemError 
-      ? error 
-      : new BeliefSystemError(error.message, { originalError: error, errorInfo });
-    
-    this.props.onError?.(systemError, errorInfo);
+  public componentDidCatch(error: Error, errorInfo: React.ErrorInfo): void {
+    console.error('ErrorBoundary caught an error:', error, errorInfo);
+    this.props.onError?.(error, errorInfo);
   }
 
-  public render() {
+  private handleRetry = (): void => {
+    this.setState({
+      hasError: false,
+      error: null
+    });
+  };
+
+  public render(): React.ReactNode {
     if (this.state.hasError) {
       if (this.props.fallback) {
         return this.props.fallback;
       }
-      
+
       return (
-        <div className="error-boundary-fallback">
+        <div className="error-boundary" role="alert">
           <h2>Something went wrong</h2>
           <details>
             <summary>Error Details</summary>
-            <pre>{this.state.error?.message}</pre>
+            <pre>{this.state.error?.toString()}</pre>
           </details>
+          <button 
+            onClick={this.handleRetry}
+            type="button"
+          >
+            Try Again
+          </button>
         </div>
       );
     }

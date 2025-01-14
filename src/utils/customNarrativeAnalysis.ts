@@ -1,45 +1,43 @@
-import { CustomNarrativeFramework } from '../types/customNarrativeFramework';
-import { NarrativeAnalysis } from '../types/narrative';
+import { NarrativeAnalysis } from '../types/analysis';
 
-export const analyzeCustomFramework = (framework: CustomNarrativeFramework): NarrativeAnalysis => {
-  const feedback: string[] = [];
-
-  if (framework.elements.length < 1) {
-    feedback.push('Consider adding elements to your narrative framework.');
-  }
-
-  // Additional checks can be added here
-
-  // New feedback logic
-  const feedbackObject = {
-    coherence: '',
-    pacing: '',
-    logicalFlow: ''
+export function analyzeNarrativeCoherence(text: string): NarrativeAnalysis {
+  const analysis: NarrativeAnalysis = {
+    coherence: 0,
+    pacing: 0,
+    logicalFlow: 0,
+    details: {
+      coherenceIssues: [],
+      pacingIssues: [],
+      logicalFlowIssues: [],
+    },
   };
 
-  // Check for coherence
-  if (/* logic to check coherence */) {
-    feedbackObject.coherence = 'The narrative is coherent.';
-  } else {
-    feedbackObject.coherence = 'The narrative lacks coherence. Consider connecting your plot points more clearly.';
-  }
+  // Analyze coherence
+  const coherenceScore = analyzeCoherence(text);
+  analysis.coherence = coherenceScore;
 
-  // Check for pacing
-  if (/* logic to check pacing */) {
-    feedbackObject.pacing = 'The pacing is appropriate.';
-  } else {
-    feedbackObject.pacing = 'The pacing is too fast/slow. Consider adjusting the length of your scenes.';
-  }
+  // Analyze pacing
+  const pacingScore = analyzePacing(text);
+  analysis.pacing = pacingScore;
 
-  // Check for logical flow
-  if (/* logic to check logical flow */) {
-    feedbackObject.logicalFlow = 'The logical flow is consistent.';
-  } else {
-    feedbackObject.logicalFlow = 'There are logical inconsistencies in the narrative. Review your character motivations and plot developments.';
-  }
+  // Analyze logical flow
+  const logicalFlowScore = analyzeLogicalFlow(text);
+  analysis.logicalFlow = logicalFlowScore;
 
-  return {
-    // Existing return values...
-    feedback
-  };
-}; 
+  return analysis;
+}
+
+function analyzeCoherence(text: string): number {
+  // Implement coherence analysis logic
+  return 0;
+}
+
+function analyzePacing(text: string): number {
+  // Implement pacing analysis logic
+  return 0;
+}
+
+function analyzeLogicalFlow(text: string): number {
+  // Implement logical flow analysis logic
+  return 0;
+} 

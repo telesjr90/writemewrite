@@ -1,0 +1,179 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+  background-color: var(--bg-color);
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-lg;
+  width: 100%;
+  max-width: 500px;
+  margin: $spacing-md;
+  animation: slideIn 0.3s ease-out;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .closeButton {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: $spacing-xs;
+    margin: -$spacing-xs;
+    border-radius: $border-radius;
+    transition: all $transition-base;
+
+    &:hover, &:focus {
+      color: var(--text-primary);
+      background-color: var(--hover-bg);
+    }
+  }
+}
+
+.modalContent {
+  padding: $spacing-md;
+
+  .formGroup {
+    margin-bottom: $spacing-md;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: $spacing-xs;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: $spacing-sm;
+      border: $border-width solid var(--border-color);
+      border-radius: $border-radius;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all $transition-base;
+
+      &:hover {
+        border-color: var(--border-hover);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+      }
+
+      &::placeholder {
+        color: var(--text-tertiary);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+  }
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-md;
+  border-top: $border-width solid var(--border-color);
+
+  button {
+    padding: $spacing-sm $spacing-md;
+    border-radius: $border-radius;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+    }
+  }
+}
+
+.secondaryButton {
+  background-color: transparent;
+  border: $border-width solid var(--border-color);
+  color: var(--text-primary);
+
+  &:hover, &:focus {
+    background-color: var(--hover-bg);
+    border-color: var(--border-hover);
+  }
+}
+
+.primaryButton {
+  background-color: $primary-color;
+  border: $border-width solid $primary-color;
+  color: white;
+
+  &:hover, &:focus {
+    background-color: darken($primary-color, 5%);
+    border-color: darken($primary-color, 5%);
+  }
+
+  &:disabled {
+    background-color: var(--disabled-color);
+    border-color: var(--disabled-color);
+    cursor: not-allowed;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

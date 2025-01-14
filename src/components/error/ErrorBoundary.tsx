@@ -1,54 +1,131 @@
-import React, { Component, type ReactNode } from 'react';
+import React, { Component, ErrorInfo, ReactNode } from 'react';
+import { Box } from '../layout/Box';
+import { Flex } from '../layout/Flex';
 
 interface Props {
-    children: ReactNode;
+  children: ReactNode;
+  fallback?: ReactNode;
+  onError?: (error: Error, errorInfo: ErrorInfo) => void;
+  resetKeys?: any[];
 }
 
 interface State {
-    hasError: boolean;
-    error: Error | null;
-}
-
-interface ErrorInfo {
-    componentStack: string;
+  hasError: boolean;
+  error: Error | null;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
-    public state: State = {
-        hasError: false,
-        error: null
+  constructor(props: Props) {
+    super(props);
+    this.state = {
+      hasError: false,
+      error: null,
     };
+  }
 
-    public static getDerivedStateFromError(error: Error): State {
-        return { hasError: true, error };
+  static getDerivedStateFromError(error: Error): State {
+    return {
+      hasError: true,
+      error,
+    };
+  }
+
+  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    if (this.props.onError) {
+      this.props.onError(error, errorInfo);
     }
+  }
 
-    public componentDidCatch(error: Error, info: ErrorInfo): void {
-        console.error('Uncaught error:', error, info);
-    }
+  componentDidUpdate(prevProps: Props) {
+    if (this.state.hasError && this.props.resetKeys) {
+      if (!prevProps.resetKeys || prevProps.resetKeys.length !== this.props.resetKeys.length) {
+        this.reset();
+        return;
+      }
 
-    public render(): ReactNode {
-        if (this.state.hasError) {
-            return (
-                <div className="min-h-screen bg-red-50 flex items-center justify-center">
-                    <div className="max-w-xl p-8 bg-white rounded-lg shadow-md">
-                        <h1 className="text-2xl font-bold text-red-600 mb-4">
-                            Something went wrong
-                        </h1>
-                        <p className="text-gray-600 mb-4">
-                            {this.state.error?.message || 'An unexpected error occurred'}
-                        </p>
-                        <button
-                            onClick={() => window.location.reload()}
-                            className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
-                        >
-                            Reload Page
-                        </button>
-                    </div>
-                </div>
-            );
+      for (let i = 0; i < this.props.resetKeys.length; i++) {
+        if (prevProps.resetKeys[i] !== this.props.resetKeys[i]) {
+          this.reset();
+          break;
         }
-
-        return this.props.children;
+      }
     }
-} 
+  }
+
+  reset = () => {
+    this.setState({
+      hasError: false,
+      error: null,
+    });
+  };
+
+  render() {
+    if (this.state.hasError) {
+      if (this.props.fallback) {
+        return this.props.fallback;
+      }
+
+      return (
+        <Flex
+          direction="column"
+          align="center"
+          justify="center"
+          p="xl"
+          style={{ minHeight: '200px' }}
+        >
+          <Box
+            as="h2"
+            mb="md"
+            style={{
+              color: 'var(--color-error)',
+              margin: 0,
+              marginBottom: '1rem',
+            }}
+          >
+            Something went wrong
+          </Box>
+          <Box
+            mb="lg"
+            style={{
+              color: 'var(--color-text-secondary)',
+              textAlign: 'center',
+            }}
+          >
+            {this.state.error?.message || 'An unexpected error occurred'}
+          </Box>
+          <Box
+            as="button"
+            p="md"
+            style={{
+              backgroundColor: 'var(--color-primary)',
+              color: 'var(--color-white)',
+              border: 'none',
+              borderRadius: 'var(--border-radius-md)',
+              cursor: 'pointer',
+              fontSize: '1rem',
+            }}
+            onClick={this.reset}
+          >
+            Try again
+          </Box>
+        </Flex>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
+// Higher-order component for wrapping components with ErrorBoundary
+export const withErrorBoundary = <P extends object>(
+  WrappedComponent: React.ComponentType<P>,
+  errorBoundaryProps?: Omit<Props, 'children'>
+) => {
+  return function WithErrorBoundaryWrapper(props: P) {
+    return (
+      <ErrorBoundary {...errorBoundaryProps}>
+        <WrappedComponent {...props} />
+      </ErrorBoundary>
+    );
+  };
+}; 

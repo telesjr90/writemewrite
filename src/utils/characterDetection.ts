@@ -1,18 +1,10 @@
-import type { Character, CharacterTrait, Relationship } from '../types/character';
+import type { DetectedCharacter, CharacterTrait, Relationship } from '../types/worker';
 import { memoize } from './memoization';
-import { confirmCharacterRelationship } from './narrativeAnalysis';
 
 interface DetectionResult {
     confidence: number;
     context: string;
     lineNumber: number;
-}
-
-export interface DetectedCharacter {
-    name: string;
-    occurrences: DetectionResult[];
-    possibleTraits: CharacterTrait[];
-    relationships: Relationship[];
 }
 
 // Improved name pattern matching
@@ -50,26 +42,15 @@ export const detectCharacters = memoize(async (text: string): Promise<DetectedCh
                         detectedNames.set(name, {
                             name,
                             occurrences: [],
-                            possibleTraits: [],
-                            relationships: []
+                            type: undefined
                         });
                     }
 
-                    detectedNames.get(name)!.occurrences.push({
-                        confidence,
-                        context,
-                        lineNumber
-                    });
+                    detectedNames.get(name)!.occurrences.push(context);
                 }
             }
         });
     });
-
-    // Extract traits and relationships
-    for (const character of detectedNames.values()) {
-        character.possibleTraits = await extractTraits(character.occurrences);
-        character.relationships = await extractRelationships(character, Array.from(detectedNames.values()));
-    }
 
     return Array.from(detectedNames.values());
 });
@@ -102,6 +83,4 @@ function calculateConfidence(name: string, context: string, patternType: string)
     });
 
     return Math.min(confidence, 1);
-}
-
-// Additional helper functions would go here... 
+} 

@@ -1,6 +1,6 @@
-import React from 'react';
-import { NovoList, NovoListItem, NovoIcon, NovoText } from 'novo-elements';
-import { DomainPattern, DomainAntiPattern } from '../../types/domain';
+import { NovoIcon, NovoList, NovoListItem, NovoText } from 'novo-elements';
+import { DomainAntiPattern, DomainPattern } from '../../types/domain';
+import styles from './DomainPatternList.module.scss';
 
 interface DomainPatternListProps {
   patterns: DomainPattern[];
@@ -9,12 +9,14 @@ interface DomainPatternListProps {
 
 export const DomainPatternList = ({
   patterns,
-  antiPatterns
+  antiPatterns,
 }: DomainPatternListProps): JSX.Element => {
   return (
-    <div className="space-y-4">
-      <div>
-        <h3 className="text-lg font-semibold mb-2">Detected Patterns</h3>
+    <div className={styles.container}>
+      <div className={styles.section}>
+        <NovoText heading size="md" className={styles.sectionTitle}>
+          Detected Patterns
+        </NovoText>
         <NovoList>
           {patterns.map(pattern => (
             <NovoListItem key={pattern.id}>
@@ -28,8 +30,10 @@ export const DomainPatternList = ({
         </NovoList>
       </div>
 
-      <div>
-        <h3 className="text-lg font-semibold mb-2">Anti-Patterns</h3>
+      <div className={styles.section}>
+        <NovoText heading size="md" className={styles.sectionTitle}>
+          Anti-Patterns
+        </NovoText>
         <NovoList>
           {antiPatterns.map(pattern => (
             <NovoListItem key={pattern.id}>
@@ -37,7 +41,9 @@ export const DomainPatternList = ({
               <div>
                 <NovoText bold>{pattern.name}</NovoText>
                 <NovoText>{pattern.description}</NovoText>
-                <NovoText color="info">Remediation: {pattern.remediation}</NovoText>
+                <NovoText color="info" className={styles.remediation}>
+                  Remediation: {pattern.remediation}
+                </NovoText>
               </div>
             </NovoListItem>
           ))}
@@ -45,4 +51,4 @@ export const DomainPatternList = ({
       </div>
     </div>
   );
-}; 
+};

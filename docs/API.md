@@ -1,316 +1,229 @@
-# Belief Analysis System API Documentation
+# API Documentation
 
-## Core Components
+## Text Analysis API
 
-### BeliefAnalysisSystem
-
-The main system interface for belief analysis operations.
-
-#### Constructor
-```typescript
-constructor(config: BeliefAnalysisConfig)
-```
-- `config`: Configuration object
-  - `performance`: PerformanceMonitor instance
-  - `security`: SecurityContext instance
-  - `cache?`: Optional CacheManager instance
-
-#### Methods
-
-##### Data Management
-```typescript
-async loadBeliefData(data: BeliefData): Promise<void>
-```
-Loads belief data into the system.
-- `data`: Object containing beliefs and relations
-  - `beliefs`: Array of belief objects
-  - `relations`: Array of relationship objects
+### analyzeText
+Analyzes text content and returns highlights and suggestions.
 
 ```typescript
-async getBeliefData(): Promise<BeliefData>
+function analyzeText(
+  text: string,
+  rules: HighlightRule[]
+): { highlights: HighlightInfo[]; suggestions: Suggestion[] }
 ```
-Retrieves current belief data.
-- Returns: Current belief system state
+
+#### Parameters
+- `text`: The text content to analyze
+- `rules`: Array of highlight rules to apply
+
+#### Returns
+- `highlights`: Array of text highlights
+- `suggestions`: Array of writing suggestions
+
+#### Example
+```typescript
+const rules = getAllRules();
+const { highlights, suggestions } = analyzeText(content, rules);
+```
+
+### calculateReadabilityMetrics
+Calculates various readability metrics for the given text.
 
 ```typescript
-async updateBelief(
-  id: string, 
-  updates: Partial<Belief>, 
-  token?: string
-): Promise<void>
+function calculateReadabilityMetrics(text: string): WritingMetrics
 ```
-Updates a specific belief.
-- `id`: Belief identifier
-- `updates`: Partial belief object with changes
-- `token`: Optional security token
 
-##### Analysis Operations
+#### Parameters
+- `text`: The text content to analyze
+
+#### Returns
+WritingMetrics object containing:
+- `readabilityScore`: Flesch-Kincaid Grade Level score
+- `wordCount`: Total word count
+- `sentenceCount`: Total sentence count
+- `averageWordsPerSentence`: Average words per sentence
+- `suggestions`: Array of improvement suggestions
+- `criteria`: Writing criteria scores
+
+#### Example
 ```typescript
-async analyzePatterns(options?: AnalysisOptions): Promise<Pattern[]>
+const metrics = calculateReadabilityMetrics(content);
 ```
-Analyzes belief patterns.
-- `options`: Optional analysis configuration
-  - `depth`: Analysis depth (default: 'medium')
-  - `threshold`: Confidence threshold (default: 0.7)
-- Returns: Array of detected patterns
 
+## Redux State Management
+
+### Actions
+
+#### setContent
+Updates the current text content.
 ```typescript
-async identifyHierarchy(): Promise<HierarchyResult>
+function setContent(content: string): PayloadAction<string>
 ```
-Identifies hierarchical relationships.
-- Returns: Hierarchy structure
-  - `rootNodes`: Array of root belief IDs
-  - `childNodes`: Map of parent to child relationships
 
+#### setMetrics
+Updates the writing metrics.
 ```typescript
-async detectDissonance(): Promise<DissonanceResult[]>
+function setMetrics(metrics: WritingMetrics): PayloadAction<WritingMetrics>
 ```
-Detects cognitive dissonance.
-- Returns: Array of dissonance instances
-  - `beliefIds`: Involved belief IDs
-  - `severity`: Dissonance severity (0-1)
-  - `description`: Dissonance description
 
-##### Event Handling
+#### setSuggestions
+Updates the writing suggestions.
 ```typescript
-onBeliefUpdate(
-  handler: (update: BeliefUpdate) => void
-): () => void
+function setSuggestions(suggestions: string[]): PayloadAction<string[]>
 ```
-Subscribes to belief updates.
-- `handler`: Update callback function
-- Returns: Unsubscribe function
 
-### PerformanceMonitor
-
-Monitors and manages system performance.
-
-#### Constructor
+#### setSelectedHighlights
+Updates the selected text highlights.
 ```typescript
-constructor(config: MonitorConfig)
+function setSelectedHighlights(highlights: HighlightInfo[]): PayloadAction<HighlightInfo[]>
 ```
-- `config`: Configuration object
-  - `sampleInterval`: Sampling interval in ms
-  - `retentionPeriod`: Data retention period in ms
-  - `alertThresholds`: Performance thresholds
-  - `enableRealTimeMetrics`: Enable real-time monitoring
 
-#### Methods
-```typescript
-recordMetric(
-  type: string,
-  value: number,
-  metadata?: Record<string, any>
-): void
-```
-Records a performance metric.
+### Selectors
 
 ```typescript
-getMetrics(
-  type: string,
-  timeRange?: { start: number; end: number }
-): PerformanceMetric[]
+const content = useSelector((state: RootState) => state.writing.content);
+const metrics = useSelector((state: RootState) => state.writing.metrics);
+const suggestions = useSelector((state: RootState) => state.writing.suggestions);
+const selectedHighlights = useSelector((state: RootState) => state.writing.selectedHighlights);
 ```
-Retrieves performance metrics.
-
-```typescript
-subscribe(
-  handler: (metric: PerformanceMetric) => void
-): () => void
-```
-Subscribes to performance updates.
-
-### SecurityContext
-
-Manages security and authentication.
-
-#### Constructor
-```typescript
-constructor(config: SecurityConfig)
-```
-- `config`: Security configuration
-  - `tokenExpiration`: Token expiration time
-  - `maxSessions`: Maximum concurrent sessions
-  - `rateLimits`: Rate limiting configuration
-
-#### Methods
-```typescript
-async createSession(
-  credentials: UserCredentials
-): Promise<string>
-```
-Creates a new security session.
-- Returns: Session token
-
-```typescript
-async validateSession(
-  token: string
-): Promise<string | null>
-```
-Validates a session token.
-- Returns: User ID if valid, null otherwise
-
-```typescript
-async enforceStrictMode(): Promise<void>
-```
-Enables strict security mode.
-
-### ResourceOptimizer
-
-Optimizes resource usage and loading.
-
-#### Constructor
-```typescript
-constructor(config: ResourceConfig)
-```
-- `config`: Resource configuration
-  - `maxConcurrentLoads`: Maximum concurrent loads
-  - `cacheSize`: Cache size limit
-  - `lazyLoadDistance`: Lazy load trigger distance
-
-#### Methods
-```typescript
-async loadResource(
-  url: string,
-  type: ResourceType,
-  options?: LoadOptions
-): Promise<void>
-```
-Loads and optimizes a resource.
-
-```typescript
-observeElement(element: Element): void
-```
-Observes an element for lazy loading.
-
-```typescript
-getResourceStats(): ResourceStats
-```
-Gets resource usage statistics.
 
 ## Types
 
-### BeliefData
+### WritingMetrics
 ```typescript
-interface BeliefData {
-  beliefs: Belief[];
-  relations: Relation[];
+interface WritingMetrics {
+  readabilityScore: number;
+  wordCount: number;
+  sentenceCount: number;
+  averageWordsPerSentence: number;
+  suggestions: string[];
+  criteria: {
+    sentenceComplexity: number;
+    wordVariety: number;
+    styleConsistency: number;
+    grammarAccuracy: number;
+  };
 }
+```
 
-interface Belief {
+### HighlightRule
+```typescript
+interface HighlightRule {
+  type: string;
+  pattern: RegExp | ((text: string) => Array<{ start: number; end: number }>);
+  severity: 'info' | 'warning' | 'error';
+  message: string;
+  generateSuggestion?: boolean;
+  replacement?: string | ((text: string) => string);
+}
+```
+
+### HighlightInfo
+```typescript
+interface HighlightInfo {
+  type: string;
+  start: number;
+  end: number;
+  severity: 'info' | 'warning' | 'error';
+  message: string;
+}
+```
+
+### Suggestion
+```typescript
+interface Suggestion {
   id: string;
-  content: string;
-  confidence: number;
-  metadata?: Record<string, any>;
-}
-
-interface Relation {
-  source: string;
-  target: string;
-  strength: number;
-  type?: string;
+  type: string;
+  severity: 'info' | 'warning' | 'error';
+  message: string;
+  replacement: string;
+  context: {
+    before: string;
+    highlight: string;
+    after: string;
+  };
+  position: {
+    start: number;
+    end: number;
+  };
 }
 ```
 
-### Analysis Types
+## Utility Functions
+
+### getAllRules
+Returns all available highlight rules.
 ```typescript
-interface Pattern {
-  beliefs: string[];
-  confidence: number;
-  type: string;
-  metadata?: Record<string, any>;
-}
-
-interface DissonanceResult {
-  beliefIds: string[];
-  severity: number;
-  description: string;
-  recommendations?: string[];
-}
-
-interface HierarchyResult {
-  rootNodes: string[];
-  childNodes: Map<string, string[]>;
-  depth: number;
-}
+function getAllRules(): HighlightRule[]
 ```
 
-### Performance Types
+### calculateWritingStats
+Calculates detailed writing statistics.
 ```typescript
-interface PerformanceMetric {
-  timestamp: number;
-  type: string;
-  value: number;
-  metadata?: Record<string, any>;
-}
+function calculateWritingStats(
+  text: string,
+  metrics: WritingMetrics
+): WritingStats
+```
 
-interface ResourceStats {
-  totalSize: number;
-  count: number;
-  loading: number;
-  loaded: number;
-  errors: number;
-}
+### countSyllables
+Counts syllables in text (used for readability calculations).
+```typescript
+function countSyllables(text: string): number
+```
+
+### calculateStyleConsistency
+Calculates writing style consistency score.
+```typescript
+function calculateStyleConsistency(sentences: string[]): number
 ```
 
 ## Error Handling
 
-All async methods may throw:
-- `AuthenticationError`: Invalid or missing authentication
-- `ValidationError`: Invalid input data
-- `ResourceError`: Resource loading or optimization failure
-- `AnalysisError`: Analysis operation failure
-- `PerformanceError`: Performance-related issues
+All API functions may throw the following errors:
 
-Example error handling:
+### TextAnalysisError
+```typescript
+class TextAnalysisError extends Error {
+  constructor(message: string, public code: string) {
+    super(message);
+  }
+}
+```
+
+Common error codes:
+- `INVALID_INPUT`: Invalid text input
+- `RULE_ERROR`: Error in highlight rule
+- `ANALYSIS_FAILED`: Text analysis failed
+
+### Example Error Handling
 ```typescript
 try {
-  await system.updateBelief('id', updates);
+  const { highlights, suggestions } = analyzeText(content, rules);
 } catch (error) {
-  if (error instanceof AuthenticationError) {
-    // Handle authentication error
-  } else if (error instanceof ValidationError) {
-    // Handle validation error
+  if (error instanceof TextAnalysisError) {
+    console.error(`Analysis failed: ${error.message} (${error.code})`);
   } else {
-    // Handle other errors
+    console.error('Unexpected error:', error);
   }
 }
 ```
 
-## Best Practices
+## Performance Considerations
 
-1. Always dispose of resources:
-```typescript
-system.dispose();
-performance.dispose();
-resources.dispose();
-```
+1. **Text Analysis**
+   - Large text analysis is debounced (500ms)
+   - Highlight calculations are memoized
+   - Pattern matching is optimized for speed
 
-2. Use security tokens for sensitive operations:
-```typescript
-const token = await security.createSession(credentials);
-await system.updateBelief(id, updates, token);
-```
+2. **State Updates**
+   - Redux updates are batched
+   - Component re-renders are minimized
+   - Heavy computations are cached
 
-3. Monitor performance metrics:
-```typescript
-performance.subscribe(metric => {
-  if (metric.type === 'memory' && metric.value > 90) {
-    // Handle high memory usage
-  }
-});
-```
-
-4. Implement proper error handling:
-```typescript
-try {
-  await system.loadBeliefData(data);
-} catch (error) {
-  logger.error('Failed to load belief data', error);
-  // Implement recovery strategy
-}
-```
-
-For more detailed examples and advanced usage patterns, refer to the Examples documentation.
+3. **Memory Usage**
+   - Large texts are processed in chunks
+   - Unused highlights are cleaned up
+   - Suggestions are limited to active ones
 ```
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { BiasLevelCalculator } from '../../utils/analysis/BiasLevelCalculator';
+import { BiasLevelCalculator } from '../core/analysis/BiasLevelCalculator';
 import { CognitivePattern } from '../../types/cognitive';
 
 describe('BiasLevelCalculator', () => {

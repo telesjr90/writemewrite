@@ -1,7 +1,8 @@
+import { act, renderHook } from '../../src/__tests__/utils/test-utils';
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+;
 import { useSecurity } from '../../hooks/useSecurity';
 import { security } from '../../services/security';
 import { monitoring } from '../../services/monitoring';

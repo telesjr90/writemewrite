@@ -1,85 +1,218 @@
-import { 
-    ConflictDetectionResult,
-    Conflict,
-    ConflictPattern,
-    ConflictResolution
-} from '../types/conflictDetection';
 import { EmotionAnalyzer } from './emotionAnalyzer';
+import { NLPProcessor } from './nlp/processor';
+
+interface Conflict {
+  type: 'character' | 'internal';
+  entities?: Entity[];
+  intensity: number;
+}
+
+interface Entity {
+  name: string;
+  type: string;
+  mentions: Array<{
+    text: { content: string; beginOffset: number };
+    type: string;
+    sentiment: { magnitude: number; score: number };
+  }>;
+  sentiment?: {
+    score: number;
+    magnitude: number;
+  };
+}
+
+interface EntitySentiment {
+  name: string;
+  sentiment?: {
+    score: number;
+    magnitude: number;
+  };
+}
+
+interface EmotionalState {
+  detectedEmotions: Array<{
+    emotion: string;
+    matches: string[];
+  }>;
+  emotionalProfile: {
+    complexity: number;
+    intensity: number;
+  };
+}
+
+interface ConflictAnalysis {
+  primaryConflictType: string;
+  overallIntensity: number;
+  emotionalImpact: any;
+  progression: string;
+}
 
 export class ConflictDetector {
-    private emotionAnalyzer: EmotionAnalyzer;
-    private patternMatcher: ConflictPatternMatcher;
-    private dramaticaMapper: DramaticaConflictMapper;
+  private nlp: NLPProcessor;
+  private emotionAnalyzer: EmotionAnalyzer;
 
-    constructor() {
-        this.emotionAnalyzer = new EmotionAnalyzer();
-        this.patternMatcher = new ConflictPatternMatcher();
-        this.dramaticaMapper = new DramaticaConflictMapper();
-    }
+  constructor() {
+    this.nlp = new NLPProcessor();
+    this.emotionAnalyzer = new EmotionAnalyzer();
+  }
 
-    async detectConflicts(text: string): Promise<ConflictDetectionResult> {
-        const scenes = await this.parseScenes(text);
-        const conflicts = await this.identifyConflicts(scenes);
-        const patterns = this.analyzeConflictPatterns(conflicts);
-        const resolutions = await this.trackResolutions(conflicts, scenes);
+  async detectConflicts(text: string) {
+    const entities = await this.nlp.analyzeEntities(text);
+    const entitySentiments = await this.nlp.analyzeEntitySentiment(text);
+    const emotionalState =
+      await this.emotionAnalyzer.analyzeEmotionalState(text);
 
-        return {
-            conflicts,
-            patterns,
-            resolutions,
-            metrics: this.calculateConflictMetrics(conflicts, patterns, resolutions)
-        };
-    }
+    const conflicts = this.identifyConflicts(
+      entities,
+      entitySentiments,
+      emotionalState
+    );
+    const analysis = this.analyzeConflictDynamics(conflicts, emotionalState);
 
-    private async identifyConflicts(scenes: Scene[]): Promise<Conflict[]> {
-        const conflicts: Conflict[] = [];
+    return {
+      conflicts,
+      analysis,
+      recommendations: this.generateRecommendations(conflicts, analysis),
+    };
+  }
 
-        for (const scene of scenes) {
-            const sceneConflicts = await this.analyzeSceneConflicts(scene);
-            
-            for (const conflict of sceneConflicts) {
-                const existingConflict = conflicts.find(c => 
-                    this.isRelatedConflict(c, conflict)
-                );
+  private identifyConflicts(
+    entities: Entity[],
+    entitySentiments: EntitySentiment[],
+    emotionalState: EmotionalState
+  ): Conflict[] {
+    const conflicts: Conflict[] = [];
 
-                if (existingConflict) {
-                    this.updateExistingConflict(existingConflict, conflict);
-                } else {
-                    conflicts.push(this.initializeNewConflict(conflict));
-                }
-            }
+    // Identify character conflicts
+    for (let i = 0; i < entities.length; i++) {
+      for (let j = i + 1; j < entities.length; j++) {
+        if (
+          this.hasConflictingRelationship(
+            entities[i],
+            entities[j],
+            entitySentiments
+          )
+        ) {
+          conflicts.push({
+            type: 'character',
+            entities: [entities[i], entities[j]],
+            intensity: this.calculateConflictIntensity(
+              entities[i],
+              entities[j],
+              entitySentiments
+            ),
+          });
         }
-
-        return conflicts;
+      }
     }
 
-    private async analyzeSceneConflicts(scene: Scene): Promise<Conflict[]> {
-        const dialogueConflicts = await this.analyzeDialogueConflicts(scene);
-        const actionConflicts = await this.analyzeActionConflicts(scene);
-        const internalConflicts = await this.detectInternalConflicts(scene);
-
-        return this.mergeConflicts([
-            ...dialogueConflicts,
-            ...actionConflicts,
-            ...internalConflicts
-        ]);
+    // Identify internal conflicts
+    if (this.hasInternalConflict(emotionalState)) {
+      conflicts.push({
+        type: 'internal',
+        intensity: this.calculateInternalConflictIntensity(emotionalState),
+      });
     }
 
-    private async trackResolutions(
-        conflicts: Conflict[],
-        scenes: Scene[]
-    ): Promise<ConflictResolution[]> {
-        return conflicts.map(conflict => {
-            const resolution = this.findResolution(conflict, scenes);
-            const impact = this.assessResolutionImpact(resolution, conflict);
-            
-            return {
-                conflictId: conflict.id,
-                type: this.determineResolutionType(resolution),
-                quality: this.evaluateResolutionQuality(resolution),
-                impact,
-                consequences: this.identifyConsequences(resolution, scenes)
-            };
-        });
+    return conflicts;
+  }
+
+  private hasConflictingRelationship(
+    entity1: Entity,
+    entity2: Entity,
+    entitySentiments: EntitySentiment[]
+  ): boolean {
+    const sentiment1 =
+      entitySentiments.find(s => s.name === entity1.name)?.sentiment?.score ||
+      0;
+    const sentiment2 =
+      entitySentiments.find(s => s.name === entity2.name)?.sentiment?.score ||
+      0;
+    return (
+      Math.sign(sentiment1) !== Math.sign(sentiment2) &&
+      Math.abs(sentiment1 - sentiment2) > 0.5
+    );
+  }
+
+  private calculateConflictIntensity(
+    entity1: Entity,
+    entity2: Entity,
+    entitySentiments: EntitySentiment[]
+  ): number {
+    const sentiment1 =
+      entitySentiments.find(s => s.name === entity1.name)?.sentiment?.score ||
+      0;
+    const sentiment2 =
+      entitySentiments.find(s => s.name === entity2.name)?.sentiment?.score ||
+      0;
+    return Math.abs(sentiment1 - sentiment2);
+  }
+
+  private hasInternalConflict(emotionalState: EmotionalState): boolean {
+    const { detectedEmotions } = emotionalState;
+    return (
+      detectedEmotions.length >= 2 &&
+      detectedEmotions.some(
+        emotion => emotion.emotion === 'fear' || emotion.emotion === 'anger'
+      )
+    );
+  }
+
+  private calculateInternalConflictIntensity(
+    emotionalState: EmotionalState
+  ): number {
+    return (
+      emotionalState.emotionalProfile.complexity *
+      emotionalState.emotionalProfile.intensity
+    );
+  }
+
+  private analyzeConflictDynamics(
+    conflicts: Conflict[],
+    emotionalState: EmotionalState
+  ): ConflictAnalysis {
+    return {
+      primaryConflictType: conflicts[0]?.type || 'none',
+      overallIntensity: this.calculateOverallIntensity(conflicts),
+      emotionalImpact: emotionalState.emotionalProfile,
+      progression: this.assessConflictProgression(conflicts),
+    };
+  }
+
+  private calculateOverallIntensity(conflicts: Conflict[]): number {
+    if (conflicts.length === 0) return 0;
+    return (
+      conflicts.reduce((sum, conflict) => sum + conflict.intensity, 0) /
+      conflicts.length
+    );
+  }
+
+  private assessConflictProgression(conflicts: Conflict[]): string {
+    const intensity = this.calculateOverallIntensity(conflicts);
+    if (intensity < 0.3) return 'building';
+    if (intensity < 0.7) return 'escalating';
+    return 'climactic';
+  }
+
+  private generateRecommendations(
+    conflicts: Conflict[],
+    analysis: ConflictAnalysis
+  ): string[] {
+    const recommendations: string[] = [];
+
+    if (conflicts.length === 0) {
+      recommendations.push(
+        'Consider introducing conflict to drive the narrative'
+      );
+    } else {
+      if (analysis.overallIntensity < 0.5) {
+        recommendations.push('Consider intensifying existing conflicts');
+      }
+      if (conflicts.every(c => c.type === 'character')) {
+        recommendations.push('Consider adding internal conflicts');
+      }
     }
-} 
+
+    return recommendations;
+  }
+}

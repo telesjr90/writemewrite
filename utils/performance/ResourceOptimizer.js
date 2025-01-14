@@ -1,8 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ResourceOptimizer = void 0;
+
+const isBrowser = typeof window !== 'undefined' && typeof window.document !== 'undefined';
+
 class ResourceOptimizer {
     constructor(config = {}) {
+        if (!isBrowser) {
+            console.warn('ResourceOptimizer: Not running in browser environment, some features will be disabled');
+            return;
+        }
+
         this.gcInterval = null;
         this.config = {
             maxConcurrentLoads: 6,
@@ -17,21 +25,31 @@ class ResourceOptimizer {
         this.loadQueue = new Set();
         this.initializeOptimizer();
     }
+
     initializeOptimizer() {
+        if (!isBrowser) return;
         this.setupIntersectionObserver();
         this.startGarbageCollection();
     }
+
     setupIntersectionObserver() {
+        if (!isBrowser || !window.IntersectionObserver) {
+            console.warn('IntersectionObserver not available');
+            return;
+        }
+
         this.intersectionObserver = new IntersectionObserver((entries) => this.handleIntersection(entries), {
             rootMargin: `${this.config.lazyLoadDistance}px`,
             threshold: this.config.preloadThreshold
         });
     }
+
     startGarbageCollection() {
         this.gcInterval = setInterval(() => {
             this.collectGarbage();
         }, this.config.garbageCollectionInterval);
     }
+
     async loadResource(url, type, options = {}) {
         const id = this.generateResourceId(url);
         if (this.resources.has(id)) {
@@ -53,6 +71,7 @@ class ResourceOptimizer {
         this.resources.set(id, resource);
         await this.queueResourceLoad(resource);
     }
+
     async queueResourceLoad(resource) {
         if (this.loadQueue.size >= this.config.maxConcurrentLoads) {
             await this.waitForLoadSlot();
@@ -65,6 +84,7 @@ class ResourceOptimizer {
             this.loadQueue.delete(resource.id);
         }
     }
+
     async loadResourceContent(resource) {
         const startTime = performance.now();
         resource.status = 'loading';
@@ -95,6 +115,7 @@ class ResourceOptimizer {
             throw error;
         }
     }
+
     async loadImage(resource) {
         return new Promise((resolve, reject) => {
             const img = new Image();
@@ -106,6 +127,7 @@ class ResourceOptimizer {
             img.src = resource.url;
         });
     }
+
     async loadScript(resource) {
         const script = document.createElement('script');
         script.src = resource.url;
@@ -115,6 +137,7 @@ class ResourceOptimizer {
             document.head.appendChild(script);
         });
     }
+
     async loadStyle(resource) {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
@@ -125,19 +148,23 @@ class ResourceOptimizer {
             document.head.appendChild(link);
         });
     }
+
     async loadFont(resource) {
         const font = new FontFace('CustomFont', `url(${resource.url})`);
         await font.load();
         document.fonts.add(font);
     }
+
     async loadData(resource) {
         const response = await fetch(resource.url);
         const data = await response.blob();
         resource.size = data.size;
     }
+
     estimateImageSize(img) {
         return (img.width * img.height * 4) + 8192; // Rough estimate: 4 bytes per pixel + overhead
     }
+
     async waitForLoadSlot() {
         return new Promise(resolve => {
             const checkSlot = () => {
@@ -151,6 +178,7 @@ class ResourceOptimizer {
             checkSlot();
         });
     }
+
     handleIntersection(entries) {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -162,9 +190,11 @@ class ResourceOptimizer {
             }
         });
     }
+
     observeElement(element) {
         this.intersectionObserver.observe(element);
     }
+
     async collectGarbage() {
         let totalSize = 0;
         const now = Date.now();
@@ -184,9 +214,11 @@ class ResourceOptimizer {
             }
         }
     }
+
     generateResourceId(url) {
         return `${url}-${Date.now()}`;
     }
+
     getResourceStats() {
         let totalSize = 0;
         let loading = 0;
@@ -214,6 +246,7 @@ class ResourceOptimizer {
             errors
         };
     }
+
     dispose() {
         if (this.gcInterval) {
             clearInterval(this.gcInterval);
@@ -224,4 +257,5 @@ class ResourceOptimizer {
         this.loadQueue.clear();
     }
 }
+
 exports.ResourceOptimizer = ResourceOptimizer;

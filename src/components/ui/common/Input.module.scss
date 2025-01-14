@@ -1,0 +1,129 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+
+  &.fullWidth {
+    width: 100%;
+  }
+
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+
+    .input {
+      cursor: not-allowed;
+    }
+  }
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.inputWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: all $transition-base;
+
+  &::placeholder {
+    color: var(--text-tertiary);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--border-hover);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+  }
+
+  &:disabled {
+    background-color: var(--disabled-bg);
+    cursor: not-allowed;
+  }
+
+  &.error {
+    border-color: $danger-color;
+
+    &:focus {
+      box-shadow: 0 0 0 2px rgba($danger-color, 0.2);
+    }
+  }
+
+  &.hasLeftElement {
+    padding-left: 2.5rem;
+  }
+
+  &.hasRightElement {
+    padding-right: 2.5rem;
+  }
+}
+
+// Sizes
+.sm {
+  height: 28px;
+  padding: 0 $spacing-sm;
+  font-size: 0.875rem;
+}
+
+.md {
+  height: 36px;
+  padding: 0 $spacing-md;
+  font-size: 1rem;
+}
+
+.lg {
+  height: 44px;
+  padding: 0 $spacing-lg;
+  font-size: 1.125rem;
+}
+
+// Elements
+.leftElement,
+.rightElement {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.leftElement {
+  left: 0;
+}
+
+.rightElement {
+  right: 0;
+}
+
+// Description
+.description {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+
+  &.error {
+    color: $danger-color;
+  }
+}

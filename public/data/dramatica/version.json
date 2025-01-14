@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataVersion": "1.0.0",
+  "lastUpdated": "2024-01-13T00:00:00Z",
+  "migrations": [],
+  "files": {
+    "data.json": {
+      "version": "1.0.0",
+      "checksum": "",
+      "lastModified": "2024-01-02T05:47:00Z"
+    },
+    "schema.json": {
+      "version": "1.0.0",
+      "checksum": "",
+      "lastModified": "2024-01-02T05:47:00Z"
+    },
+    "dramatica-theory-book.json": {
+      "version": "1.0.0",
+      "checksum": "",
+      "lastModified": "2023-12-29T22:23:00Z"
+    },
+    "dramatica-structure-chart.json": {
+      "version": "1.0.0",
+      "checksum": "",
+      "lastModified": "2023-12-29T22:10:00Z"
+    },
+    "dramatica-dictionary-2000.json": {
+      "version": "1.0.0",
+      "checksum": "",
+      "lastModified": "2023-12-29T22:10:00Z"
+    },
+    "dramatica-comic-book-2004.json": {
+      "version": "1.0.0",
+      "checksum": "",
+      "lastModified": "2023-12-29T22:07:00Z"
+    },
+    "dramatica-appendix.json": {
+      "version": "1.0.0",
+      "checksum": "",
+      "lastModified": "2023-12-29T22:06:00Z"
+    }
+  }
+}

@@ -1,21 +1,51 @@
 import React from 'react';
 import type { TextAnalysis } from '../types/text';
+import { Badge } from './design-system/Badge';
+import { Card } from './design-system/Card';
+import { Chip } from './design-system/Chip';
+import { Skeleton } from './design-system/Skeleton';
+import { Table } from './design-system/Table';
 
 interface AnalysisResultsProps {
   analysis?: TextAnalysis;
+  isLoading?: boolean;
 }
 
-export const AnalysisResults: React.FC<AnalysisResultsProps> = ({ analysis }) => {
-  // Early return with loading state if no analysis
-  if (!analysis) {
+const Section: React.FC<{
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}> = React.memo(({ title, children, className = '' }) => (
+  <Card className={`p-4 ${className}`}>
+    <h2 className="text-xl font-semibold mb-4">{title}</h2>
+    {children}
+  </Card>
+));
+
+Section.displayName = 'Section';
+
+export const AnalysisResults: React.FC<AnalysisResultsProps> = React.memo(({
+  analysis,
+  isLoading = false
+}) => {
+  if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <p className="text-gray-500">No analysis results available</p>
+      <div className="space-y-8" role="status" aria-busy="true">
+        <Skeleton className="h-64 w-full" />
+        <Skeleton className="h-48 w-full" />
+        <Skeleton className="h-48 w-full" />
       </div>
     );
   }
 
-  // Safely destructure with default values
+  if (!analysis) {
+    return (
+      <Card className="flex items-center justify-center h-64">
+        <p className="text-gray-500" role="status">No analysis results available</p>
+      </Card>
+    );
+  }
+
   const {
     characters = [],
     themes = [],
@@ -27,61 +57,95 @@ export const AnalysisResults: React.FC<AnalysisResultsProps> = ({ analysis }) =>
     }
   } = analysis;
 
+  const characterRows = characters.map(char => ({
+    id: char.id || char.name,
+    name: char.name,
+    type: char.type || 'Unknown'
+  }));
+
+  const themeRows = themes.map((theme, index) => ({
+    id: index,
+    name: theme.name,
+    strength: theme.strength
+  }));
+
   return (
-    <div className="space-y-8">
-      {/* Characters Section */}
-      <div className="bg-white p-4 rounded-lg shadow">
-        <h2 className="text-xl font-semibold mb-4">Characters</h2>
+    <div className="space-y-8" role="region" aria-label="Analysis Results">
+      <Section title="Characters" className="overflow-hidden">
         {characters.length > 0 ? (
-          <ul className="space-y-2">
-            {characters.map(char => (
-              <li key={char.id || char.name} className="flex items-center justify-between">
-                <span>{char.name}</span>
-                {char.type && (
-                  <span className="text-sm text-gray-500">{char.type}</span>
-                )}
-              </li>
-            ))}
-          </ul>
+          <Table
+            data={characterRows}
+            columns={[
+              { header: 'Name', accessor: 'name' },
+              {
+                header: 'Type',
+                accessor: 'type',
+                cell: (value) => (
+                  <Badge variant="outline" color="primary">
+                    {value}
+                  </Badge>
+                )
+              }
+            ]}
+            aria-label="Characters list"
+          />
         ) : (
           <p className="text-gray-500">No characters detected</p>
         )}
-      </div>
+      </Section>
 
-      {/* Themes Section */}
-      <div className="bg-white p-4 rounded-lg shadow">
-        <h2 className="text-xl font-semibold mb-4">Themes</h2>
+      <Section title="Themes">
         {themes.length > 0 ? (
-          <ul className="space-y-2">
+          <div className="flex flex-wrap gap-2">
             {themes.map((theme, index) => (
-              <li key={index} className="flex items-center justify-between">
-                <span>{theme.name}</span>
-                <span className="text-sm text-gray-500">
-                  Strength: {theme.strength}
+              <Chip
+                key={index}
+                label={theme.name}
+                color={theme.strength > 0.7 ? 'primary' : 'default'}
+                size="medium"
+                onDelete={undefined}
+              >
+                {theme.name}
+                <span className="ml-2 text-xs opacity-75">
+                  {Math.round(theme.strength * 100)}%
                 </span>
-              </li>
+              </Chip>
             ))}
-          </ul>
+          </div>
         ) : (
           <p className="text-gray-500">No themes detected</p>
         )}
-      </div>
+      </Section>
 
-      {/* Relationships Section */}
-      <div className="bg-white p-4 rounded-lg shadow">
-        <h2 className="text-xl font-semibold mb-4">Relationships</h2>
+      <Section title="Relationships">
         {relationships.size > 0 ? (
-          <ul className="space-y-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {Array.from(relationships).map(([key, value], index) => (
-              <li key={index} className="text-sm">
-                {key}: {value}
-              </li>
+              <Card
+                key={index}
+                className="p-3 text-sm"
+                variant="outlined"
+                role="listitem"
+              >
+                <div className="font-medium">{key}</div>
+                <div className="text-gray-600 mt-1">{value}</div>
+              </Card>
             ))}
-          </ul>
+          </div>
         ) : (
           <p className="text-gray-500">No relationships detected</p>
         )}
-      </div>
+      </Section>
+
+      {metadata && (
+        <div className="text-sm text-gray-500 mt-4" aria-label="Analysis metadata">
+          <div>Processed length: {metadata.processedLength} characters</div>
+          <div>Chunks analyzed: {metadata.chunkCount}</div>
+          <div>Processing time: {metadata.processingTime}ms</div>
+        </div>
+      )}
     </div>
   );
-};
+});
+
+AnalysisResults.displayName = 'AnalysisResults';

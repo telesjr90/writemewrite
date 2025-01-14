@@ -1,39 +1,69 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+'use strict';
+Object.defineProperty(exports, '__esModule', { value: true });
+import { mockApi } from '../tests/mocks/api';
 import { makeAPICall } from './api';
-import { mockApi, mockApiResponse, mockApiError } from '../tests/mocks/api';
 import { APIError, NetworkError } from './errors';
 
-vi.mock('axios', () => ({
-    create: () => mockApi
-}));
+jest.mock('axios');
 
-describe('API Utilities', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
+describe('API Module', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('makes successful API calls', async () => {
+    const mockResponse = { data: { success: true } };
+    require('axios').mockResolvedValueOnce(mockResponse);
+
+    const result = await makeAPICall({
+      endpoint: '/test',
+      method: 'GET',
     });
 
-    describe('makeAPICall', () => {
-        it('makes successful API calls', async () => {
-            mockApi.request.mockResolvedValueOnce({ data: mockApiResponse });
-            const result = await makeAPICall('/test', 'GET', undefined, 'test-client');
-            expect(result).toEqual(mockApiResponse);
-            expect(mockApi.request).toHaveBeenCalledWith({
-                method: 'GET',
-                url: '/test',
-                data: undefined
-            });
-        });
+    expect(result).toEqual(mockResponse);
+  });
 
-        it('handles API errors correctly', async () => {
-            mockApi.request.mockRejectedValueOnce(mockApiError);
-            await expect(makeAPICall('/test', 'GET', undefined, 'test-client')).rejects.toThrow(APIError);
-        });
+  it('handles API errors correctly', async () => {
+    const mockError = new Error('API Error');
+    require('axios').mockRejectedValueOnce(mockError);
 
-        it('handles network errors correctly', async () => {
-            mockApi.request.mockRejectedValueOnce({ request: {} });
-            await expect(makeAPICall('/test', 'GET', undefined, 'test-client')).rejects.toThrow(NetworkError);
-        });
+    await expect(
+      makeAPICall({
+        endpoint: '/test',
+        method: 'GET',
+      })
+    ).rejects.toThrow(APIError);
+  });
+
+  it('handles network errors correctly', async () => {
+    const error = new Error('Network Error');
+    mockApi.mockRejectedValueOnce(error);
+
+    await expect(
+      makeAPICall({
+        endpoint: '/test',
+        method: 'GET',
+      })
+    ).rejects.toThrow(NetworkError);
+  });
+
+  it('includes authorization header when token is provided', async () => {
+    const mockResponse = { data: { success: true } };
+    const mockAxios = require('axios');
+    mockAxios.mockResolvedValueOnce(mockResponse);
+
+    await makeAPICall({
+      endpoint: '/test',
+      method: 'GET',
+      token: 'test-token',
     });
+
+    expect(mockAxios).toHaveBeenCalledWith(
+      expect.objectContaining({
+        headers: expect.objectContaining({
+          Authorization: 'Bearer test-token',
+        }),
+      })
+    );
+  });
 });

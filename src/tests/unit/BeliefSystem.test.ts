@@ -1,7 +1,7 @@
 import { BeliefAnalysisSystem } from '../../components/BeliefAnalysisSystem';
-import { PerformanceMonitor } from '../../utils/performance/PerformanceMonitor';
-import { SecurityContext } from '../../utils/security/SecurityContext';
-import { ResourceOptimizer } from '../../utils/performance/ResourceOptimizer';
+import { PerformanceMonitor } from '../core/performance/PerformanceMonitor';
+import { SecurityContext } from '../core/security/SecurityContext';
+import { ResourceOptimizer } from '../core/performance/ResourceOptimizer';
 
 describe('BeliefAnalysisSystem', () => {
   let system: BeliefAnalysisSystem;

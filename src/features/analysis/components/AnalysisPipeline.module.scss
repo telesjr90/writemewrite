@@ -1,0 +1,66 @@
+.analysis-pipeline {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--background);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  .analysis-progress {
+    position: relative;
+    width: 100%;
+    height: 4rem;
+    background-color: var(--background-secondary);
+    border-radius: 0.25rem;
+    overflow: hidden;
+
+    .progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background-color: var(--primary);
+      transition: width 0.3s ease-in-out;
+      opacity: 0.8;
+    }
+
+    .status {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      text-align: center;
+
+      p {
+        margin: 0.25rem 0;
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+
+        &.error {
+          color: var(--error);
+        }
+      }
+    }
+  }
+}
+
+// Animation for analyzing state
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.analyzing {
+  animation: pulse 2s infinite ease-in-out;
+}

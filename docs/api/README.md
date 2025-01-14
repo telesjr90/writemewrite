@@ -1,54 +1,39 @@
 # API Documentation
 
-## Analysis Service
+## Overview
 
-The Analysis Service provides comprehensive analysis capabilities for belief systems, cognitive patterns, domains, and impacts.
+This documentation covers the API endpoints and data schemas used in the Writing Assistant application.
 
-### Methods
+## Endpoints
 
-#### analyzeText(text: string, options?: ImpactAnalysisOptions): Promise<AnalysisResult>
+- [Text Analysis](/api/endpoints/text-analysis.md)
+- [Story Structure](/api/endpoints/story-structure.md)
+- [Character Analysis](/api/endpoints/character-analysis.md)
+- [Plot Analysis](/api/endpoints/plot-analysis.md)
 
-Performs a complete analysis of the provided text.
+## Data Schemas
 
-```typescript
-interface ImpactAnalysisOptions {
-  filters?: ImpactFilter;
-  sort?: ImpactSort;
-  groupBy?: keyof Impact;
-  includeMetrics?: boolean;
-  includeTimeline?: boolean;
-  timeframeStart?: Date;
-  timeframeEnd?: Date;
-}
+- [Text Metrics](/api/schemas/text-metrics.md)
+- [Story Elements](/api/schemas/story-elements.md)
+- [Character Profiles](/api/schemas/character-profiles.md)
+- [Plot Structure](/api/schemas/plot-structure.md)
 
-const result = await analysisService.analyzeText("Sample text", {
-  includeMetrics: true,
-  includeTimeline: true
-});
-```
+## Authentication
 
-#### analyzeCognitive(text: string): Promise<CognitiveAnalysis>
+The application runs locally and does not require authentication for API access.
 
-Analyzes cognitive patterns in the text.
+## Rate Limiting
 
-```typescript
-const cognitiveResult = await analysisService.analyzeCognitive("Sample text");
-```
+As the application runs locally, there are no rate limits imposed on API endpoints.
 
-### Error Handling
+## Error Handling
 
-All methods throw errors with descriptive messages. Always wrap API calls in try-catch blocks:
+All API endpoints follow a consistent error handling pattern:
 
-```typescript
-try {
-  const result = await analysisService.analyzeText(text);
-} catch (error) {
-  console.error('Analysis failed:', error);
-}
-```
+- 400: Bad Request - Invalid input parameters
+- 404: Not Found - Requested resource not found
+- 500: Internal Server Error - Processing error
 
-### Rate Limits
+## Versioning
 
-- Maximum text length: 10,000 characters
-- Rate limit: 100 requests per minute
-- Concurrent analysis limit: 5 per user
+The API is versioned through the URL path. Current version: v1

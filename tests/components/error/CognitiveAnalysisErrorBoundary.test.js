@@ -1,7 +1,8 @@
+import { fireEvent, render, screen } from '../../../src/__tests__/utils/test-utils';
 "use strict";
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+;
 import { CognitiveAnalysisErrorBoundary } from '../../../components/error/CognitiveAnalysisErrorBoundary';
 import { CognitiveAnalysisError } from '../../../types/errors';
 import { monitoring } from '../../../services/monitoring';

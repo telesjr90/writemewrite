@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAnalysis } from '../../contexts/AnalysisContext';
+import { BeliefAnalysisResult, BeliefSystem } from '../../types/belief';
 import { BeliefSystemAnalyzer } from '../../utils/beliefSystemAnalyzer';
-import { BeliefSystem, BeliefAnalysisResult } from '../../types/belief';
-import { Loader } from '../common/Loader';
 import { ErrorBoundary } from '../common/ErrorBoundary';
-import { PatternList } from './PatternList';
-import { MetricsDisplay } from './MetricsDisplay';
+import { Loader } from '../common/Loader';
 import { BeliefGraph } from './BeliefGraph';
+import styles from './BeliefSystemAnalysisView.module.scss';
+import { MetricsDisplay } from './MetricsDisplay';
+import { PatternList } from './PatternList';
 
 export const BeliefSystemAnalysisView: React.FC = () => {
   const { currentSystem, updateAnalysis } = useAnalysis();
@@ -43,8 +44,8 @@ export const BeliefSystemAnalysisView: React.FC = () => {
 
   if (error) {
     return (
-      <div className="p-4 bg-red-50 text-red-700 rounded-md">
-        <h3 className="font-semibold">Analysis Error</h3>
+      <div className={styles.error}>
+        <h3>Analysis Error</h3>
         <p>{error}</p>
       </div>
     );
@@ -52,7 +53,7 @@ export const BeliefSystemAnalysisView: React.FC = () => {
 
   if (!result) {
     return (
-      <div className="p-4">
+      <div className={styles.empty}>
         <p>No belief system to analyze. Please select or upload a system.</p>
       </div>
     );
@@ -60,31 +61,31 @@ export const BeliefSystemAnalysisView: React.FC = () => {
 
   return (
     <ErrorBoundary>
-      <div className="p-6 space-y-6">
-        <header className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">Belief System Analysis</h1>
-          <p className="text-gray-600">
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <h1 className={styles.title}>Belief System Analysis</h1>
+          <p className={styles.timestamp}>
             Analysis completed at {result.timestamp.toLocaleString()}
           </p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <section className="bg-white p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold mb-4">Detected Patterns</h2>
+        <div className={styles.grid}>
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Detected Patterns</h2>
             <PatternList patterns={result.patterns} />
           </section>
 
-          <section className="bg-white p-6 rounded-lg shadow">
-            <h2 className="text-xl font-semibold mb-4">System Metrics</h2>
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>System Metrics</h2>
             <MetricsDisplay metrics={result.metrics} />
           </section>
         </div>
 
-        <section className="bg-white p-6 rounded-lg shadow">
-          <h2 className="text-xl font-semibold mb-4">Belief Network Visualization</h2>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Belief Network Visualization</h2>
           <BeliefGraph nodes={result.graph} />
         </section>
       </div>
     </ErrorBoundary>
   );
-}; 
+};

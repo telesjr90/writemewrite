@@ -1,0 +1,246 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.appLayout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  &[data-theme='dark'] {
+    --bg-color: #{$dark-bg};
+    --text-color: #{$dark-text};
+    --border-color: #{$dark-border};
+    --hover-bg: #{$dark-hover};
+  }
+
+  &[data-theme='light'] {
+    --bg-color: #{$light-bg};
+    --text-color: #{$light-text};
+    --border-color: #{$light-border};
+    --hover-bg: #{$light-hover};
+  }
+}
+
+.mainContainer {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+.contentArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0; // Prevent flex item from overflowing
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-sm $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+  background-color: var(--bg-color);
+  height: 48px;
+  position: relative;
+  z-index: 10;
+
+  @include mobile {
+    padding: $spacing-xs $spacing-sm;
+    height: 40px;
+  }
+}
+
+.projectSection {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+
+  @include mobile {
+    gap: $spacing-sm;
+  }
+}
+
+.projectDropdown {
+  position: relative;
+
+  .projectSelect {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-sm $spacing-md;
+    border: $border-width solid var(--border-color);
+    border-radius: $border-radius;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 1em;
+    min-width: 200px;
+    text-align: left;
+    transition: all $transition-base;
+
+    &:hover, &:focus {
+      border-color: $primary-color;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+    }
+
+    .dropdownIcon {
+      margin-left: $spacing-sm;
+      font-size: 0.8em;
+      transition: transform 0.2s ease;
+    }
+
+    @include mobile {
+      min-width: 150px;
+      padding: $spacing-xs $spacing-sm;
+    }
+  }
+
+  .projectDropdownContent {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-color);
+    border: $border-width solid var(--border-color);
+    border-radius: $border-radius;
+    box-shadow: $shadow-lg;
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    @include scrollbar;
+
+    .projectOption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: $spacing-sm $spacing-md;
+      border: none;
+      background: none;
+      color: var(--text-color);
+      cursor: pointer;
+      text-align: left;
+      transition: all $transition-base;
+
+      &:hover, &:focus {
+        background-color: var(--hover-bg);
+        color: $primary-color;
+        outline: none;
+      }
+
+      .projectDate {
+        font-size: 0.8em;
+        color: var(--text-secondary);
+      }
+
+      &:not(:last-child) {
+        border-bottom: $border-width solid var(--border-color);
+      }
+
+      @include mobile {
+        padding: $spacing-xs $spacing-sm;
+      }
+    }
+  }
+}
+
+.headerActions {
+  display: flex;
+  gap: $spacing-sm;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: $border-width solid var(--border-color);
+    border-radius: $border-radius;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover, &:focus {
+      border-color: $primary-color;
+      color: $primary-color;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+    }
+
+    @include mobile {
+      width: 28px;
+      height: 28px;
+    }
+  }
+}
+
+.mainContent {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  padding: $spacing-md;
+
+  @include mobile {
+    padding: $spacing-sm;
+  }
+}
+
+.analysisPanel {
+  width: 320px;
+  border-left: $border-width solid var(--border-color);
+  background-color: var(--bg-color);
+  overflow-y: auto;
+  @include scrollbar;
+
+  @include mobile {
+    width: 100%;
+    height: 50vh;
+    border-left: none;
+    border-top: $border-width solid var(--border-color);
+  }
+}
+
+// Accessibility focus styles
+:global {
+  .js-focus-visible :focus:not(.focus-visible) {
+    outline: none;
+  }
+
+  .focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
+}
+
+// Animation keyframes
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

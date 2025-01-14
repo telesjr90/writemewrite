@@ -1,77 +1,122 @@
-import React, { useState, useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { analyzeText, setOptions } from '../store/slices/analysisSlice';
 import { AppDispatch, RootState } from '../store';
-import Button from './common/Button';
-import TextArea from './common/TextArea';
-import ProgressBar from './common/ProgressBar';
-import AnalysisOptions from './AnalysisOptions';
+import { analyzeText, setOptions } from '../store/slices/analysisSlice';
+import type { AnalysisOption } from '../types/analysis';
+import { AnalysisOptions } from './AnalysisOptions';
+import { Button } from './design-system/Button';
+import { Card } from './design-system/Card';
+import { Form } from './design-system/Form';
+import { Progress } from './design-system/Progress';
+import { Snackbar } from './design-system/Snackbar';
+import { TextField } from './design-system/TextField';
 
-interface Props {
-    className?: string;
+interface TextAnalyzerProps {
+  className?: string;
+  onAnalysisComplete?: (result: any) => void;
 }
 
-const TextAnalyzer: React.FC<Props> = ({ className }) => {
-    const dispatch = useDispatch<AppDispatch>();
-    const [text, setText] = useState('');
-    const { status, progress, error } = useSelector(
-        (state: RootState) => state.analysis
-    );
+export const TextAnalyzer: React.FC<TextAnalyzerProps> = React.memo(({
+  className,
+  onAnalysisComplete
+}) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const [text, setText] = useState('');
+  const [showError, setShowError] = useState(false);
 
-    const handleAnalyze = useCallback(async () => {
-        if (text.trim()) {
-            await dispatch(analyzeText(text));
-        }
-    }, [dispatch, text]);
+  const { status, progress, error } = useSelector(
+    (state: RootState) => state.analysis
+  );
 
-    const handleTextChange = useCallback((
-        event: React.ChangeEvent<HTMLTextAreaElement>
-    ) => {
-        setText(event.target.value);
-    }, []);
+  const isLoading = status === 'loading';
+  const hasText = text.trim().length > 0;
 
-    const handleOptionsChange = useCallback((newOptions: any) => {
-        dispatch(setOptions(newOptions));
-    }, [dispatch]);
+  const handleAnalyze = useCallback(async () => {
+    if (!hasText) return;
 
-    return (
-        <div className={className}>
-            <div className="mb-4">
-                <TextArea
-                    value={text}
-                    onChange={handleTextChange}
-                    placeholder="Enter text to analyze..."
-                    className="w-full h-40"
-                    disabled={status === 'loading'}
-                />
+    try {
+      const result = await dispatch(analyzeText(text));
+      onAnalysisComplete?.(result);
+    } catch (err) {
+      setShowError(true);
+    }
+  }, [dispatch, text, hasText, onAnalysisComplete]);
+
+  const handleTextChange = useCallback((
+    event: React.ChangeEvent<HTMLTextAreaElement>
+  ) => {
+    setText(event.target.value);
+  }, []);
+
+  const handleOptionsChange = useCallback((newOptions: AnalysisOption) => {
+    dispatch(setOptions(newOptions));
+  }, [dispatch]);
+
+  const handleCloseError = useCallback(() => {
+    setShowError(false);
+  }, []);
+
+  return (
+    <Card className={className}>
+      <Form onSubmit={(e) => {
+        e.preventDefault();
+        handleAnalyze();
+      }}>
+        <div className="space-y-4 p-4">
+          <TextField
+            multiline
+            rows={6}
+            value={text}
+            onChange={handleTextChange}
+            placeholder="Enter text to analyze..."
+            disabled={isLoading}
+            fullWidth
+            aria-label="Text to analyze"
+            error={error ? true : undefined}
+            helperText={error}
+          />
+
+          <div className="flex items-center justify-between gap-4">
+            <Button
+              type="submit"
+              variant="contained"
+              disabled={!hasText || isLoading}
+              aria-busy={isLoading}
+              onClick={handleAnalyze}
+            >
+              {isLoading ? 'Analyzing...' : 'Analyze Text'}
+            </Button>
+
+            <AnalysisOptions
+              onChange={handleOptionsChange}
+              disabled={isLoading}
+            />
+          </div>
+
+          {isLoading && (
+            <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
+              <Progress
+                variant="determinate"
+                value={progress}
+                className="w-full"
+              />
+              <div className="text-sm text-gray-500 mt-1 text-center">
+                Analyzing... {progress}%
+              </div>
             </div>
+          )}
 
-            <div className="flex items-center space-x-4 mb-4">
-                <Button
-                    onClick={handleAnalyze}
-                    disabled={!text.trim() || status === 'loading'}
-                    className="primary"
-                >
-                    {status === 'loading' ? 'Analyzing...' : 'Analyze Text'}
-                </Button>
-
-                <AnalysisOptions onChange={handleOptionsChange} />
-            </div>
-
-            {status === 'loading' && (
-                <ProgressBar
-                    progress={progress}
-                    className="mb-4"
-                />
-            )}
-
-            {error && (
-                <div className="text-red-500 mb-4">
-                    Error: {error}
-                </div>
-            )}
+          <Snackbar
+            open={showError}
+            onClose={handleCloseError}
+            message={error || 'An error occurred during analysis'}
+            severity="error"
+            autoHideDuration={6000}
+          />
         </div>
-    );
-};
+      </Form>
+    </Card>
+  );
+});
 
-export default TextAnalyzer; 
+TextAnalyzer.displayName = 'TextAnalyzer';

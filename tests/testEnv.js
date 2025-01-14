@@ -1,9 +1,10 @@
+import { configure, within } from '../src/__tests__/utils/test-utils';
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 import '@testing-library/jest-dom';
 import { vi } from 'vitest';
-import { configure } from '@testing-library/dom';
-import { within } from '@testing-library/dom';
+;
+;
 
 // Configure testing library
 configure({

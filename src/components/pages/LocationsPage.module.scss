@@ -1,0 +1,187 @@
+@import '../../styles/variables';
+
+.locationsPage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.editorToolbar {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+  background-color: var(--bg-color);
+}
+
+.toolbarButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+}
+
+.locationsContent {
+  flex: 1;
+  padding: $spacing-lg;
+  overflow-y: auto;
+}
+
+.locationsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: $spacing-lg;
+}
+
+.locationCard {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.locationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  h3 {
+    font-size: 1.2em;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.locationType {
+  font-size: 0.9em;
+  color: $secondary-color;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.1);
+  border-radius: $border-radius;
+}
+
+.locationDescription {
+  color: var(--text-color);
+  margin-bottom: $spacing-md;
+  line-height: 1.5;
+}
+
+.locationSection {
+  margin-bottom: $spacing-md;
+
+  h4 {
+    font-size: 1em;
+    font-weight: 500;
+    margin-bottom: $spacing-sm;
+    color: var(--text-color);
+  }
+}
+
+.locationSignificance {
+  color: var(--text-color);
+  font-style: italic;
+  line-height: 1.4;
+  padding: $spacing-xs $spacing-sm;
+  background-color: rgba($primary-color, 0.05);
+  border-radius: $border-radius;
+}
+
+.locationScenes {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.sceneItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-xs $spacing-sm;
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+}
+
+.sceneTitle {
+  font-weight: 500;
+}
+
+.sceneChapter {
+  font-size: 0.9em;
+  color: $secondary-color;
+}
+
+.locationDetails {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.detailItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-xs $spacing-sm;
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+}
+
+.detailLabel {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.detailValue {
+  color: $secondary-color;
+}
+
+.cardActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: $border-width solid var(--border-color);
+}
+
+.actionButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+
+  &:last-child {
+    color: $danger-color;
+    border-color: $danger-color;
+
+    &:hover {
+      background-color: rgba($danger-color, 0.1);
+    }
+  }
+}

@@ -1,7 +1,8 @@
+import { render, screen } from '../../src/__tests__/utils/test-utils';
 "use strict";
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+;
 import { ErrorBoundary } from '../../components/error/ErrorBoundary';
 import { errorTracker } from '../../utils/errorTracking';
 

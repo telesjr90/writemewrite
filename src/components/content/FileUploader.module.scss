@@ -1,0 +1,80 @@
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.dropzone {
+  border: 2px dashed #e2e8f0;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  background-color: #f8fafc;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #007bff;
+    background-color: #f1f5f9;
+  }
+
+  &.dragging {
+    border-color: #007bff;
+    background-color: #e8f4ff;
+  }
+}
+
+.fileInput {
+  display: none;
+}
+
+.uploadLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.uploadIcon {
+  width: 48px;
+  height: 48px;
+  color: #64748b;
+  transition: color 0.2s ease;
+
+  .dragging & {
+    color: #007bff;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.uploadText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.primary {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.secondary {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.error {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 4px;
+  background-color: #fee2e2;
+  color: #dc2626;
+  font-size: 0.875rem;
+  text-align: center;
+}

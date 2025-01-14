@@ -1,7 +1,8 @@
+import { act, fireEvent, render, screen } from '../../../src/__tests__/utils/test-utils';
 "use strict";
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import React from 'react';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+;
 import { BiasGauge } from '../../../components/visualization/BiasGauge';
 
 const mockBias = {

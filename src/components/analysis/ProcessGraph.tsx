@@ -1,10 +1,23 @@
-import React, { useEffect, useRef } from 'react';
+import classNames from 'classnames';
 import * as d3 from 'd3';
-import { ProcessNode, ProcessEdge } from '../../types/domain';
+import { useEffect, useRef } from 'react';
+import styles from './ProcessGraph.module.scss';
+
+interface Node {
+  id: string;
+  label: string;
+  type: string;
+}
+
+interface Edge {
+  source: string;
+  target: string;
+  label?: string;
+}
 
 interface ProcessGraphProps {
-  nodes: ProcessNode[];
-  edges: ProcessEdge[];
+  nodes: Node[];
+  edges: Edge[];
   selectedNodeId?: string | null;
   onNodeSelect?: (nodeId: string) => void;
   className?: string;
@@ -15,107 +28,93 @@ export const ProcessGraph = ({
   edges,
   selectedNodeId,
   onNodeSelect,
-  className = ''
+  className = '',
 }: ProcessGraphProps): JSX.Element => {
   const svgRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
-    if (!svgRef.current || nodes.length === 0) return;
+    if (!svgRef.current || !nodes.length) return;
 
-    const width = svgRef.current.clientWidth;
-    const height = svgRef.current.clientHeight;
     const svg = d3.select(svgRef.current);
+    const width = 800;
+    const height = 600;
 
     // Clear previous content
     svg.selectAll('*').remove();
 
-    // Create DAG layout
-    const dag = d3.dagStratify()
-      .id((d: any) => d.id)
-      .parentIds((d: any) => d.parentIds)(nodes);
+    // Create simulation
+    const simulation = d3
+      .forceSimulation(nodes)
+      .force(
+        'link',
+        d3
+          .forceLink(edges)
+          .id((d: any) => d.id)
+          .distance(100)
+      )
+      .force('charge', d3.forceManyBody().strength(-200))
+      .force('center', d3.forceCenter(width / 2, height / 2));
 
-    const layout = d3.sugiyama()
-      .size([width - 100, height - 100])
-      .nodeSize([150, 100])
-      .layering(d3.layeringSimplex())
-      .decross(d3.decrossOpt())
-      .coord(d3.coordCenter());
+    // Draw edges
+    const edgeElements = svg
+      .append('g')
+      .selectAll('line')
+      .data(edges)
+      .enter()
+      .append('line')
+      .attr('class', styles.edge);
 
-    const { nodes: layoutNodes, edges: layoutEdges } = layout(dag);
+    // Draw nodes
+    const nodeElements = svg
+      .append('g')
+      .selectAll('circle')
+      .data(nodes)
+      .enter()
+      .append('circle')
+      .attr('r', 20)
+      .attr('class', d =>
+        classNames(styles.node, selectedNodeId === d.id && styles.selected)
+      )
+      .on('click', (event, d: any) => onNodeSelect?.(d.id));
 
-    // Create edges
-    svg.append('g')
-      .selectAll('path')
-      .data(layoutEdges)
-      .join('path')
-      .attr('d', d3.line()
-        .x(d => d.x + 50)
-        .y(d => d.y + 50)
-        .curve(d3.curveCatmullRom))
-      .attr('fill', 'none')
-      .attr('stroke', '#94a3b8')
-      .attr('stroke-width', 1.5)
-      .attr('marker-end', 'url(#arrow)');
-
-    // Create arrow marker
-    svg.append('defs').append('marker')
-      .attr('id', 'arrow')
-      .attr('viewBox', '0 -5 10 10')
-      .attr('refX', 8)
-      .attr('refY', 0)
-      .attr('markerWidth', 6)
-      .attr('markerHeight', 6)
-      .attr('orient', 'auto')
-      .append('path')
-      .attr('d', 'M0,-5L10,0L0,5')
-      .attr('fill', '#94a3b8');
-
-    // Create nodes
-    const nodeGroups = svg.append('g')
-      .selectAll('g')
-      .data(layoutNodes)
-      .join('g')
-      .attr('transform', d => `translate(${d.x + 50},${d.y + 50})`);
-
-    // Add node rectangles
-    nodeGroups.append('rect')
-      .attr('x', -70)
-      .attr('y', -30)
-      .attr('width', 140)
-      .attr('height', 60)
-      .attr('rx', 8)
-      .attr('fill', 'white')
-      .attr('stroke', d => d.data.id === selectedNodeId ? '#2563eb' : '#e5e7eb')
-      .attr('stroke-width', d => d.data.id === selectedNodeId ? 2 : 1)
-      .on('click', (event, d) => {
-        if (d.data.id) onNodeSelect?.(d.data.id);
-      });
-
-    // Add node labels
-    nodeGroups.append('text')
+    // Add labels
+    const textElements = svg
+      .append('g')
+      .selectAll('text')
+      .data(nodes)
+      .enter()
+      .append('text')
+      .text((d: any) => d.label)
+      .attr('class', styles.nodeLabel)
       .attr('text-anchor', 'middle')
-      .attr('dy', '-0.5em')
-      .attr('fill', '#374151')
-      .attr('font-size', '12px')
-      .attr('font-weight', 'medium')
-      .text(d => d.data.name);
+      .attr('dy', '.35em');
 
-    nodeGroups.append('text')
-      .attr('text-anchor', 'middle')
-      .attr('dy', '1em')
-      .attr('fill', '#6b7280')
-      .attr('font-size', '10px')
-      .text(d => d.data.type);
+    // Update positions on simulation tick
+    simulation.on('tick', () => {
+      edgeElements
+        .attr('x1', (d: any) => d.source.x)
+        .attr('y1', (d: any) => d.source.y)
+        .attr('x2', (d: any) => d.target.x)
+        .attr('y2', (d: any) => d.target.y);
 
+      nodeElements.attr('cx', (d: any) => d.x).attr('cy', (d: any) => d.y);
+
+      textElements.attr('x', (d: any) => d.x).attr('y', (d: any) => d.y);
+    });
+
+    // Cleanup
+    return () => {
+      simulation.stop();
+    };
   }, [nodes, edges, selectedNodeId, onNodeSelect]);
 
   return (
-    <div className={`bg-white rounded-lg shadow-sm p-6 ${className}`}>
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Process Flow</h3>
-      <div className="relative w-full h-[600px]">
+    <div className={classNames(styles.container, className)}>
+      <h3 className={styles.title}>Process Flow</h3>
+      <div className={styles.graphContainer}>
         <svg
           ref={svgRef}
-          className="w-full h-full"
+          className={styles.graph}
           viewBox="0 0 800 600"
           preserveAspectRatio="xMidYMid meet"
         />

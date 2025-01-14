@@ -1,0 +1,27 @@
+@import '../../styles/variables';
+
+.editorPage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+
+  h1 {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+}
+
+.editorContainer {
+  flex: 1;
+  overflow: hidden;
+  padding: $spacing-md;
+}

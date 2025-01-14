@@ -1,0 +1,91 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: var(--card-background);
+  border-radius: $border-radius-md;
+  overflow: hidden;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+.themeRow {
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.themeLabel {
+  font-size: 0.875rem;
+  fill: var(--text-color);
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    fill: var(--primary-color);
+  }
+}
+
+.heatMapCell {
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.sentimentIndicator {
+  pointer-events: none;
+}
+
+.sentimentBar {
+  opacity: 0.8;
+
+  &.positive {
+    fill: var(--success-color);
+  }
+
+  &.negative {
+    fill: var(--error-color);
+  }
+
+  &.neutral {
+    fill: var(--text-color-secondary);
+  }
+}
+
+.tooltip {
+  position: absolute;
+  padding: 0.75rem;
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: $border-radius-sm;
+  box-shadow: $box-shadow-md;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+
+  strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+    font-size: 0.875rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-color-secondary);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+}

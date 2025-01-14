@@ -1,0 +1,107 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--background-paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+
+  &.focusMode {
+    .editorWrapper {
+      background-color: var(--background-paper);
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: var(--spacing-8) var(--spacing-4);
+    }
+
+    .toolbar {
+      opacity: 0;
+      transform: translateY(-100%);
+      transition: all 0.3s ease;
+
+      &:hover {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+.editorWrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.editor {
+  height: 100%;
+  font-family: var(--font-mono);
+
+  :global {
+    .monaco-editor {
+      .margin {
+        background-color: var(--background-paper);
+      }
+
+      .monaco-editor-background {
+        background-color: var(--background-paper);
+      }
+
+      .line-numbers {
+        color: var(--text-secondary);
+      }
+
+      .current-line {
+        border: none;
+        background-color: var(--hover-background);
+      }
+    }
+  }
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(var(--background-paper-rgb), 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  z-index: var(--z-overlay);
+  backdrop-filter: blur(4px);
+
+  span {
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+  }
+}
+
+.statusBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-2) var(--spacing-4);
+  background-color: var(--background-paper);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+
+  .stats {
+    display: flex;
+    gap: var(--spacing-4);
+  }
+
+  .saveStatus {
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+    }
+  }
+}

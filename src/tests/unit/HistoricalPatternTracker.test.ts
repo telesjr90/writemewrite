@@ -1,4 +1,4 @@
-import { HistoricalPatternTracker } from '../../utils/analysis/HistoricalPatternTracker';
+import { HistoricalPatternTracker } from '../core/analysis/HistoricalPatternTracker';
 import { BeliefNode, BeliefRelation, Pattern } from '../../types/belief';
 
 describe('HistoricalPatternTracker', () => {

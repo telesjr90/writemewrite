@@ -1,105 +1,112 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
+'use strict';
+Object.defineProperty(exports, '__esModule', { value: true });
 exports.performanceService = exports.performanceMonitor = void 0;
 /**
  * Singleton class responsible for monitoring and collecting performance metrics.
  * @class PerformanceMonitor
  */
 class PerformanceMonitor {
-    constructor() {
-        this.apiMetrics = new Map();
-        this.renderMetrics = new Map();
-        this.memorySnapshots = [];
-        this.startMemoryMonitoring();
+  constructor() {
+    this.metrics = [];
+  }
+  /**
+   * Gets the singleton instance of PerformanceMonitor.
+   * @returns {PerformanceMonitor} The singleton instance
+   */
+  static getInstance() {
+    if (!PerformanceMonitor.instance) {
+      PerformanceMonitor.instance = new PerformanceMonitor();
     }
-    /**
-     * Gets the singleton instance of PerformanceMonitor.
-     * @returns {PerformanceMonitor} The singleton instance
-     */
-    static getInstance() {
-        if (!PerformanceMonitor.instance) {
-            PerformanceMonitor.instance = new PerformanceMonitor();
-        }
-        return PerformanceMonitor.instance;
+    return PerformanceMonitor.instance;
+  }
+  /**
+   * Measures the duration of an API call and records the metric.
+   * @param {string} name - The API endpoint being called
+   * @param {function} apiCall - The API call function
+   * @returns {Promise<any>} The result of the API call
+   */
+  async measureApiCall(name, apiCall) {
+    const startTime = Date.now();
+    try {
+      const result = await apiCall();
+      const duration = Date.now() - startTime;
+      this.metrics.push({
+        type: 'api',
+        name,
+        duration,
+        timestamp: Date.now(),
+      });
+      return result;
+    } catch (error) {
+      const duration = Date.now() - startTime;
+      this.metrics.push({
+        type: 'api',
+        name,
+        duration,
+        error: true,
+        timestamp: Date.now(),
+      });
+      throw error;
     }
-    /**
-     * Measures the duration of an API call and records the metric.
-     * @param {string} endpoint - The API endpoint being called
-     * @param {number} duration - The duration of the API call in milliseconds
-     */
-    measureAPICall(endpoint, duration) {
-        const metrics = this.apiMetrics.get(endpoint) || [];
-        metrics.push(duration);
-        this.apiMetrics.set(endpoint, metrics.slice(-100)); // Keep last 100 measurements
+  }
+  /**
+   * Records the render time for a component.
+   * @param {string} componentName - The name of the component
+   */
+  startComponentRender(componentName) {
+    this.metrics.push({
+      type: 'render',
+      name: componentName,
+      startTime: Date.now(),
+      timestamp: Date.now(),
+    });
+  }
+  /**
+   * Records the end of a component render.
+   * @param {string} componentName - The name of the component
+   */
+  endComponentRender(componentName) {
+    const startMetric = this.metrics.find(
+      m => m.type === 'render' && m.name === componentName && !m.duration
+    );
+    if (startMetric) {
+      startMetric.duration = Date.now() - startMetric.startTime;
+      delete startMetric.startTime;
     }
-    /**
-     * Records the render time for a component.
-     * @param {string} componentName - The name of the component
-     * @param {number} duration - The duration of the render in milliseconds
-     */
-    measureRender(componentName, duration) {
-        const metrics = this.renderMetrics.get(componentName) || [];
-        metrics.push(duration);
-        this.renderMetrics.set(componentName, metrics.slice(-100));
+  }
+  /**
+   * Tracks the memory usage of the application.
+   */
+  trackMemoryUsage() {
+    if (window.performance && window.performance.memory) {
+      this.metrics.push({
+        type: 'memory',
+        value: window.performance.memory.usedJSHeapSize,
+        timestamp: Date.now(),
+      });
     }
-    // Memory Usage Monitoring
-    startMemoryMonitoring() {
-        if (performance.memory) {
-            setInterval(() => {
-                this.memorySnapshots.push(performance.memory.usedJSHeapSize);
-                if (this.memorySnapshots.length > 100) {
-                    this.memorySnapshots.shift();
-                }
-            }, 60000); // Every minute
-        }
-    }
-    // Get Performance Metrics
-    getMetrics() {
-        return {
-            apiLatency: this.calculateAverageApiLatency(),
-            renderTime: this.calculateAverageRenderTime(),
-            memoryUsage: this.getCurrentMemoryUsage()
-        };
-    }
-    calculateAverageApiLatency() {
-        let total = 0;
-        let count = 0;
-        this.apiMetrics.forEach(metrics => {
-            metrics.forEach(metric => {
-                total += metric;
-                count++;
-            });
-        });
-        return count > 0 ? total / count : 0;
-    }
-    calculateAverageRenderTime() {
-        let total = 0;
-        let count = 0;
-        this.renderMetrics.forEach(metrics => {
-            metrics.forEach(metric => {
-                total += metric;
-                count++;
-            });
-        });
-        return count > 0 ? total / count : 0;
-    }
-    getCurrentMemoryUsage() {
-        return this.memorySnapshots[this.memorySnapshots.length - 1] || 0;
-    }
-    // Clear old metrics
-    reset() {
-        this.apiMetrics.clear();
-        this.renderMetrics.clear();
-        this.memorySnapshots = [];
-    }
+  }
+  /**
+   * Gets the performance metrics.
+   * @returns {Array<Object>} The performance metrics
+   */
+  getMetrics() {
+    return this.metrics;
+  }
+  /**
+   * Clears the performance metrics.
+   */
+  clearMetrics() {
+    this.metrics = [];
+  }
 }
 exports.performanceMonitor = PerformanceMonitor.getInstance();
 exports.performanceService = {
-    trackMetric: (name, value) => {
-        // Implementation
-    },
-    measureRender: (componentName, duration) => {
-        // Implementation
-    },
-    // ... other methods
+  trackMetric: (name, value) => {
+    // Implementation
+  },
+  measureRender: (componentName, duration) => {
+    // Implementation
+  },
+  // ... other methods
 };

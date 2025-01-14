@@ -1,350 +1,291 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
-import { EmotionDetector } from './emotionDetector';
-import type { 
-    CharacterNode, 
-    Relationship, 
-    RelationshipDynamics,
-    RelationshipContext,
-    EmotionAnalysis 
-} from '../types/analysis';
+import { createLogger } from '@/utils/logger';
+import { Character, CharacterRelation, RelationType } from '@/types/analysis';
+import * as nlp from 'compromise';
 
-interface InteractionContext {
-    text: string;
-    position: number;
-    emotionalContext?: EmotionAnalysis;
-    relationshipIndicators: string[];
+const logger = createLogger('analysis:relationshipAnalyzer');
+
+interface RelationshipPattern {
+  type: RelationType;
+  patterns: RegExp[];
+  weight: number;
 }
 
 export class RelationshipAnalyzer {
-    private readonly nlp: any;
-    private readonly emotionDetector: EmotionDetector;
-    private readonly relationshipPatterns: Map<string, RegExp>;
-    private readonly interactionPatterns: Map<string, RegExp>;
-    private readonly contextWindow: number = 150; // Increased context window
+  private static instance: RelationshipAnalyzer;
+  private relationshipPatterns: RelationshipPattern[];
 
-    constructor(nlp: any) {
-        this.nlp = nlp;
-        this.emotionDetector = new EmotionDetector();
-        this.relationshipPatterns = new Map([
-            ['family', /(?:father|mother|sister|brother|daughter|son|aunt|uncle|cousin|grandparent|family)/i],
-            ['friend', /(?:friend|companion|ally|partner|confidant|close|trust)/i],
-            ['romantic', /(?:love|lover|husband|wife|married|dating|attracted|relationship)/i],
-            ['professional', /(?:colleague|coworker|boss|employee|supervisor|subordinate|mentor|student)/i],
-            ['adversary', /(?:enemy|rival|opponent|adversary|nemesis|foe|antagonist)/i],
-            ['acquaintance', /(?:acquaintance|neighbor|associate|contact|familiar)/i]
-        ]);
+  private constructor() {
+    this.relationshipPatterns = [
+      {
+        type: 'family',
+        patterns: [
+          /(?:father|mother|parent|son|daughter|brother|sister|uncle|aunt|cousin)/i,
+          /(?:grandfather|grandmother|grandparent|grandson|granddaughter)/i,
+          /(?:related|family|blood|kin)/i,
+        ],
+        weight: 1.0,
+      },
+      {
+        type: 'friend',
+        patterns: [
+          /(?:friend|buddy|pal|companion|confidant)/i,
+          /(?:close|trust|confide|support|help)/i,
+          /(?:together|shared|bond|connection)/i,
+        ],
+        weight: 0.8,
+      },
+      {
+        type: 'romantic',
+        patterns: [
+          /(?:love|lover|partner|spouse|husband|wife)/i,
+          /(?:romantic|intimate|passion|desire|attract)/i,
+          /(?:kiss|embrace|date|court|marry)/i,
+        ],
+        weight: 0.9,
+      },
+      {
+        type: 'rival',
+        patterns: [
+          /(?:rival|enemy|opponent|adversary|nemesis)/i,
+          /(?:compete|fight|oppose|challenge|conflict)/i,
+          /(?:against|versus|hostile|antagonize)/i,
+        ],
+        weight: 0.7,
+      },
+      {
+        type: 'mentor',
+        patterns: [
+          /(?:mentor|teacher|guide|master|instructor)/i,
+          /(?:teach|train|instruct|guide|advise)/i,
+          /(?:learn|study|apprentice|pupil|student)/i,
+        ],
+        weight: 0.8,
+      },
+    ];
+  }
 
-        this.interactionPatterns = new Map([
-            ['positive', /(?:help|support|care|trust|respect|admire|like|enjoy|appreciate)/i],
-            ['negative', /(?:hate|distrust|despise|resent|dislike|oppose|fight|argue)/i],
-            ['neutral', /(?:know|meet|work|interact|deal|communicate|talk|discuss)/i],
-            ['complex', /(?:complicated|mixed|confused|uncertain|ambivalent|conflicted)/i]
-        ]);
+  public static getInstance(): RelationshipAnalyzer {
+    if (!RelationshipAnalyzer.instance) {
+      RelationshipAnalyzer.instance = new RelationshipAnalyzer();
     }
+    return RelationshipAnalyzer.instance;
+  }
 
-    async analyze(text: string, characters: CharacterNode[]): Promise<Relationship[]> {
-        performanceMonitor.startMeasurement('relationship-analysis');
+  public async analyzeRelationships(characters: Character[], text: string): Promise<void> {
+    try {
+      // Clear existing relationships
+      characters.forEach(char => char.relationships = []);
 
-        try {
-            const relationships: Relationship[] = [];
-            const characterPairs = this.generateCharacterPairs(characters);
+      // Analyze relationships between each pair of characters
+      for (let i = 0; i < characters.length; i++) {
+        for (let j = i + 1; j < characters.length; j++) {
+          const char1 = characters[i];
+          const char2 = characters[j];
 
-            // Analyze each pair of characters in parallel
-            const analysisPromises = characterPairs.map(pair => 
-                this.analyzeCharacterPair(text, pair[0], pair[1])
-            );
-
-            const results = await Promise.all(analysisPromises);
-            relationships.push(...results.filter((r): r is Relationship => r !== null));
-
-            // Post-process relationships for consistency
-            this.validateRelationships(relationships);
-            this.resolveConflictingRelationships(relationships);
-
-            performanceMonitor.endMeasurement('relationship-analysis');
-            return relationships;
-        } catch (error) {
-            logger.error('Relationship analysis error', { error });
-            throw error;
-        }
-    }
-
-    private generateCharacterPairs(characters: CharacterNode[]): [CharacterNode, CharacterNode][] {
-        const pairs: [CharacterNode, CharacterNode][] = [];
-        for (let i = 0; i < characters.length; i++) {
-            for (let j = i + 1; j < characters.length; j++) {
-                pairs.push([characters[i], characters[j]]);
-            }
-        }
-        return pairs;
-    }
-
-    private async analyzeCharacterPair(
-        text: string,
-        char1: CharacterNode,
-        char2: CharacterNode
-    ): Promise<Relationship | null> {
-        const contexts = await this.findInteractionContexts(text, char1, char2);
-        if (contexts.length === 0) return null;
-
-        const relationshipType = this.determineRelationshipType(contexts);
-        const dynamics = await this.analyzeDynamics(contexts);
-        const strength = this.calculateRelationshipStrength(contexts, dynamics);
-
-        if (strength > 0.3) { // Minimum relationship strength threshold
-            return {
-                character1: char1.name,
-                character2: char2.name,
-                type: relationshipType,
-                strength,
-                dynamics: dynamics.map(d => ({
-                    type: d.type,
-                    description: d.description,
-                    evidence: d.evidence
-                }))
-            };
-        }
-
-        return null;
-    }
-
-    private async findInteractionContexts(
-        text: string,
-        char1: CharacterNode,
-        char2: CharacterNode
-    ): Promise<InteractionContext[]> {
-        const contexts: InteractionContext[] = [];
-        const sentences = this.nlp.splitSentences(text);
-
-        for (let i = 0; i < sentences.length; i++) {
-            const sentence = sentences[i];
-            if (this.containsCharacters(sentence, char1.name, char2.name)) {
-                const surroundingContext = this.extractSurroundingContext(sentences, i);
-                const emotionalContext = await this.analyzeEmotionalContext(surroundingContext);
-                const relationshipIndicators = this.findRelationshipIndicators(surroundingContext);
-
-                contexts.push({
-                    text: surroundingContext,
-                    position: text.indexOf(sentence),
-                    emotionalContext,
-                    relationshipIndicators
-                });
-            }
-        }
-
-        return contexts;
-    }
-
-    private containsCharacters(text: string, char1: string, char2: string): boolean {
-        const normalizedText = text.toLowerCase();
-        return normalizedText.includes(char1.toLowerCase()) && 
-               normalizedText.includes(char2.toLowerCase());
-    }
-
-    private extractSurroundingContext(sentences: string[], currentIndex: number): string {
-        const contextSize = 2; // Number of sentences before and after
-        const start = Math.max(0, currentIndex - contextSize);
-        const end = Math.min(sentences.length, currentIndex + contextSize + 1);
-        return sentences.slice(start, end).join(' ');
-    }
-
-    private async analyzeEmotionalContext(context: string): Promise<EmotionAnalysis> {
-        return this.emotionDetector.analyze(context);
-    }
-
-    private findRelationshipIndicators(context: string): string[] {
-        const indicators: string[] = [];
-        for (const [type, pattern] of this.relationshipPatterns) {
-            if (pattern.test(context)) {
-                indicators.push(type);
-            }
-        }
-        for (const [type, pattern] of this.interactionPatterns) {
-            if (pattern.test(context)) {
-                indicators.push(type);
-            }
-        }
-        return indicators;
-    }
-
-    private determineRelationshipType(contexts: InteractionContext[]): string {
-        const typeCounts = new Map<string, number>();
-        
-        contexts.forEach(context => {
-            context.relationshipIndicators.forEach(indicator => {
-                typeCounts.set(indicator, (typeCounts.get(indicator) || 0) + 1);
+          const relationship = await this.analyzeCharacterPair(char1, char2, text);
+          if (relationship) {
+            // Add bidirectional relationships
+            char1.relationships.push(relationship);
+            char2.relationships.push({
+              ...relationship,
+              characterId: char1.id,
             });
-        });
-
-        // Weight recent interactions more heavily
-        const recentContexts = contexts.slice(-Math.ceil(contexts.length / 3));
-        recentContexts.forEach(context => {
-            context.relationshipIndicators.forEach(indicator => {
-                typeCounts.set(indicator, (typeCounts.get(indicator) || 0) + 0.5);
-            });
-        });
-
-        return Array.from(typeCounts.entries())
-            .sort((a, b) => b[1] - a[1])[0]?.[0] || 'unknown';
-    }
-
-    private async analyzeDynamics(contexts: InteractionContext[]): Promise<Array<{
-        type: string;
-        description: string;
-        evidence: string;
-    }>> {
-        const dynamics: Array<{
-            type: string;
-            description: string;
-            evidence: string;
-        }> = [];
-
-        // Analyze emotional progression
-        const emotionalProgression = contexts.map(c => c.emotionalContext?.dominantEmotions[0]);
-        const emotionalShifts = this.detectEmotionalShifts(emotionalProgression);
-
-        // Analyze interaction patterns
-        const interactionPatterns = this.analyzeInteractionPatterns(contexts);
-
-        // Combine emotional shifts and interaction patterns
-        dynamics.push(...emotionalShifts.map(shift => ({
-            type: 'emotional_shift',
-            description: `Relationship shows ${shift.description}`,
-            evidence: shift.evidence
-        })));
-
-        dynamics.push(...interactionPatterns.map(pattern => ({
-            type: 'interaction_pattern',
-            description: pattern.description,
-            evidence: pattern.evidence
-        })));
-
-        return dynamics;
-    }
-
-    private detectEmotionalShifts(emotionalProgression: Array<{
-        emotion: string;
-        intensity: number;
-    } | undefined>): Array<{
-        description: string;
-        evidence: string;
-    }> {
-        const shifts: Array<{
-            description: string;
-            evidence: string;
-        }> = [];
-
-        // Analyze emotional trends
-        const validEmotions = emotionalProgression.filter((e): e is NonNullable<typeof e> => e !== undefined);
-        if (validEmotions.length < 2) return shifts;
-
-        // Detect significant changes in emotion
-        for (let i = 1; i < validEmotions.length; i++) {
-            const prev = validEmotions[i - 1];
-            const curr = validEmotions[i];
-
-            if (prev.emotion !== curr.emotion) {
-                shifts.push({
-                    description: `emotional shift from ${prev.emotion} to ${curr.emotion}`,
-                    evidence: `Emotional intensity changed from ${prev.intensity} to ${curr.intensity}`
-                });
-            }
+          }
         }
+      }
 
-        return shifts;
+      logger.info(`Analyzed relationships between ${characters.length} characters`);
+    } catch (error) {
+      logger.error('Relationship analysis failed:', error);
+      throw error;
+    }
+  }
+
+  private async analyzeCharacterPair(char1: Character, char2: Character, text: string): Promise<CharacterRelation | null> {
+    const relationshipContext = this.extractRelationshipContext(text, char1.name, char2.name);
+    if (!relationshipContext.length) return null;
+
+    const relationships = await Promise.all(
+      relationshipContext.map(context => this.detectRelationshipType(context))
+    );
+
+    // Aggregate relationship types and calculate confidence
+    const typeScores = new Map<RelationType, number>();
+    let totalScore = 0;
+
+    relationships.forEach(rel => {
+      if (rel) {
+        const currentScore = typeScores.get(rel.type) || 0;
+        typeScores.set(rel.type, currentScore + rel.confidence);
+        totalScore += rel.confidence;
+      }
+    });
+
+    if (totalScore === 0) return null;
+
+    // Find the dominant relationship type
+    let dominantType: RelationType = 'unknown';
+    let highestScore = 0;
+
+    typeScores.forEach((score, type) => {
+      if (score > highestScore) {
+        highestScore = score;
+        dominantType = type;
+      }
+    });
+
+    const strength = Math.min(1, totalScore / relationships.length);
+    const interactions = this.countInteractions(text, char1.name, char2.name);
+
+    return {
+      characterId: char2.id,
+      type: dominantType,
+      strength,
+      interactions,
+      context: relationshipContext[0], // Store the most relevant context
+    };
+  }
+
+  private extractRelationshipContext(text: string, name1: string, name2: string): string[] {
+    const sentences = text.match(/[^.!?]+[.!?]+/g) || [];
+    return sentences.filter(sentence => 
+      sentence.includes(name1) && sentence.includes(name2)
+    );
+  }
+
+  private async detectRelationshipType(context: string): Promise<{ type: RelationType; confidence: number } | null> {
+    let highestConfidence = 0;
+    let detectedType: RelationType = 'unknown';
+
+    for (const pattern of this.relationshipPatterns) {
+      const confidence = this.calculatePatternConfidence(context, pattern);
+      if (confidence > highestConfidence) {
+        highestConfidence = confidence;
+        detectedType = pattern.type;
+      }
     }
 
-    private analyzeInteractionPatterns(contexts: InteractionContext[]): Array<{
-        description: string;
-        evidence: string;
-    }> {
-        const patterns: Array<{
-            description: string;
-            evidence: string;
-        }> = [];
+    return highestConfidence > 0
+      ? { type: detectedType, confidence: highestConfidence }
+      : null;
+  }
 
-        // Count interaction types
-        const interactionCounts = new Map<string, number>();
-        contexts.forEach(context => {
-            context.relationshipIndicators.forEach(indicator => {
-                interactionCounts.set(indicator, (interactionCounts.get(indicator) || 0) + 1);
-            });
-        });
+  private calculatePatternConfidence(context: string, pattern: RelationshipPattern): number {
+    const matches = pattern.patterns.reduce((count, regex) => {
+      return count + (context.match(regex) || []).length;
+    }, 0);
 
-        // Identify dominant patterns
-        const totalInteractions = Array.from(interactionCounts.values())
-            .reduce((sum, count) => sum + count, 0);
+    return matches * pattern.weight;
+  }
 
-        interactionCounts.forEach((count, type) => {
-            const percentage = (count / totalInteractions) * 100;
-            if (percentage > 30) { // Significant pattern threshold
-                patterns.push({
-                    description: `Shows predominantly ${type} interactions`,
-                    evidence: `${Math.round(percentage)}% of interactions are ${type}`
-                });
-            }
-        });
+  private countInteractions(text: string, name1: string, name2: string): number {
+    const pattern = new RegExp(
+      `${name1}[^.!?]*${name2}|${name2}[^.!?]*${name1}`,
+      'gi'
+    );
+    return (text.match(pattern) || []).length;
+  }
 
-        return patterns;
+  public async analyzeGroupDynamics(characters: Character[]): Promise<{
+    centralCharacters: string[];
+    groups: Array<{ members: string[]; type: string }>;
+  }> {
+    const centralityScores = new Map<string, number>();
+    const relationships = new Map<string, Set<string>>();
+
+    // Calculate centrality scores and build relationship graph
+    characters.forEach(char => {
+      let score = 0;
+      const connections = new Set<string>();
+
+      char.relationships.forEach(rel => {
+        score += rel.strength;
+        connections.add(rel.characterId);
+      });
+
+      centralityScores.set(char.id, score);
+      relationships.set(char.id, connections);
+    });
+
+    // Identify central characters (top 20% by centrality)
+    const sortedChars = Array.from(centralityScores.entries())
+      .sort(([, a], [, b]) => b - a);
+    const centralCount = Math.max(1, Math.ceil(characters.length * 0.2));
+    const centralCharacters = sortedChars
+      .slice(0, centralCount)
+      .map(([id]) => id);
+
+    // Identify groups using community detection
+    const groups = this.detectCommunities(relationships);
+
+    return {
+      centralCharacters,
+      groups: groups.map(group => ({
+        members: Array.from(group),
+        type: this.determineGroupType(group, characters),
+      })),
+    };
+  }
+
+  private detectCommunities(relationships: Map<string, Set<string>>): Set<string>[] {
+    const visited = new Set<string>();
+    const communities: Set<string>[] = [];
+
+    for (const [char] of relationships) {
+      if (visited.has(char)) continue;
+
+      const community = new Set<string>();
+      const queue = [char];
+
+      while (queue.length > 0) {
+        const current = queue.shift()!;
+        if (visited.has(current)) continue;
+
+        visited.add(current);
+        community.add(current);
+
+        const connections = relationships.get(current) || new Set();
+        for (const connected of connections) {
+          if (!visited.has(connected)) {
+            queue.push(connected);
+          }
+        }
+      }
+
+      if (community.size > 0) {
+        communities.push(community);
+      }
     }
 
-    private calculateRelationshipStrength(
-        contexts: InteractionContext[],
-        dynamics: Array<{ type: string; description: string; evidence: string; }>
-    ): number {
-        let strength = 0;
+    return communities;
+  }
 
-        // Factor 1: Frequency of interactions
-        strength += Math.min(contexts.length / 10, 0.4); // Max 0.4 from frequency
+  private determineGroupType(group: Set<string>, characters: Character[]): string {
+    const groupMembers = characters.filter(char => group.has(char.id));
+    const relationships = groupMembers.flatMap(char => char.relationships);
 
-        // Factor 2: Emotional intensity
-        const averageEmotionalIntensity = contexts.reduce((sum, context) => 
-            sum + (context.emotionalContext?.emotionalIntensity || 0), 0) / contexts.length;
-        strength += averageEmotionalIntensity * 0.3; // Max 0.3 from emotional intensity
+    // Count relationship types within the group
+    const typeCounts = new Map<RelationType, number>();
+    relationships.forEach(rel => {
+      if (group.has(rel.characterId)) {
+        const count = typeCounts.get(rel.type) || 0;
+        typeCounts.set(rel.type, count + 1);
+      }
+    });
 
-        // Factor 3: Relationship indicators
-        const uniqueIndicators = new Set(
-            contexts.flatMap(c => c.relationshipIndicators)
-        ).size;
-        strength += Math.min(uniqueIndicators / 5, 0.2); // Max 0.2 from indicators
+    // Determine dominant relationship type
+    let dominantType: RelationType = 'unknown';
+    let maxCount = 0;
 
-        // Factor 4: Dynamic complexity
-        strength += Math.min(dynamics.length / 5, 0.1); // Max 0.1 from dynamics
+    typeCounts.forEach((count, type) => {
+      if (count > maxCount) {
+        maxCount = count;
+        dominantType = type;
+      }
+    });
 
-        return Math.min(1, strength);
-    }
+    return dominantType;
+  }
+}
 
-    private validateRelationships(relationships: Relationship[]): void {
-        relationships.forEach(relationship => {
-            if (relationship.strength < 0 || relationship.strength > 1) {
-                logger.warn('Invalid relationship strength detected', { relationship });
-                relationship.strength = Math.max(0, Math.min(1, relationship.strength));
-            }
-        });
-    }
-
-    private resolveConflictingRelationships(relationships: Relationship[]): void {
-        const relationshipMap = new Map<string, Relationship>();
-
-        relationships.forEach(relationship => {
-            const key = [relationship.character1, relationship.character2]
-                .sort()
-                .join('_');
-
-            const existing = relationshipMap.get(key);
-            if (existing) {
-                // Keep the relationship with higher strength or more recent dynamics
-                if (relationship.strength > existing.strength || 
-                    relationship.dynamics.length > existing.dynamics.length) {
-                    relationshipMap.set(key, relationship);
-                }
-            } else {
-                relationshipMap.set(key, relationship);
-            }
-        });
-
-        relationships.length = 0;
-        relationships.push(...Array.from(relationshipMap.values()));
-    }
-} 
+export const relationshipAnalyzer = RelationshipAnalyzer.getInstance(); 

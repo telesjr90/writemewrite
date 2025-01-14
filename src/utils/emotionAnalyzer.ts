@@ -1,68 +1,93 @@
-import { EmotionalState, EmotionalTransition } from '../types/characterDevelopment';
+import { NLPProcessor } from './nlp/processor';
 
 export class EmotionAnalyzer {
-    private readonly emotionLexicon: Map<string, number>;
-    private readonly emotionPatterns: EmotionPattern[];
+  private nlp: NLPProcessor;
+  private emotionLexicon: Map<string, string>;
+  private emotionPatterns: RegExp[];
 
-    constructor() {
-        this.emotionLexicon = this.loadEmotionLexicon();
-        this.emotionPatterns = this.defineEmotionPatterns();
-    }
+  constructor() {
+    this.nlp = new NLPProcessor();
+    this.emotionLexicon = this.loadEmotionLexicon();
+    this.emotionPatterns = this.defineEmotionPatterns();
+  }
 
-    async analyzeEmotionalState(text: string): Promise<EmotionalState> {
-        const emotions = await this.detectEmotions(text);
-        const intensity = this.calculateEmotionalIntensity(emotions);
-        const dominantEmotion = this.identifyDominantEmotion(emotions);
+  private loadEmotionLexicon(): Map<string, string> {
+    // Mock emotion lexicon
+    return new Map([
+      ['happy', 'joy'],
+      ['sad', 'sadness'],
+      ['angry', 'anger'],
+      ['afraid', 'fear'],
+      ['surprised', 'surprise'],
+      ['disgusted', 'disgust'],
+    ]);
+  }
 
+  private defineEmotionPatterns(): RegExp[] {
+    return [
+      /\b(happy|joyful|delighted)\b/i,
+      /\b(sad|depressed|unhappy)\b/i,
+      /\b(angry|furious|enraged)\b/i,
+      /\b(afraid|scared|fearful)\b/i,
+      /\b(surprised|shocked|amazed)\b/i,
+      /\b(disgusted|repulsed|revolted)\b/i,
+    ];
+  }
+
+  async analyzeEmotionalState(text: string) {
+    const sentimentResult = await this.nlp.analyzeSentiment(text);
+    const entitySentiments = await this.nlp.analyzeEntitySentiment(text);
+    const emotionMatches = this.findEmotionMatches(text);
+
+    return {
+      overallSentiment: sentimentResult.documentSentiment,
+      entityEmotions: entitySentiments,
+      detectedEmotions: emotionMatches,
+      emotionalProfile: this.generateEmotionalProfile(
+        sentimentResult,
+        emotionMatches
+      ),
+    };
+  }
+
+  private findEmotionMatches(
+    text: string
+  ): { emotion: string; matches: string[] }[] {
+    return this.emotionPatterns
+      .map(pattern => {
+        const matches = text.match(pattern) || [];
         return {
-            emotions,
-            intensity,
-            dominantEmotion,
-            timestamp: new Date(),
-            context: this.extractEmotionalContext(text)
+          emotion:
+            this.emotionLexicon.get(matches[0]?.toLowerCase() || '') ||
+            'neutral',
+          matches: matches.map(m => m.toLowerCase()),
         };
-    }
+      })
+      .filter(result => result.matches.length > 0);
+  }
 
-    identifyEmotionalTransitions(
-        states: EmotionalState[]
-    ): EmotionalTransition[] {
-        const transitions: EmotionalTransition[] = [];
-        
-        for (let i = 1; i < states.length; i++) {
-            const change = this.calculateEmotionalChange(
-                states[i-1],
-                states[i]
-            );
-            
-            if (this.isSignificantTransition(change)) {
-                transitions.push({
-                    from: states[i-1],
-                    to: states[i],
-                    magnitude: change.magnitude,
-                    type: this.categorizeTransition(change)
-                });
-            }
-        }
-        
-        return transitions;
-    }
+  private generateEmotionalProfile(
+    sentimentResult: any,
+    emotionMatches: any[]
+  ) {
+    return {
+      dominantEmotion: this.calculateDominantEmotion(emotionMatches),
+      intensity: Math.abs(sentimentResult.documentSentiment.score),
+      stability: this.calculateEmotionalStability(emotionMatches),
+      complexity: emotionMatches.length,
+    };
+  }
 
-    private calculateEmotionalChange(
-        previous: EmotionalState,
-        current: EmotionalState
-    ): EmotionalChange {
-        // Calculate emotional vector changes
-        const changes = new Map<string, number>();
-        
-        for (const [emotion, intensity] of current.emotions) {
-            const previousIntensity = previous.emotions.get(emotion) || 0;
-            changes.set(emotion, intensity - previousIntensity);
-        }
-        
-        return {
-            changes,
-            magnitude: this.calculateChangeMagnitude(changes),
-            direction: this.determineChangeDirection(changes)
-        };
-    }
-} 
+  private calculateDominantEmotion(emotionMatches: any[]): string {
+    if (emotionMatches.length === 0) return 'neutral';
+    return emotionMatches.reduce((prev, current) =>
+      current.matches.length > prev.matches.length ? current : prev
+    ).emotion;
+  }
+
+  private calculateEmotionalStability(emotionMatches: any[]): number {
+    if (emotionMatches.length <= 1) return 1.0;
+    const uniqueEmotions = new Set(emotionMatches.map(m => m.emotion)).size;
+    return 1 - uniqueEmotions / emotionMatches.length;
+  }
+}

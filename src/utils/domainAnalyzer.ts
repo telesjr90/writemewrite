@@ -67,4 +67,32 @@ export class DomainAnalyzer {
     ): DomainRelationship[] {
         return this.relationshipAnalyzer.analyzeRelationships(primary, secondary);
     }
+}
+
+export class DomainElementDetector {
+    detectElements(text: string) {
+        return [];
+    }
+}
+
+export class DomainRelationshipAnalyzer {
+    analyzeRelationships(elements: any[]) {
+        return [];
+    }
+}
+
+export class DomainContextAnalyzer {
+    analyzeContext(text: string) {
+        return {};
+    }
+}
+
+export class DomainMetricsCalculator {
+    calculateMetrics(elements: any[], relationships: any[]) {
+        return {
+            density: 0,
+            complexity: 0,
+            cohesion: 0
+        };
+    }
 } 

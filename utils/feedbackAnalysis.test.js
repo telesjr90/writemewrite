@@ -1,59 +1,59 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { analyzeFeedback } from './feedbackAnalysis';
-import { globalCache } from './cache';
-import { ValidationError, APIError } from '../utils/errors';
+'use strict';
+Object.defineProperty(exports, '__esModule', { value: true });
+const { analyzeFeedback } = require('./feedbackAnalysis');
+const { globalCache } = require('./cache');
+const { ValidationError, APIError } = require('./errors');
 
-vi.mock('@google-cloud/language');
-vi.mock('./cache');
+jest.mock('./cache');
 
 describe('Feedback Analysis', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
-        globalCache.clear();
-    });
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
 
-    describe('Input Validation', () => {
-        it('throws ValidationError for empty text', async () => {
-            await expect(analyzeFeedback('')).rejects.toThrow(ValidationError);
-        });
+  it('analyzes feedback correctly', async () => {
+    const mockFeedback = {
+      text: 'Great story structure but characters need more depth',
+      rating: 4,
+    };
 
-        it('throws ValidationError for non-string input', async () => {
-            await expect(analyzeFeedback(null)).rejects.toThrow(ValidationError);
-            await expect(analyzeFeedback(123)).rejects.toThrow(ValidationError);
-        });
-    });
+    const result = await analyzeFeedback(mockFeedback);
 
-    describe('API Integration', () => {
-        it('returns correct feedback structure', async () => {
-            const result = await analyzeFeedback('Sample text');
-            expect(result).toHaveProperty('sentimentScore');
-            expect(result).toHaveProperty('sentimentMagnitude');
-            expect(result).toHaveProperty('entities');
-        });
+    expect(result).toHaveProperty('sentiment');
+    expect(result).toHaveProperty('topics');
+    expect(result.sentiment).toBeGreaterThan(0);
+  });
 
-        it('handles API errors correctly', async () => {
-            // Mock API failure
-            vi.spyOn(global, 'fetch').mockRejectedValueOnce(new Error('API Error'));
-            await expect(analyzeFeedback('Sample text')).rejects.toThrow(APIError);
-        });
-    });
+  it('caches analysis results', async () => {
+    const mockFeedback = {
+      text: 'Interesting plot twists',
+      rating: 5,
+    };
 
-    describe('Caching', () => {
-        it('returns cached result for repeated analysis', async () => {
-            const text = 'Sample text';
-            const firstResult = await analyzeFeedback(text);
-            const secondResult = await analyzeFeedback(text);
-            expect(secondResult).toEqual(firstResult);
-        });
+    await analyzeFeedback(mockFeedback);
 
-        it('makes new API call after cache expiry', async () => {
-            const text = 'Sample text';
-            const firstResult = await analyzeFeedback(text);
-            await new Promise(resolve => setTimeout(resolve, 5100)); // Wait for cache to expire
-            const secondResult = await analyzeFeedback(text);
-            expect(secondResult).not.toBe(firstResult);
-        });
-    });
+    expect(globalCache.set).toHaveBeenCalled();
+  });
+
+  it('throws validation error for invalid feedback', async () => {
+    const invalidFeedback = {
+      text: '',
+      rating: 6,
+    };
+
+    await expect(analyzeFeedback(invalidFeedback)).rejects.toThrow(
+      ValidationError
+    );
+  });
+
+  it('handles API errors gracefully', async () => {
+    const mockFeedback = {
+      text: 'Test feedback',
+      rating: 3,
+    };
+
+    globalCache.get.mockRejectedValueOnce(new Error('API Error'));
+
+    await expect(analyzeFeedback(mockFeedback)).rejects.toThrow(APIError);
+  });
 });

@@ -1,6 +1,6 @@
-import { useEffect, useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
+import { monitoring } from '../infrastructure/observability/monitoring';
 import { security } from '../services/security';
-import { monitoring } from '../services/monitoring';
 import { useAuth } from './useAuth';
 
 interface UseSecurityOptions {
@@ -23,33 +23,42 @@ export function useSecurity(options: UseSecurityOptions = {}) {
     };
   }, []);
 
-  const validateData = useCallback((data: unknown, schema: any) => {
-    if (!options.validateInput) return true;
-    return security.validateInput(data, schema);
-  }, [options.validateInput]);
+  const validateData = useCallback(
+    (data: unknown, schema: any) => {
+      if (!options.validateInput) return true;
+      return security.validateInput(data, schema);
+    },
+    [options.validateInput]
+  );
 
-  const checkPermissions = useCallback((permissions: string[]) => {
-    if (!options.checkPermissions || !user?.id) return false;
-    return permissions.every(p => security.checkPermission(user.id, p));
-  }, [options.checkPermissions, user?.id]);
+  const checkPermissions = useCallback(
+    (permissions: string[]) => {
+      if (!options.checkPermissions || !user?.id) return false;
+      return permissions.every(p => security.checkPermission(user.id, p));
+    },
+    [options.checkPermissions, user?.id]
+  );
 
   const checkRateLimit = useCallback(() => {
     if (!options.enforceRateLimit || !user?.id) return true;
     return security.checkRateLimit(user.id);
   }, [options.enforceRateLimit, user?.id]);
 
-  const handleSecurityError = useCallback((error: Error, context: string) => {
-    monitoring.logEvent('security_error', {
-      context,
-      error: error.message,
-      userId: user?.id
-    });
-  }, [user?.id]);
+  const handleSecurityError = useCallback(
+    (error: Error, context: string) => {
+      monitoring.logEvent('security_error', {
+        context,
+        error: error.message,
+        userId: user?.id,
+      });
+    },
+    [user?.id]
+  );
 
   return {
     validateData,
     checkPermissions,
     checkRateLimit,
-    handleSecurityError
+    handleSecurityError,
   };
-} 
+}

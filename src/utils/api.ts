@@ -3,13 +3,15 @@ import { APIError } from './errors';
 import { errorTracker } from './errorTracking';
 import { performanceMonitor } from './performance';
 
-const api = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL,
-    timeout: 10000,
+const config = {
+    baseURL: process.env.VITE_API_BASE_URL || 'http://localhost:3000',
+    timeout: 5000,
     headers: {
         'Content-Type': 'application/json'
     }
-});
+};
+
+export const api = axios.create(config);
 
 interface APIRequestConfig extends AxiosRequestConfig {
     skipErrorHandling?: boolean;

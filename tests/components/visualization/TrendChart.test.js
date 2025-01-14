@@ -1,7 +1,8 @@
+import { fireEvent, render, screen } from '../../../src/__tests__/utils/test-utils';
 "use strict";
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+;
 import { TrendChart } from '../../../components/visualization/TrendChart';
 import { monitoring } from '../../../services/monitoring';
 

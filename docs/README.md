@@ -1,54 +1,54 @@
 # Project Documentation
 
-## Overview
-This documentation provides comprehensive information about the project's architecture, components, and integration patterns.
+## Directory Structure
 
-## Table of Contents
+```
+/docs
+├── api/                    # API Documentation
+│   ├── endpoints/         # API endpoint documentation
+│   └── schemas/          # Data schemas and types
+├── architecture/          # Architecture Documentation
+│   ├── diagrams/         # Architecture diagrams
+│   └── decisions/        # Architecture Decision Records (ADRs)
+├── guides/               # User and Developer Guides
+│   ├── development/     # Development guides
+│   ├── deployment/      # Deployment guides
+│   └── troubleshooting/ # Troubleshooting guides
+├── implementation/       # Implementation Details
+│   ├── features/        # Feature documentation
+│   └── components/      # Component documentation
+└── security/            # Security Documentation
+    ├── audits/          # Security audit reports
+    └── checklists/      # Security checklists
+```
 
-### Getting Started
-- [Quick Start](./getting-started/quick-start.md)
-- [Installation](./getting-started/installation.md)
-- [Configuration](./getting-started/configuration.md)
+## Documentation Standards
 
-### Components
-- [Analysis Components](./components/analysis.md)
-  - [Belief System Analysis](./components/analysis/belief-system.md)
-  - [Cognitive Analysis](./components/analysis/cognitive.md)
-  - [Domain Analysis](./components/analysis/domain.md)
-  - [Impact Analysis](./components/analysis/impact.md)
-  - [Trend Analysis](./components/analysis/trend.md)
+### File Format
 
-- [Visualization Components](./components/visualization.md)
-  - [Charts and Graphs](./components/visualization/charts.md)
-  - [Interactive Maps](./components/visualization/maps.md)
-  - [Data Tables](./components/visualization/tables.md)
-  - [Advanced Features](./components/visualization/advanced.md)
+- Use Markdown (.md) for all documentation
+- Include a table of contents for files longer than 100 lines
+- Use relative links for cross-referencing
 
-### Services
-- [Monitoring](./services/monitoring.md)
-- [Security](./services/security.md)
-- [Performance](./services/performance.md)
+### Naming Conventions
 
-### Integration
-- [API Reference](./api/reference.md)
-- [Authentication](./api/authentication.md)
-- [Error Handling](./api/errors.md)
-- [Rate Limiting](./api/rate-limiting.md)
+- Use kebab-case for file names
+- Prefix date-specific files with ISO date (YYYY-MM-DD)
+- Use descriptive, action-oriented names
 
-### Development
-- [Architecture](./development/architecture.md)
-- [Code Style](./development/code-style.md)
-- [Testing](./development/testing.md)
-- [Performance Optimization](./development/performance.md)
+### Content Guidelines
 
-### Deployment
-- [Build Process](./deployment/build.md)
-- [Environment Setup](./deployment/environment.md)
-- [Monitoring](./deployment/monitoring.md)
-- [Security](./deployment/security.md)
+- Keep documentation up-to-date with code changes
+- Include examples where appropriate
+- Maintain a clear separation of concerns
+- Link to relevant external resources
 
 ## Contributing
-Please read our [Contributing Guide](./CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
 
-## License
-This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details. 
+Please follow these guidelines when adding or updating documentation:
+
+1. Place documentation in the appropriate directory
+2. Update the relevant README.md files
+3. Maintain the established format and structure
+4. Include necessary metadata (date, author, version)
+5. Cross-reference related documentation

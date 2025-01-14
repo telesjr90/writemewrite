@@ -1,0 +1,203 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+
+  &.fullWidth {
+    width: 100%;
+  }
+
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+
+    .radioWrapper {
+      cursor: not-allowed;
+    }
+  }
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+
+  .required {
+    color: $danger-color;
+    margin-left: $spacing-xs;
+  }
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+
+  &.inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
+}
+
+.radioWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  cursor: pointer;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+
+  &:focus + .radiomark {
+    box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+  }
+
+  &:focus:not(:focus-visible) + .radiomark {
+    box-shadow: none;
+  }
+
+  &:checked + .radiomark {
+    border-color: $primary-color;
+
+    &::after {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  &.error + .radiomark {
+    border-color: $danger-color;
+
+    &:focus {
+      box-shadow: 0 0 0 2px rgba($danger-color, 0.2);
+    }
+
+    &::after {
+      background-color: $danger-color;
+    }
+  }
+
+  &:disabled + .radiomark {
+    background-color: var(--disabled-bg);
+    border-color: var(--border-color);
+    cursor: not-allowed;
+
+    &::after {
+      background-color: var(--border-color);
+    }
+  }
+}
+
+.radiomark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: 50%;
+  transition: all $transition-base;
+  flex-shrink: 0;
+
+  &::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: $primary-color;
+    transform: scale(0);
+    opacity: 0;
+    transition: all $transition-base;
+  }
+}
+
+// Sizes
+.sm {
+  .radiomark {
+    width: 14px;
+    height: 14px;
+
+    &::after {
+      width: 8px;
+      height: 8px;
+    }
+  }
+
+  .optionLabel {
+    font-size: 0.875rem;
+  }
+}
+
+.md {
+  .radiomark {
+    width: 18px;
+    height: 18px;
+
+    &::after {
+      width: 10px;
+      height: 10px;
+    }
+  }
+
+  .optionLabel {
+    font-size: 1rem;
+  }
+}
+
+.lg {
+  .radiomark {
+    width: 22px;
+    height: 22px;
+
+    &::after {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .optionLabel {
+    font-size: 1.125rem;
+  }
+}
+
+.optionLabel {
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.description {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-left: calc(18px + #{$spacing-xs});
+
+  &.error {
+    color: $danger-color;
+  }
+}
+
+// Hover effects
+.radioWrapper:hover:not(.disabled) {
+  .radiomark {
+    border-color: var(--border-hover);
+  }
+
+  .radio:checked + .radiomark {
+    border-color: darken($primary-color, 5%);
+
+    &::after {
+      background-color: darken($primary-color, 5%);
+    }
+  }
+}

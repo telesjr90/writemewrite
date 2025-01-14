@@ -1,0 +1,187 @@
+@import '../../styles/variables';
+
+.chaptersPage {
+  padding: $spacing-md;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+
+  h1 {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+}
+
+.addButton {
+  padding: $spacing-sm $spacing-md;
+  background-color: $primary-color;
+  color: white;
+  border: none;
+  border-radius: $border-radius;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: darken($primary-color, 10%);
+  }
+}
+
+.toolbar {
+  display: flex;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+}
+
+.search {
+  flex: 1;
+  min-width: 200px;
+
+  input {
+    width: 100%;
+    padding: $spacing-sm;
+    border: $border-width solid var(--border-color);
+    border-radius: $border-radius;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+    }
+  }
+}
+
+.filters {
+  display: flex;
+  gap: $spacing-sm;
+
+  select {
+    padding: $spacing-sm;
+    border: $border-width solid var(--border-color);
+    border-radius: $border-radius;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+    }
+  }
+}
+
+.chapterList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  overflow-y: auto;
+  flex: 1;
+  @include scrollbar;
+}
+
+.chapterCard {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: $shadow-sm;
+  }
+}
+
+.chapterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+
+  h3 {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--text-color);
+  }
+}
+
+.statusBadge {
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.statusComplete {
+  background-color: rgba($success-color, 0.1);
+  color: $success-color;
+}
+
+.statusInProgress {
+  background-color: rgba($primary-color, 0.1);
+  color: $primary-color;
+}
+
+.statusReview {
+  background-color: rgba($warning-color, 0.1);
+  color: $warning-color;
+}
+
+.statusDraft {
+  background-color: rgba($secondary-color, 0.1);
+  color: $secondary-color;
+}
+
+.chapterDetails {
+  display: flex;
+  gap: $spacing-md;
+  color: $secondary-color;
+  font-size: 0.9em;
+  margin-bottom: $spacing-sm;
+}
+
+.chapterActions {
+  display: flex;
+  gap: $spacing-sm;
+  justify-content: flex-end;
+
+  button {
+    padding: $spacing-xs $spacing-sm;
+    border: $border-width solid var(--border-color);
+    border-radius: $border-radius;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover {
+      border-color: $primary-color;
+      color: $primary-color;
+    }
+  }
+
+  .editButton {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+    color: $primary-color;
+
+    &:hover {
+      background-color: rgba($primary-color, 0.2);
+    }
+  }
+
+  .moreButton {
+    padding: $spacing-xs $spacing-xs;
+    font-weight: bold;
+  }
+}

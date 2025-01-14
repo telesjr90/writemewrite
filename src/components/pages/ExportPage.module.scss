@@ -1,0 +1,205 @@
+@import '../../styles/variables';
+
+.exportPage {
+  padding: $spacing-md;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+
+  h1 {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+}
+
+.content {
+  display: flex;
+  gap: $spacing-xl;
+  flex: 1;
+}
+
+.exportSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.sectionTitle {
+  font-size: 1.2em;
+  font-weight: 500;
+  color: var(--text-color);
+  margin-bottom: $spacing-sm;
+}
+
+.exportCard {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: $shadow-sm;
+  }
+}
+
+.formatOption {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-sm;
+  cursor: pointer;
+  border-radius: $border-radius;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+  }
+
+  input[type='radio'] {
+    margin: 0;
+  }
+
+  .formatIcon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $primary-color;
+  }
+
+  .formatInfo {
+    flex: 1;
+
+    .formatTitle {
+      font-weight: 500;
+      color: var(--text-color);
+      margin-bottom: 2px;
+    }
+
+    .formatDescription {
+      font-size: 0.9em;
+      color: $secondary-color;
+    }
+  }
+}
+
+.optionsCard {
+  @extend .exportCard;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.optionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+
+  label {
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 2px;
+  }
+
+  select {
+    padding: $spacing-sm;
+    border: $border-width solid var(--border-color);
+    border-radius: $border-radius;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+    }
+  }
+
+  .checkbox {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    color: var(--text-color);
+    cursor: pointer;
+
+    input[type='checkbox'] {
+      margin: 0;
+    }
+  }
+}
+
+.previewCard {
+  @extend .exportCard;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+
+  .previewContent {
+    flex: 1;
+    padding: $spacing-sm;
+    border: $border-width solid var(--border-color);
+    border-radius: $border-radius;
+    background-color: rgba($secondary-color, 0.05);
+    font-family: monospace;
+    font-size: 0.9em;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    @include scrollbar;
+  }
+}
+
+.exportActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+
+  button {
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $border-radius;
+    font-weight: 500;
+    cursor: pointer;
+    transition: $transition-base;
+  }
+
+  .cancelButton {
+    border: $border-width solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+
+    &:hover {
+      border-color: $primary-color;
+      color: $primary-color;
+    }
+  }
+
+  .exportButton {
+    background-color: $primary-color;
+    color: white;
+    border: none;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+    }
+
+    &:disabled {
+      background-color: rgba($primary-color, 0.5);
+      cursor: not-allowed;
+    }
+  }
+}

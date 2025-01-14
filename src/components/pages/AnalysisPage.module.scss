@@ -1,0 +1,201 @@
+@import '../../styles/variables';
+
+.analysisPage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.editorToolbar {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border-bottom: $border-width solid var(--border-color);
+  background-color: var(--bg-color);
+}
+
+.toolbarButton {
+  padding: $spacing-xs $spacing-md;
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.1);
+    border-color: $primary-color;
+  }
+}
+
+.analysisPageContent {
+  flex: 1;
+  padding: $spacing-lg;
+  overflow-y: auto;
+}
+
+.analysisSection {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+
+  h2 {
+    font-size: 1.4em;
+    font-weight: 500;
+    margin: 0 0 $spacing-md;
+    color: var(--text-color);
+  }
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $spacing-md;
+}
+
+.metricItem {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.metricContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.metricValue {
+  font-size: 2em;
+  font-weight: 500;
+  color: $primary-color;
+  margin-bottom: $spacing-xs;
+}
+
+.metricLabel {
+  font-size: 0.9em;
+  color: $secondary-color;
+}
+
+.progressContainer {
+  margin-bottom: $spacing-md;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xs;
+  color: var(--text-color);
+}
+
+.progressTrack {
+  height: 8px;
+  background-color: rgba($primary-color, 0.1);
+  border-radius: $border-radius;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background-color: $primary-color;
+  border-radius: $border-radius;
+  transition: width 0.3s ease;
+}
+
+.characterList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.characterItem {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.characterInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.characterName {
+  font-size: 1.1em;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.characterStats {
+  display: flex;
+  gap: $spacing-md;
+  color: $secondary-color;
+  font-size: 0.9em;
+}
+
+.suggestionsList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.suggestionItem {
+  background-color: var(--bg-color);
+  border: $border-width solid var(--border-color);
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  transition: $transition-base;
+
+  strong {
+    display: block;
+    margin-bottom: $spacing-xs;
+    color: var(--text-color);
+  }
+
+  p {
+    margin: 0;
+    color: $secondary-color;
+    font-size: 0.9em;
+  }
+
+  &.suggestionImprovement {
+    border-left: 4px solid $primary-color;
+  }
+
+  &.suggestionWarning {
+    border-left: 4px solid $warning-color;
+  }
+
+  &.suggestionInfo {
+    border-left: 4px solid $info-color;
+  }
+
+  &:hover {
+    transform: translateX(4px);
+  }
+}
