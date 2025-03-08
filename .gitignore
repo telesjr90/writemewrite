@@ -8,6 +8,13 @@ ENV/
 nlp_backend/venv/
 .Python
 pyvenv.cfg
+python*/
+Scripts/
+Lib/
+Include/
+bin/
+lib64/
+share/
 
 # Python cache files
 __pycache__/
@@ -29,6 +36,9 @@ MANIFEST
 wheels/
 share/python-wheels/
 .installed.cfg
+*.marisa
+*.bin
+*.pkl
 
 # Node dependencies
 node_modules/
@@ -50,6 +60,8 @@ yarn-error.log*
 *~
 .DS_Store
 Thumbs.db
+desktop.ini
+*.code-workspace
 
 # Environment files
 .env
@@ -70,6 +82,9 @@ Thumbs.db
 *.exe
 *.o
 *.a
+*.lib
+*.exp
+*.out
 
 # Test coverage and reports
 coverage/
@@ -79,6 +94,12 @@ coverage.xml
 *.py,cover
 .hypothesis/
 .pytest_cache/
+__tests__backup/
+tests_backup/
+test-results/
+playwright-report/
+cypress/videos/
+cypress/screenshots/
 
 # Logs and databases
 *.log
@@ -86,7 +107,59 @@ coverage.xml
 *.db
 *.sql
 *.sqlite3
+logs/
+analysis-output/*.log
 
 # Project specific
-analysis-output/*.log
+analysis-output/
 cleanup-plan.json
+test-consolidation-plan.json
+fileanalysis_*.txt
+*_copy.*
+*copy.md
+*copy.html
+*.bak
+temp/
+tmp/
+
+# Duplicate test data (use symbolic links instead)
+test-data/large-domains.json
+__tests__/fixtures/large-domains.json
+
+# Documentation duplicates (centralize in docs/)
+**/docs/duplicates/
+**/documentation/duplicates/
+
+# Build artifacts
+monitoring/dashboard/export/duplicates/
+dramatica_JSON/duplicates/
+
+# Backup files
+*.bak
+*.old
+*.tmp
+*temp*
+*backup*
+*copy*
+~*
+*.orig
+consolidated-backups-*/
+archived-backups-*/
+
+# Additional backup patterns
+**/__tests__backup/**
+**/tests_backup/**
+**/*backup*/**
+**/*_backup/**
+**/*_backup.*
+**/*backup.*
+**/*copy.*
+**/*_copy.*
+**/*_copy/**
+src/**/__tests__/**/backup*
+src/**/__tests__/**/*backup*
+src/**/__tests__/**/*_backup*
+src/**/__tests__/**/*backup*/**
+src/**/__tests__/**/*_backup*/**
+src/**/__tests__/**/tests_backup/**
+src/**/__tests__/**/__tests__backup/**
