@@ -3,10 +3,10 @@ import {
   ChapterStatus,
   FavoritesManager,
   ProjectMetadata,
-} from './FavoritesManager';
-import { Location, LocationMapper } from './LocationMapper';
-import { PlotProgress, PlotSection } from './PlotProgress';
-import { ContextAction, QuickActions } from './QuickActions';
+} from '@/components/sidebar/FavoritesManager';
+import { Location, LocationMapper } from '@/components/sidebar/LocationMapper';
+import { PlotProgress, PlotSection } from '@/components/sidebar/PlotProgress';
+import { ContextAction, QuickActions } from '@/components/sidebar/QuickActions';
 
 interface SidebarProps {
   projects: ProjectMetadata[];

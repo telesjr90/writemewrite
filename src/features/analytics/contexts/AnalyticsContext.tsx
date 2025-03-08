@@ -1,11 +1,11 @@
 import React, { createContext, useContext, useReducer } from 'react';
-import { BaseEntity } from '../../../types/common';
+import { BaseEntity } from '@/features/analytics/contexts/types/common';
 import {
   AnalyticsContextType,
   AnalyticsEvent,
   AnalyticsState,
   Metric,
-} from '../types';
+} from '@/features/analytics/contexts/types';
 
 const initialState: AnalyticsState = {
   metrics: [],

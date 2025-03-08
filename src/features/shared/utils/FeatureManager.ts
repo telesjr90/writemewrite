@@ -239,7 +239,7 @@ export class FeatureManager extends EventEmitter {
       .filter(f => f.type === 'rating' && typeof f.rating === 'number')
       .map(f => f.rating as number);
 
-    if (ratings.length === 0) return 0;
+    if (ratings.length === 0) {return 0;}
     return ratings.reduce((a, b) => a + b, 0) / ratings.length;
   }
 

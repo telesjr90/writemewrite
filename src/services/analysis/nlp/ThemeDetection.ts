@@ -1,4 +1,4 @@
-import { TextContext } from '../core/TextContext';
+import { TextContext } from '@/services/analysis/nlp/core/TextContext';
 
 export interface Theme {
   id: string;
@@ -185,9 +185,9 @@ export class LiteraryThemeAnalyzer implements ThemeAnalyzer {
   private async analyzeSymbolism(
     text: string,
     context: TextContext
-  ): Promise<Symbol[]> {
+  ): Promise<symbol[]> {
     // Analyze recurring symbols and their significance
-    const symbols: Symbol[] = [];
+    const symbols: symbol[] = [];
     const patterns = this.identifySymbolicPatterns(text);
 
     for (const pattern of patterns) {
@@ -279,8 +279,8 @@ export class LiteraryThemeAnalyzer implements ThemeAnalyzer {
     let sentiment = 0;
 
     words.forEach(word => {
-      if (positiveWords.includes(word)) sentiment += 0.2;
-      if (negativeWords.includes(word)) sentiment -= 0.2;
+      if (positiveWords.includes(word)) {sentiment += 0.2;}
+      if (negativeWords.includes(word)) {sentiment -= 0.2;}
     });
 
     return Math.max(-1, Math.min(1, sentiment));
@@ -295,7 +295,7 @@ export class LiteraryThemeAnalyzer implements ThemeAnalyzer {
   }
 
   private calculateInitialStrength(occurrences: ThemeOccurrence[]): number {
-    if (occurrences.length === 0) return 0;
+    if (occurrences.length === 0) {return 0;}
 
     const totalStrength = occurrences.reduce(
       (sum, occurrence) => sum + occurrence.strength,
@@ -316,9 +316,9 @@ export class LiteraryThemeAnalyzer implements ThemeAnalyzer {
     let neutral = 0;
 
     occurrences.forEach(occurrence => {
-      if (occurrence.sentiment > 0.2) positive++;
-      else if (occurrence.sentiment < -0.2) negative++;
-      else neutral++;
+      if (occurrence.sentiment > 0.2) {positive++;}
+      else if (occurrence.sentiment < -0.2) {negative++;}
+      else {neutral++;}
     });
 
     const total = occurrences.length;
@@ -468,7 +468,7 @@ export class LiteraryThemeAnalyzer implements ThemeAnalyzer {
     return contexts;
   }
 
-  private transformSymbolsToThemes(symbols: Symbol[]): Theme[] {
+  private transformSymbolsToThemes(symbols: symbol[]): Theme[] {
     return symbols.map(symbol => {
       const themeId = `symbolic_${symbol.pattern
         .toLowerCase()
@@ -515,7 +515,7 @@ export class LiteraryThemeAnalyzer implements ThemeAnalyzer {
     pattern: string,
     context: TextContext
   ): number {
-    if (!context.characters) return 0;
+    if (!context.characters) {return 0;}
 
     const characterMentions = Array.from(context.characters).filter(
       character => {
@@ -552,7 +552,7 @@ export class LiteraryThemeAnalyzer implements ThemeAnalyzer {
   ): number {
     const currentPosition = context.currentPosition || 0;
     const totalLength = (context.previousText || '').length;
-    if (totalLength === 0) return 0;
+    if (totalLength === 0) {return 0;}
 
     // Give higher significance to symbols appearing at key narrative points
     // (beginning, 1/4, middle, 3/4, end)
@@ -566,7 +566,7 @@ export class LiteraryThemeAnalyzer implements ThemeAnalyzer {
     return 1 - Math.min(1, distanceToKeyPoint * 4);
   }
 
-  private generateSymbolicThemeDescription(symbol: Symbol): string {
+  private generateSymbolicThemeDescription(symbol: symbol): string {
     const significanceLevel =
       symbol.significance >= 0.8
         ? 'major'

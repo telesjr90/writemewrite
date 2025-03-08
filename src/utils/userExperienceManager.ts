@@ -1,6 +1,6 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
-import { ErrorHandler } from './errorHandler';
+import { logger } from '@/utils/logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
+import { ErrorHandler } from '@/utils/errorHandler';
 
 interface UserAction {
     type: string;
@@ -223,7 +223,7 @@ export class UserExperienceManager {
         feedback: UserFeedback
     ): void {
         const currentMetrics = this.sessionMetrics.get(userId);
-        if (!currentMetrics) return;
+        if (!currentMetrics) {return;}
 
         // Update satisfaction score with weighted average
         const currentScore = currentMetrics.satisfactionScore;
@@ -270,7 +270,7 @@ export class UserExperienceManager {
             action.timestamp > Date.now() - 7 * 24 * 60 * 60 * 1000
         );
 
-        if (recentActions.length === 0) return 0;
+        if (recentActions.length === 0) {return 0;}
 
         // Factor 1: Action frequency (30%)
         const actionsPerDay = recentActions.length / 7;
@@ -304,7 +304,7 @@ export class UserExperienceManager {
     ): void {
         if (!action.successful) {
             const metrics = this.sessionMetrics.get(userId);
-            if (!metrics) return;
+            if (!metrics) {return;}
 
             // Check if this is a recurring issue
             const painPoint = metrics.painPoints.find(p => p.feature === action.type);

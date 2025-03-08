@@ -1,5 +1,5 @@
 import React from 'react';
-import { DomainPattern } from '../../types/domain';
+import { DomainPattern } from '@/components/domain/types/domain';
 import { AlertTriangle, Info, CheckCircle } from 'lucide-react';
 
 interface DomainPatternListProps {

@@ -1,4 +1,4 @@
-import { Character, CharacterRole, CharacterTrait, Relationship } from '../../../types';
+import { Character, CharacterRole, CharacterTrait, Relationship } from '@/services/analysis/character/types';
 
 interface NameMatch {
   name: string;
@@ -112,7 +112,7 @@ export class CharacterAnalyzer {
     };
 
     for (const otherName of allNames) {
-      if (otherName.name === nameMatch.name) continue;
+      if (otherName.name === nameMatch.name) {continue;}
 
       const context = text.slice(
         Math.min(nameMatch.index, otherName.index) - 100,
@@ -163,11 +163,11 @@ export class CharacterAnalyzer {
     let strength = 0.5;  // Default neutral strength
 
     positiveIndicators.forEach(indicator => {
-      if (context.includes(indicator)) strength += 0.1;
+      if (context.includes(indicator)) {strength += 0.1;}
     });
 
     negativeIndicators.forEach(indicator => {
-      if (context.includes(indicator)) strength -= 0.1;
+      if (context.includes(indicator)) {strength -= 0.1;}
     });
 
     return Math.max(0, Math.min(1, strength));

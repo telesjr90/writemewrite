@@ -1,4 +1,4 @@
-import { StoryOutline } from '../types/storyOutline';
+import { StoryOutline } from '@/utils/types/storyOutline';
 
 export const analyzeOutline = (outline: StoryOutline) => {
   const feedback: string[] = [];

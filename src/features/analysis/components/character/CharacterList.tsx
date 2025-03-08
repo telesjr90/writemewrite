@@ -5,7 +5,7 @@ import {
   ListItemText,
   Typography,
 } from '@mui/material';
-import { Character } from '../../types';
+import { Character } from '@/features/analysis/components/character/types';
 
 interface CharacterListProps {
   characters: Character[];

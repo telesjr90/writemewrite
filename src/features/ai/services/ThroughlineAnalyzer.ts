@@ -3,7 +3,7 @@ import type {
   DomainPattern,
   StoryDomain,
   ThematicPattern,
-} from '../types/analysis';
+} from '@/features/ai/services/types/analysis';
 
 export class ThroughlineAnalyzer {
   private readonly domainPatterns: Record<string, DomainPattern> = {

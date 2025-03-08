@@ -1,4 +1,4 @@
-import { ProcessingOptions } from '../types/Processing';
+import { ProcessingOptions } from '@/services/processing/core/types/Processing';
 
 export interface WorkerTask {
   id: string;
@@ -64,13 +64,13 @@ export class WorkerPool {
   }
 
   private async processNextTask(): Promise<void> {
-    if (this.taskQueue.length === 0) return;
+    if (this.taskQueue.length === 0) {return;}
 
     const availableWorker = this.getAvailableWorker();
-    if (!availableWorker) return;
+    if (!availableWorker) {return;}
 
     const task = this.taskQueue.shift();
-    if (!task) return;
+    if (!task) {return;}
 
     try {
       availableWorker.busy = true;

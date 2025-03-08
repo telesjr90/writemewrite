@@ -1,4 +1,4 @@
-import { CacheManager } from './CacheManager';
+import { CacheManager } from '@/services/processing/cache/CacheManager';
 
 interface InvalidationRule {
   pattern: RegExp;
@@ -60,7 +60,7 @@ export class CacheInvalidator {
     invalidatedKeys: Set<string>,
     reason: string
   ): Promise<void> {
-    if (invalidatedKeys.has(key)) return;
+    if (invalidatedKeys.has(key)) {return;}
 
     // Invalidate the key
     await this.cacheManager.invalidate(key);

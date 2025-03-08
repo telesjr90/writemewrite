@@ -1,4 +1,4 @@
-import { Theme, ThemeOccurrence } from '../../../types';
+import { Theme, ThemeOccurrence } from '@/services/analysis/theme/types';
 
 interface ThemePattern {
   name: string;

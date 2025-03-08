@@ -5,9 +5,9 @@ import {
   RestContext,
   RestRequest,
 } from 'msw';
-import { AnalysisResult } from './analysis';
-import { Character } from './character';
-import { TextMetrics } from './text-analysis';
+import { AnalysisResult } from '@/types/analysis';
+import { Character } from '@/types/character';
+import { TextMetrics } from '@/types/text-analysis';
 
 export interface SentimentAnalysis {
   score: number;

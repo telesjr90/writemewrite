@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import styles from './FileUploader.module.scss';
+import styles from 'FileUploader.module.scss';
 
 interface FileUploaderProps {
   onFileUpload: (content: string) => void;

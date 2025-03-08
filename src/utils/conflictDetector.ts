@@ -1,5 +1,5 @@
-import { EmotionAnalyzer } from './emotionAnalyzer';
-import { NLPProcessor } from './nlp/processor';
+import { EmotionAnalyzer } from '@/utils/emotionAnalyzer';
+import { NLPProcessor } from '@/utils/nlp/processor';
 
 interface Conflict {
   type: 'character' | 'internal';
@@ -180,7 +180,7 @@ export class ConflictDetector {
   }
 
   private calculateOverallIntensity(conflicts: Conflict[]): number {
-    if (conflicts.length === 0) return 0;
+    if (conflicts.length === 0) {return 0;}
     return (
       conflicts.reduce((sum, conflict) => sum + conflict.intensity, 0) /
       conflicts.length
@@ -189,8 +189,8 @@ export class ConflictDetector {
 
   private assessConflictProgression(conflicts: Conflict[]): string {
     const intensity = this.calculateOverallIntensity(conflicts);
-    if (intensity < 0.3) return 'building';
-    if (intensity < 0.7) return 'escalating';
+    if (intensity < 0.3) {return 'building';}
+    if (intensity < 0.7) {return 'escalating';}
     return 'climactic';
   }
 

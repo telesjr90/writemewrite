@@ -4,7 +4,7 @@ import {
     TensionAnalysis,
     EquilibriumAnalysis,
     DisruptionAnalysis
-} from '../types/relationshipDynamics';
+} from '@/utils/types/relationshipDynamics';
 
 export class RelationshipDynamicsAnalyzer {
     private flowAnalyzer: DynamicFlowAnalyzer;

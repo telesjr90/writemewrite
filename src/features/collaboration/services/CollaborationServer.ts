@@ -1,6 +1,6 @@
 import { EventEmitter } from 'events';
 import { WebSocket, WebSocketServer } from 'ws';
-import { SyncMessage, SyncState } from '../types';
+import { SyncMessage, SyncState } from '@/features/collaboration/services/types';
 
 interface Client {
   id: string;
@@ -89,7 +89,7 @@ export class CollaborationServer extends EventEmitter {
 
   private handleMessage(clientId: string, message: SyncMessage): void {
     const client = this.clients.get(clientId);
-    if (!client) return;
+    if (!client) {return;}
 
     client.lastSeen = new Date().toISOString();
 
@@ -111,7 +111,7 @@ export class CollaborationServer extends EventEmitter {
 
   private handleStateSync(clientId: string, message: SyncMessage): void {
     const client = this.clients.get(clientId);
-    if (!client) return;
+    if (!client) {return;}
 
     client.state = message.data as SyncState;
     this.broadcastExcept(clientId, message);
@@ -119,7 +119,7 @@ export class CollaborationServer extends EventEmitter {
 
   private handleChange(clientId: string, message: SyncMessage): void {
     const client = this.clients.get(clientId);
-    if (!client) return;
+    if (!client) {return;}
 
     this.state.changes.push(message.data);
     this.state.version = message.data.id;
@@ -131,7 +131,7 @@ export class CollaborationServer extends EventEmitter {
 
   private handleVersionUpdate(clientId: string, message: SyncMessage): void {
     const client = this.clients.get(clientId);
-    if (!client) return;
+    if (!client) {return;}
 
     this.state.version = message.data.version;
     this.state.timestamp = new Date().toISOString();
@@ -142,7 +142,7 @@ export class CollaborationServer extends EventEmitter {
 
   private handleDisconnection(clientId: string): void {
     const client = this.clients.get(clientId);
-    if (!client) return;
+    if (!client) {return;}
 
     this.clients.delete(clientId);
     this.emit('clientDisconnected', { clientId });

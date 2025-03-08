@@ -1,4 +1,4 @@
-import { analyzeText } from './textAnalysis';
+import { analyzeText } from '@/utils/textAnalysis';
 
 self.onmessage = async (event) => {
   try {

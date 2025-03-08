@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/loaders/types/belief';
 
 interface DataSource {
   type: 'file' | 'api' | 'database';
@@ -145,8 +145,8 @@ export class BeliefDataLoader {
 
   private validateBeliefs(beliefs: BeliefNode[]): void {
     beliefs.forEach(belief => {
-      if (!belief.id) throw new Error('Belief missing ID');
-      if (!belief.type) throw new Error('Belief missing type');
+      if (!belief.id) {throw new Error('Belief missing ID');}
+      if (!belief.type) {throw new Error('Belief missing type');}
       if (typeof belief.strength !== 'number') {
         throw new Error('Belief missing strength');
       }
@@ -158,10 +158,10 @@ export class BeliefDataLoader {
 
   private validateRelations(relations: BeliefRelation[]): void {
     relations.forEach(relation => {
-      if (!relation.id) throw new Error('Relation missing ID');
-      if (!relation.sourceId) throw new Error('Relation missing source ID');
-      if (!relation.targetId) throw new Error('Relation missing target ID');
-      if (!relation.type) throw new Error('Relation missing type');
+      if (!relation.id) {throw new Error('Relation missing ID');}
+      if (!relation.sourceId) {throw new Error('Relation missing source ID');}
+      if (!relation.targetId) {throw new Error('Relation missing target ID');}
+      if (!relation.type) {throw new Error('Relation missing type');}
       if (typeof relation.strength !== 'number') {
         throw new Error('Relation missing strength');
       }

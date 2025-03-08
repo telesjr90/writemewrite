@@ -27,7 +27,7 @@ export class PerformanceMonitor {
 
     public static getAverageMetric(name: string): number {
         const metrics = this.getMetrics(name);
-        if (metrics.length === 0) return 0;
+        if (metrics.length === 0) {return 0;}
         return metrics.reduce((sum, value) => sum + value, 0) / metrics.length;
     }
 

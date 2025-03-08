@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { ProgressVisualization, ProgressData } from '../visualization/ProgressVisualization';
-import { useTaskManager } from '../../middleware/analysis/TaskManager';
-import { useContentProcessor } from '../../middleware/analysis/ContentProcessor';
-import { useFeedbackCollector } from '../../middleware/feedback/FeedbackCollector';
+import { ProgressVisualization, ProgressData } from '@/components/dashboard/visualization/ProgressVisualization';
+import { useTaskManager } from '@/components/dashboard/middleware/analysis/TaskManager';
+import { useContentProcessor } from '@/components/dashboard/middleware/analysis/ContentProcessor';
+import { useFeedbackCollector } from '@/components/dashboard/middleware/feedback/FeedbackCollector';
 
 interface DashboardMetric {
   label: string;

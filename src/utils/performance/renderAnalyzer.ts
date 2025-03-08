@@ -1,4 +1,4 @@
-import { ComponentMetrics } from '../hooks/usePerformanceMonitoring';
+import { ComponentMetrics } from '@/utils/performance/hooks/usePerformanceMonitoring';
 
 export interface RenderAnalysis {
     componentName: string;

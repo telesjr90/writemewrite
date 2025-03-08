@@ -1,6 +1,6 @@
+import { loggingService } from '@/hooks/infrastructure/observability/logging/logging-service';
+import { AnalysisResult } from '@/hooks/types/analysis';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { loggingService } from '../infrastructure/observability/logging/logging-service';
-import { AnalysisResult } from '../types/analysis';
 
 interface WebSocketMessage {
   type: 'analysis_update' | 'error' | 'status';
@@ -24,9 +24,7 @@ export function useAnalysisWebSocket({
   autoReconnect = true,
   maxReconnectAttempts = 5,
 }: UseAnalysisWebSocketOptions) {
-  const [status, setStatus] = useState<WebSocket['readyState']>(
-    WebSocket.CLOSED
-  );
+  const [status, setStatus] = useState<WebSocket['readyState']>(WebSocket.CLOSED);
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectAttemptsRef = useRef<number>(0);
   const reconnectTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
@@ -47,10 +45,7 @@ export function useAnalysisWebSocket({
         onStatusChange?.(WebSocket.CLOSED);
         loggingService.info('WebSocket connection closed', { url });
 
-        if (
-          autoReconnect &&
-          reconnectAttemptsRef.current < maxReconnectAttempts
-        ) {
+        if (autoReconnect && reconnectAttemptsRef.current < maxReconnectAttempts) {
           reconnectTimeoutRef.current = setTimeout(() => {
             reconnectAttemptsRef.current++;
             connect();
@@ -74,11 +69,7 @@ export function useAnalysisWebSocket({
               break;
             case 'error':
               const error = new Error(message.payload.message);
-              loggingService.error(
-                'Analysis error received',
-                error,
-                message.payload
-              );
+              loggingService.error('Analysis error received', error, message.payload);
               onError?.(error);
               break;
             case 'status':
@@ -90,28 +81,15 @@ export function useAnalysisWebSocket({
               });
           }
         } catch (error) {
-          loggingService.error(
-            'Error processing WebSocket message',
-            error as Error
-          );
+          loggingService.error('Error processing WebSocket message', error as Error);
           onError?.(error as Error);
         }
       };
     } catch (error) {
-      loggingService.error(
-        'Error creating WebSocket connection',
-        error as Error
-      );
+      loggingService.error('Error creating WebSocket connection', error as Error);
       onError?.(error as Error);
     }
-  }, [
-    url,
-    onAnalysisUpdate,
-    onError,
-    onStatusChange,
-    autoReconnect,
-    maxReconnectAttempts,
-  ]);
+  }, [url, onAnalysisUpdate, onError, onStatusChange, autoReconnect, maxReconnectAttempts]);
 
   useEffect(() => {
     connect();
@@ -130,12 +108,9 @@ export function useAnalysisWebSocket({
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify(data));
     } else {
-      loggingService.warn(
-        'Attempted to send message while WebSocket is not open',
-        {
-          readyState: wsRef.current?.readyState,
-        }
-      );
+      loggingService.warn('Attempted to send message while WebSocket is not open', {
+        readyState: wsRef.current?.readyState,
+      });
     }
   }, []);
 

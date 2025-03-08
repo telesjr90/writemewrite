@@ -1,5 +1,5 @@
 import React from 'react';
-import { WritingMetrics } from '../../types/writing';
+import { WritingMetrics } from '@/components/writing/types/writing';
 
 interface ReadabilityMetricsPanelProps {
   metrics?: WritingMetrics;

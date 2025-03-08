@@ -53,7 +53,7 @@ export function useAnalytics({
 
   const trackEvent = useCallback(
     (event: Omit<AnalyticsEvent, 'timestamp'>) => {
-      if (!shouldTrack()) return;
+      if (!shouldTrack()) {return;}
 
       const fullEvent: AnalyticsEvent = {
         ...event,
@@ -71,7 +71,7 @@ export function useAnalytics({
   );
 
   const flushEvents = useCallback(async () => {
-    if (stateRef.current.events.length === 0) return;
+    if (stateRef.current.events.length === 0) {return;}
 
     const events = [...stateRef.current.events];
     stateRef.current.events = [];
@@ -99,7 +99,7 @@ export function useAnalytics({
 
   // Auto-flush interval
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled) {return;}
 
     const interval = setInterval(() => {
       if (Date.now() - stateRef.current.lastFlush >= flushInterval) {
@@ -112,7 +112,7 @@ export function useAnalytics({
 
   // Page view tracking
   useEffect(() => {
-    if (!enabled || !autoTrackPageViews) return;
+    if (!enabled || !autoTrackPageViews) {return;}
 
     const trackPageView = () => {
       trackEvent({
@@ -135,7 +135,7 @@ export function useAnalytics({
 
   // Click tracking
   useEffect(() => {
-    if (!enabled || !autoTrackClicks) return;
+    if (!enabled || !autoTrackClicks) {return;}
 
     const handleClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
@@ -162,7 +162,7 @@ export function useAnalytics({
 
   // Error tracking
   useEffect(() => {
-    if (!enabled || !autoTrackErrors) return;
+    if (!enabled || !autoTrackErrors) {return;}
 
     const handleError = (event: ErrorEvent) => {
       trackEvent({
@@ -202,7 +202,7 @@ export function useAnalytics({
 
   // Performance tracking
   useEffect(() => {
-    if (!enabled || !autoTrackPerformance) return;
+    if (!enabled || !autoTrackPerformance) {return;}
 
     const observer = new PerformanceObserver((list) => {
       list.getEntries().forEach((entry) => {

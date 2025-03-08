@@ -215,10 +215,10 @@ export class ProcessingScheduler extends EventEmitter {
 
   private updateWorkerStats(worker: WorkerInfo, success: boolean): void {
     const taskId = worker.currentTask;
-    if (!taskId) return;
+    if (!taskId) {return;}
 
     const history = this.taskHistory.get(taskId);
-    if (!history) return;
+    if (!history) {return;}
 
     const processingTime = Date.now() - history.startTime;
     const performance = worker.performance;

@@ -4,7 +4,7 @@ import {
   Throughline,
   ThroughlinePoint,
   ThroughlineType,
-} from '../../types/throughline';
+} from '@/components/editors/types/throughline';
 
 interface ThroughlineEditorProps {
   throughline?: Throughline;

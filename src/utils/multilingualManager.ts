@@ -1,10 +1,10 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
-import { ErrorHandler } from './errorHandler';
-import { UserExperienceManager } from './userExperienceManager';
-import { ExternalToolsManager } from './externalToolsManager';
-import { WritingStyleAnalyzer } from './writingStyleAnalyzer';
-import { EnhancedGrammarChecker } from './enhancedGrammarChecker';
+import { logger } from '@/utils/logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
+import { ErrorHandler } from '@/utils/errorHandler';
+import { UserExperienceManager } from '@/utils/userExperienceManager';
+import { ExternalToolsManager } from '@/utils/externalToolsManager';
+import { WritingStyleAnalyzer } from '@/utils/writingStyleAnalyzer';
+import { EnhancedGrammarChecker } from '@/utils/enhancedGrammarChecker';
 
 interface LanguageConfig {
     code: string;

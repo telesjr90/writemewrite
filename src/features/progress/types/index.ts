@@ -1,5 +1,5 @@
-import { BaseEntity, Priority, TaskStatus } from '../../../types/common';
-import { ProgressTracker } from '../services/ProgressTracker';
+import { BaseEntity, Priority, TaskStatus } from '@/features/progress/types/types/common';
+import { ProgressTracker } from '@/features/progress/types/services/ProgressTracker';
 
 export interface ProgressItem extends BaseEntity {
   title: string;

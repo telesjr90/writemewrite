@@ -15,7 +15,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useMetrics } from '../../hooks/useMetrics';
+import { useMetrics } from '@/components/goals/hooks/useMetrics';
 
 interface DailyMetric {
   date: string;

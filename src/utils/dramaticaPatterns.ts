@@ -1,4 +1,4 @@
-import { DramaticaPattern, DramaticaQuad } from '../types/narrative';
+import { DramaticaPattern, DramaticaQuad } from '@/utils/types/narrative';
 
 interface QuadRelationship {
   quad: DramaticaQuad;
@@ -78,7 +78,7 @@ export const analyzeDramaticaQuad = (pattern: DramaticaPattern): {
   dynamicTension: number;
 } => {
   const quad = DRAMATICA_QUADS[pattern.characteristics.quad];
-  if (!quad) return { quadStrength: 0, elementBalance: 0, dynamicTension: 0 };
+  if (!quad) {return { quadStrength: 0, elementBalance: 0, dynamicTension: 0 };}
 
   // Calculate quad strength based on element presence
   const quadStrength = pattern.elements.reduce((strength, element) => {
@@ -108,8 +108,8 @@ const calculateElementBalance = (elements: string[], quad: QuadRelationship): nu
   quad.opposites.forEach(([a, b]) => {
     const hasA = elements.includes(a);
     const hasB = elements.includes(b);
-    if (hasA && hasB) balance += 1; // Perfect balance
-    else if (hasA || hasB) balance += 0.5; // Partial balance
+    if (hasA && hasB) {balance += 1;} // Perfect balance
+    else if (hasA || hasB) {balance += 0.5;} // Partial balance
   });
 
   return balance / quad.opposites.length;
@@ -122,7 +122,7 @@ const calculateDynamicTension = (elements: string[], quad: QuadRelationship): nu
   quad.dynamics.forEach(([a, b]) => {
     const hasA = elements.includes(a);
     const hasB = elements.includes(b);
-    if (hasA && hasB) tension += 1;
+    if (hasA && hasB) {tension += 1;}
   });
 
   return tension / quad.dynamics.length;
@@ -135,7 +135,7 @@ export const analyzeProgressionPattern = (pattern: DramaticaPattern): {
 } => {
   // Calculate phase alignment
   const phaseAlignment = pattern.progression.reduce((alignment, phase, index, arr) => {
-    if (index === 0) return alignment;
+    if (index === 0) {return alignment;}
     const prevPhase = arr[index - 1];
     return alignment + (1 - Math.abs(phase.value - prevPhase.value));
   }, 0) / (pattern.progression.length - 1);

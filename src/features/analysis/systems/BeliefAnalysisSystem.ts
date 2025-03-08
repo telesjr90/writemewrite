@@ -5,7 +5,7 @@ import {
     BaseAnalysisResult,
     CharacterAnalysis,
     DramaticaAnalysis
-} from '../../../types';
+} from '@/features/analysis/systems/types';
 
 interface BeliefSystem {
   core: string[];
@@ -97,7 +97,7 @@ export class BeliefAnalysisSystem {
   }
 
   private findCharacterInDramatica(characterId: string): CharacterAnalysis | null {
-    if (!this.dramaticaAnalysis) return null;
+    if (!this.dramaticaAnalysis) {return null;}
     return this.dramaticaAnalysis.characters.find(c => c.id === characterId) || null;
   }
 

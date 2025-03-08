@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { ProgressTracker } from '../utils/ProgressTracker';
-import { Task, TaskStatus } from '../types/progress';
+import { ProgressTracker } from '@/hooks/utils/ProgressTracker';
+import { Task, TaskStatus } from '@/hooks/types/progress';
 
 export const useProgressTracking = () => {
   const [tracker] = useState(() => new ProgressTracker());

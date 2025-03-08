@@ -33,7 +33,7 @@ import {
   StoryPoint,
   Theme,
   ThemeReference,
-} from '../../types/throughline';
+} from '@/components/editors/types/throughline';
 
 interface StoryArcEditorProps {
   arc?: NarrativeArc;

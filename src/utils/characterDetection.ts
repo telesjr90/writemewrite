@@ -1,5 +1,5 @@
-import type { DetectedCharacter, CharacterTrait, Relationship } from '../types/worker';
-import { memoize } from './memoization';
+import type { DetectedCharacter, CharacterTrait, Relationship } from '@/utils/types/worker';
+import { memoize } from '@/utils/memoization';
 
 interface DetectionResult {
     confidence: number;

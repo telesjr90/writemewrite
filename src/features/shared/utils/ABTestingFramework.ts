@@ -187,12 +187,12 @@ export class ABTestingFramework extends EventEmitter {
         const matches = Object.entries(targetProperties).every(([key, value]) => 
           userProperties[key] === value
         );
-        if (!matches) return null;
+        if (!matches) {return null;}
       }
 
       if (percentage !== undefined) {
         const random = Math.random() * 100;
-        if (random > percentage) return null;
+        if (random > percentage) {return null;}
       }
     }
 
@@ -204,7 +204,7 @@ export class ABTestingFramework extends EventEmitter {
       return random <= cumulative;
     });
 
-    if (!assignedVariant) return null;
+    if (!assignedVariant) {return null;}
 
     // Store assignment
     this.userAssignments.set(userId, {
@@ -344,7 +344,7 @@ export class ABTestingFramework extends EventEmitter {
 
   private calculateStandardDeviation(values: number[]): number {
     const n = values.length;
-    if (n === 0) return 0;
+    if (n === 0) {return 0;}
 
     const mean = values.reduce((sum, value) => sum + value, 0) / n;
     const squaredDiffs = values.map(value => Math.pow(value - mean, 2));

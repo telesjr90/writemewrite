@@ -1,5 +1,5 @@
-import { TaskStatus } from '../../../types/common';
-import { Progress, ProgressStats, Task } from '../types';
+import { TaskStatus } from '@/features/progress/services/types/common';
+import { Progress, ProgressStats, Task } from '@/features/progress/services/types';
 
 export class ProgressTracker {
   private tasks: Map<string, Task>;

@@ -1,10 +1,10 @@
-import { logger } from '../../../logging/logger';
+import { logger } from '@/features/ai/services/logging/logger';
 import type {
   Act,
   DramaticElement,
   Scene,
   StoryStructure,
-} from '../types/structure';
+} from '@/features/ai/services/types/structure';
 
 export class StructureAnalyzer {
   private readonly progressionMarkers = {

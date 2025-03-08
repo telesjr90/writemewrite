@@ -1,6 +1,6 @@
-import { User } from '../types';
-import { RBACService } from './RBACService';
-import { SecurityService } from './SecurityService';
+import { User } from '@/features/auth/services/types';
+import { RBACService } from '@/features/auth/services/RBACService';
+import { SecurityService } from '@/features/auth/services/SecurityService';
 
 export class AuthService {
   private securityService: SecurityService;

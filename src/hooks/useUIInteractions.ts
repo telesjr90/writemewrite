@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { UIElement, UIEventHandlers, UIAnalyticsEvent } from '../types/ui-map';
+import { UIElement, UIEventHandlers, UIAnalyticsEvent } from '@/hooks/types/ui-map';
 
 interface UseUIInteractionsProps {
   onAnalyticsEvent?: (event: UIAnalyticsEvent) => void;

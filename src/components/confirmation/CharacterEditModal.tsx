@@ -6,7 +6,7 @@ import type {
     CharacterTrait, 
     Relationship,
     RelationshipType 
-} from '../../types/character';
+} from '@/components/confirmation/types/character';
 
 interface CharacterEditModalProps {
     character: DetectedCharacter;

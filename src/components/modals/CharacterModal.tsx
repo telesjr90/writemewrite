@@ -1,6 +1,6 @@
 import React from 'react';
-import { Character } from '../../types/character';
-import { CharacterForm } from '../forms/CharacterForm';
+import { Character } from '@/components/modals/types/character';
+import { CharacterForm } from '@/components/modals/forms/CharacterForm';
 
 interface CharacterModalProps {
   isOpen: boolean;
@@ -15,7 +15,7 @@ export const CharacterModal: React.FC<CharacterModalProps> = ({
   onClose,
   onSubmit,
 }) => {
-  if (!isOpen) return null;
+  if (!isOpen) {return null;}
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">

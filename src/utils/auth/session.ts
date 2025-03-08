@@ -1,5 +1,5 @@
-import { BeliefAuthenticationError } from '../../errors/types';
-import { SessionStore } from './types';
+import { BeliefAuthenticationError } from '@/utils/auth/errors/types';
+import { SessionStore } from '@/utils/auth/types';
 
 export interface SessionData {
   userId: string;

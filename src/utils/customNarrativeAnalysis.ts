@@ -1,4 +1,4 @@
-import { NarrativeAnalysis } from '../types/analysis';
+import { NarrativeAnalysis } from '@/utils/types/analysis';
 
 export function analyzeNarrativeCoherence(text: string): NarrativeAnalysis {
   const analysis: NarrativeAnalysis = {

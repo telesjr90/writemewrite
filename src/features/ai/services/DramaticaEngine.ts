@@ -1,5 +1,5 @@
-import { logger } from '../../../logging/logger';
-import { performanceDecorator } from '../../../monitoring/performance';
+import { logger } from '@/features/ai/services/logging/logger';
+import { performanceDecorator } from '@/features/ai/services/monitoring/performance';
 import type {
   AnalysisRequest,
   AnalysisResponse,
@@ -10,11 +10,11 @@ import type {
   StoryDomain,
   StoryStructure,
   StoryTheme,
-} from '../types/analysis';
-import { CharacterAnalyzer } from './CharacterAnalyzer';
-import { StructureAnalyzer } from './StructureAnalyzer';
-import { ThematicAnalyzer } from './ThematicAnalyzer';
-import { ThroughlineAnalyzer } from './ThroughlineAnalyzer';
+} from '@/features/ai/services/types/analysis';
+import { CharacterAnalyzer } from '@/features/ai/services/CharacterAnalyzer';
+import { StructureAnalyzer } from '@/features/ai/services/StructureAnalyzer';
+import { ThematicAnalyzer } from '@/features/ai/services/ThematicAnalyzer';
+import { ThroughlineAnalyzer } from '@/features/ai/services/ThroughlineAnalyzer';
 
 export class DramaticaEngine {
   private readonly throughlineAnalyzer: ThroughlineAnalyzer;
@@ -218,14 +218,14 @@ export class DramaticaEngine {
   private calculateThroughlineConfidence(
     throughlines?: DramaticaAnalysis['throughlines']
   ): number {
-    if (!throughlines) return 0;
+    if (!throughlines) {return 0;}
     const validThroughlines =
       Object.values(throughlines).filter(Boolean).length;
     return validThroughlines / 4; // 4 is the expected number of throughlines
   }
 
   private calculateThemeConfidence(theme?: StoryTheme): number {
-    if (!theme) return 0;
+    if (!theme) {return 0;}
     const requiredFields = ['issue', 'counterpoint', 'problem', 'solution'];
     const validFields = requiredFields.filter(field =>
       Boolean(theme[field as keyof StoryTheme])
@@ -234,7 +234,7 @@ export class DramaticaEngine {
   }
 
   private calculateDomainConfidence(domains: StoryDomain[]): number {
-    if (!domains.length) return 0;
+    if (!domains.length) {return 0;}
     return (
       domains.reduce(
         (sum, domain) => sum + (domain?.elements?.length || 0),

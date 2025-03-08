@@ -1,5 +1,5 @@
 import React from 'react';
-import { WritingMetrics } from '../../types/writing';
+import { WritingMetrics } from '@/components/writing/types/writing';
 
 interface WritingLevelIndicatorProps {
   metrics?: WritingMetrics;
@@ -7,10 +7,10 @@ interface WritingLevelIndicatorProps {
 
 export const WritingLevelIndicator: React.FC<WritingLevelIndicatorProps> = ({ metrics }) => {
   const getLevel = (score: number) => {
-    if (score >= 90) return { label: 'Expert', color: '#10b981' };
-    if (score >= 80) return { label: 'Advanced', color: '#3b82f6' };
-    if (score >= 70) return { label: 'Intermediate', color: '#8b5cf6' };
-    if (score >= 60) return { label: 'Basic', color: '#f59e0b' };
+    if (score >= 90) {return { label: 'Expert', color: '#10b981' };}
+    if (score >= 80) {return { label: 'Advanced', color: '#3b82f6' };}
+    if (score >= 70) {return { label: 'Intermediate', color: '#8b5cf6' };}
+    if (score >= 60) {return { label: 'Basic', color: '#f59e0b' };}
     return { label: 'Needs Improvement', color: '#ef4444' };
   };
 

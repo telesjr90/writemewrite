@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { RootState } from '../store';
+import { RootState } from '@/features/shared/store/maintenance/store';
 
 // Types
 export interface MaintenanceTask {

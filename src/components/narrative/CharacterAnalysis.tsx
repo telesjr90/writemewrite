@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { CharacterRelationships } from '../chat/CharacterRelationships';
-import { RelationshipDetails } from '../chat/RelationshipDetails';
-import type { CharacterNode } from '../../types/character';
+import { CharacterRelationships } from '@/components/narrative/chat/CharacterRelationships';
+import { RelationshipDetails } from '@/components/narrative/chat/RelationshipDetails';
+import type { CharacterNode } from '@/components/narrative/types/character';
 
 interface CharacterAnalysisProps {
   characters: CharacterNode[];

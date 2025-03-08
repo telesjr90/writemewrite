@@ -1,4 +1,4 @@
-import { DramaticaPattern } from '../types/narrative';
+import { DramaticaPattern } from '@/utils/types/narrative';
 
 export const getPatternStartTime = (pattern: DramaticaPattern): number => {
   // Calculate start time based on progression phases
@@ -112,8 +112,8 @@ const determineRelationshipType = (
 ): 'support' | 'conflict' | 'neutral' => {
   const strength = calculateRelationshipStrength(a, b);
   
-  if (strength > 0.7) return 'support';
-  if (strength < 0.3) return 'conflict';
+  if (strength > 0.7) {return 'support';}
+  if (strength < 0.3) {return 'conflict';}
   return 'neutral';
 }; 
 

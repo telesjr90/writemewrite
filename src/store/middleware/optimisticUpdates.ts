@@ -1,6 +1,6 @@
 import { Middleware } from 'redux';
-import { performanceMonitor } from '../../performance/monitor';
-import { logger } from '../../logging/config';
+import { performanceMonitor } from '@/store/middleware/performance/monitor';
+import { logger } from '@/store/middleware/logging/config';
 
 interface OptimisticAction {
   type: string;

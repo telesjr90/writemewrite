@@ -87,7 +87,7 @@ export const CustomFormatting: React.FC<CustomFormattingProps> = ({
     let formattedText = content;
 
     rules.forEach(rule => {
-      if (!rule.isActive) return;
+      if (!rule.isActive) {return;}
 
       if (rule.isRegex) {
         try {

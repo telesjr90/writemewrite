@@ -1,171 +1,317 @@
-import { Box, CircularProgress, Container, Tab, Tabs } from '@mui/material';
-import { useState } from 'react';
-import { useAnalysis } from '../hooks/useAnalysis';
-import { AnalysisType } from '../types';
-import { CharacterAnalysis } from './character';
-import { NarrativeAnalysis } from './narrative';
-import { TextAnalysis } from './text';
-import { ThemeAnalysis } from './theme';
+import { AnalysisConfig } from '@/analysis/config/AnalysisConfig';
+import styles from '@/features/analysis/components/AnalysisDashboard.module.scss';
+import { AnalysisHistory } from '@/features/analysis/components/AnalysisHistory';
+import { CharacterAnalysisPanel } from '@/features/analysis/components/CharacterAnalysisPanel';
+import { EmotionAnalysisPanel } from '@/features/analysis/components/EmotionAnalysisPanel';
+import { RealTimeAnalysis } from '@/features/analysis/components/RealTimeAnalysis';
+import { SceneAnalysisPanel } from '@/features/analysis/components/SceneAnalysisPanel';
+import { StoryPointsPanel } from '@/features/analysis/components/StoryPointsPanel';
+import { StyleMetricsPanel } from '@/features/analysis/components/StyleMetricsPanel';
+import { ThemeAnalysisPanel } from '@/features/analysis/components/ThemeAnalysisPanel';
+import {
+  AnalysisProgress,
+  AnalysisResult,
+  AnalysisType,
+} from '@/features/analysis/components/types/analysis';
+import { useEditorAnalysis } from '@/features/editor/hooks/useEditorAnalysis';
+import { Box, CircularProgress, Tab, Tabs, Typography, useTheme } from '@mui/material';
+import classNames from 'classnames';
+import React, { useCallback, useEffect, useState } from 'react';
 
 interface TabPanelProps {
   children?: React.ReactNode;
   index: number;
   value: number;
+  'aria-labelledby': string;
 }
 
-const TabPanel = ({ children, value, index, ...other }: TabPanelProps) => (
-  <div
-    role="tabpanel"
-    hidden={value !== index}
-    id={`analysis-tabpanel-${index}`}
-    aria-labelledby={`analysis-tab-${index}`}
-    {...other}
-  >
-    {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
-  </div>
-);
-
-const a11yProps = (index: number) => ({
-  id: `analysis-tab-${index}`,
-  'aria-controls': `analysis-tabpanel-${index}`,
-});
-
-const AnalysisDashboard = () => {
-  const [activeTab, setActiveTab] = useState(0);
-  const { results, loading, error } = useAnalysis();
-
-  const handleTabChange = (_: React.SyntheticEvent, newValue: number) => {
-    setActiveTab(newValue);
-  };
-
-  if (loading) {
-    return (
-      <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        minHeight="400px"
-      >
-        <CircularProgress />
-      </Box>
-    );
-  }
-
-  if (error) {
-    return (
-      <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        minHeight="400px"
-        color="error.main"
-      >
-        {error.message}
-      </Box>
-    );
-  }
-
-  if (!results) {
-    return (
-      <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        minHeight="400px"
-      >
-        No analysis results available
-      </Box>
-    );
-  }
+function TabPanel(props: TabPanelProps) {
+  const { children, value, index, ...other } = props;
 
   return (
-    <Container maxWidth="xl">
-      <Box sx={{ width: '100%' }}>
-        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <Tabs
-            value={activeTab}
-            onChange={handleTabChange}
-            aria-label="analysis tabs"
-            variant="scrollable"
-            scrollButtons="auto"
-          >
-            <Tab label="Character Analysis" {...a11yProps(0)} />
-            <Tab label="Theme Analysis" {...a11yProps(1)} />
-            <Tab label="Text Analysis" {...a11yProps(2)} />
-            <Tab label="Narrative Analysis" {...a11yProps(3)} />
-          </Tabs>
-        </Box>
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`analysis-tabpanel-${index}`}
+      className={classNames(styles.tabContent, {
+        [styles.active]: value === index,
+      })}
+      {...other}
+    >
+      {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
+    </div>
+  );
+}
 
-        <TabPanel value={activeTab} index={0}>
-          <CharacterAnalysis
-            data={
-              results.type === AnalysisType.Character
-                ? results
-                : {
-                    type: AnalysisType.Character,
-                    characters: [],
-                    relationships: [],
-                    arcs: [],
-                  }
-            }
-          />
-        </TabPanel>
+interface AnalysisDashboardProps {
+  documentId: string;
+  content: string;
+  className?: string;
+  onAnalysisComplete?: (result: AnalysisResult) => void;
+  config?: Partial<AnalysisConfig>;
+}
 
-        <TabPanel value={activeTab} index={1}>
-          <ThemeAnalysis
-            data={
-              results.type === AnalysisType.Theme
-                ? results
-                : {
-                    type: AnalysisType.Theme,
-                    themes: [],
-                    motifs: [],
-                    symbolism: [],
-                  }
-            }
-          />
-        </TabPanel>
+export const AnalysisDashboard: React.FC<AnalysisDashboardProps> = ({
+  documentId,
+  content,
+  className,
+  onAnalysisComplete,
+  config,
+}) => {
+  const theme = useTheme();
+  const [tabIndex, setTabIndex] = useState(0);
+  const [analysisHistory, setAnalysisHistory] = useState<
+    Array<{
+      timestamp: Date;
+      result: AnalysisResult;
+    }>
+  >([]);
+  const [progress, setProgress] = useState<AnalysisProgress | null>(null);
 
-        <TabPanel value={activeTab} index={2}>
-          <TextAnalysis
-            data={
-              results.type === AnalysisType.Text
-                ? results
-                : {
-                    type: AnalysisType.Text,
-                    metrics: {
-                      wordCount: 0,
-                      sentenceCount: 0,
-                      paragraphCount: 0,
-                      readabilityScore: 0,
-                      averageWordLength: 0,
-                      averageSentenceLength: 0,
-                    },
-                    sentiment: { overall: 0, byChapter: [] },
-                    style: {
-                      tone: '',
-                      voice: '',
-                      pacing: 0,
-                      clarity: 0,
-                      consistency: 0,
-                    },
-                  }
-            }
-          />
-        </TabPanel>
+  const analysisTypes: AnalysisType[] = [
+    'character',
+    'theme',
+    'style',
+    'emotion',
+    'scene',
+    'story',
+    'visualization',
+  ];
+  const activeTab = analysisTypes[tabIndex];
 
-        <TabPanel value={activeTab} index={3}>
-          <NarrativeAnalysis
-            data={
-              results.type === AnalysisType.Narrative
-                ? results
-                : { type: AnalysisType.Narrative }
-            }
-          />
-        </TabPanel>
+  const handleProgress = useCallback((progress: AnalysisProgress) => {
+    setProgress(progress);
+  }, []);
+
+  const handleError = useCallback((error: Error) => {
+    console.error('Analysis error:', error);
+    // You could add a toast notification here
+  }, []);
+
+  const { analysis, isAnalyzing } = useEditorAnalysis(
+    {
+      documentId,
+      content,
+      segments: [{ id: 'main', content }],
+      lastAnalysisState: analysisHistory[0]?.result || {},
+      onAnalysisComplete: result => {
+        setAnalysisHistory(prev => [
+          { timestamp: new Date(), result },
+          ...prev.slice(0, 9), // Keep last 10 versions
+        ]);
+        onAnalysisComplete?.(result);
+      },
+    },
+    {
+      config,
+      onProgress: handleProgress,
+      onError: handleError,
+    }
+  );
+
+  const handleRestoreVersion = useCallback(
+    (result: AnalysisResult) => {
+      onAnalysisComplete?.(result);
+    },
+    [onAnalysisComplete]
+  );
+
+  const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
+    setTabIndex(newValue);
+  };
+
+  const handleKeyNavigation = useCallback(
+    (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') {
+        setTabIndex(prev => (prev > 0 ? prev - 1 : prev));
+      } else if (event.key === 'ArrowRight') {
+        setTabIndex(prev => (prev < analysisTypes.length - 1 ? prev + 1 : prev));
+      }
+    },
+    [analysisTypes.length]
+  );
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleKeyNavigation);
+    return () => {
+      document.removeEventListener('keydown', handleKeyNavigation);
+    };
+  }, [handleKeyNavigation]);
+
+  const renderProgressBar = () => {
+    if (!progress || !isAnalyzing) {
+      return null;
+    }
+
+    return (
+      <Box
+        role="progressbar"
+        aria-valuenow={progress.progress}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        sx={{
+          position: 'relative',
+          width: '100%',
+          height: '4px',
+          bgcolor: theme.palette.grey[200],
+          mb: 2,
+        }}
+      >
+        <Box
+          sx={{
+            width: `${progress.progress}%`,
+            height: '100%',
+            bgcolor: theme.palette.primary.main,
+            transition: 'width 0.3s ease',
+          }}
+        />
+        <Typography
+          variant="caption"
+          component="span"
+          sx={{
+            position: 'absolute',
+            top: '8px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+          }}
+        >
+          {progress.message}
+        </Typography>
       </Box>
-    </Container>
+    );
+  };
+
+  const tabLabels = ['Characters', 'Themes', 'Style', 'Emotions', 'Scenes', 'Story Points'];
+
+  return (
+    <Box
+      className={classNames(styles.container, className)}
+      sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}
+    >
+      {renderProgressBar()}
+
+      <Box sx={{ mb: 3 }}>
+        <RealTimeAnalysis
+          documentId={documentId}
+          content={content}
+          analysis={analysis}
+          isAnalyzing={isAnalyzing}
+        />
+      </Box>
+
+      <Box
+        sx={{
+          flex: 1,
+          bgcolor: 'background.paper',
+          borderRadius: 1,
+          boxShadow: 1,
+          overflow: 'hidden',
+        }}
+      >
+        <Tabs
+          value={tabIndex}
+          onChange={handleTabChange}
+          aria-label="Analysis tabs"
+          variant="scrollable"
+          scrollButtons="auto"
+          allowScrollButtonsMobile
+          sx={{
+            borderBottom: 1,
+            borderColor: 'divider',
+            '& .MuiTab-root': {
+              minWidth: 120,
+            },
+          }}
+        >
+          {tabLabels.map((label, index) => (
+            <Tab
+              key={label}
+              label={label}
+              id={`analysis-tab-${index}`}
+              aria-controls={`analysis-tabpanel-${index}`}
+              sx={{ textTransform: 'none' }}
+            />
+          ))}
+        </Tabs>
+
+        <Box sx={{ position: 'relative' }}>
+          {isAnalyzing && (
+            <Box
+              sx={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                zIndex: 1,
+              }}
+            >
+              <CircularProgress size={40} />
+            </Box>
+          )}
+
+          <TabPanel value={tabIndex} index={0} aria-labelledby="analysis-tab-0">
+            <CharacterAnalysisPanel
+              documentId={documentId}
+              content={content}
+              analysis={analysis}
+              isAnalyzing={isAnalyzing}
+            />
+          </TabPanel>
+
+          <TabPanel value={tabIndex} index={1} aria-labelledby="analysis-tab-1">
+            <ThemeAnalysisPanel
+              documentId={documentId}
+              content={content}
+              analysis={analysis}
+              isAnalyzing={isAnalyzing}
+            />
+          </TabPanel>
+
+          <TabPanel value={tabIndex} index={2} aria-labelledby="analysis-tab-2">
+            <StyleMetricsPanel
+              documentId={documentId}
+              content={content}
+              analysis={analysis}
+              isAnalyzing={isAnalyzing}
+            />
+          </TabPanel>
+
+          <TabPanel value={tabIndex} index={3} aria-labelledby="analysis-tab-3">
+            <EmotionAnalysisPanel
+              documentId={documentId}
+              content={content}
+              analysis={analysis}
+              isAnalyzing={isAnalyzing}
+            />
+          </TabPanel>
+
+          <TabPanel value={tabIndex} index={4} aria-labelledby="analysis-tab-4">
+            <SceneAnalysisPanel
+              documentId={documentId}
+              content={content}
+              analysis={analysis}
+              isAnalyzing={isAnalyzing}
+            />
+          </TabPanel>
+
+          <TabPanel value={tabIndex} index={5} aria-labelledby="analysis-tab-5">
+            <StoryPointsPanel
+              documentId={documentId}
+              content={content}
+              analysis={analysis}
+              isAnalyzing={isAnalyzing}
+            />
+          </TabPanel>
+        </Box>
+      </Box>
+
+      <Box sx={{ mt: 3 }}>
+        <AnalysisHistory
+          history={analysisHistory}
+          onRestoreVersion={handleRestoreVersion}
+          activeAnalysis={analysis}
+        />
+      </Box>
+    </Box>
   );
 };
-
-export default AnalysisDashboard;

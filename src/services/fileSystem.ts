@@ -1,5 +1,5 @@
 import { ipcRenderer } from 'electron';
-import { ProjectData } from '../types/project';
+import { ProjectData } from '@/services/types/project';
 
 export interface SaveResult {
   success: boolean;

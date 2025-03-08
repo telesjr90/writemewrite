@@ -1,147 +1,126 @@
 /**
  * Log levels supported by the logger.
  */
-export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+export type LogLevel = "debug" | "info" | "warn" | "error";
 
 /**
  * Log categories for different parts of the application.
  */
-export type LogCategory = 'ui' | 'worker' | 'analysis' | 'system' | 'store' | 'hooks' | 'editor';
+export type LogCategory =
+  | "ui"
+  | "worker"
+  | "analysis"
+  | "system"
+  | "store"
+  | "hooks"
+  | "editor";
 
 /**
  * Configuration options for the logger.
  */
 interface LoggerConfig {
-  /** Minimum log level to display */
-  minLevel: LogLevel;
-  /** Whether to include timestamps in logs */
-  showTimestamp: boolean;
-  /** Whether to include log category in logs */
-  showCategory: boolean;
-  /** Custom log formatter function */
-  formatter?: (level: LogLevel, category: LogCategory, message: string) => string;
+  level: LogLevel;
+  prefix?: string;
+  timestamp?: boolean;
 }
 
 /**
- * Logger class for consistent logging across the application.
+ * Interface for logger methods
  */
-export class Logger {
-  private static instance: Logger;
+interface ILogger {
+  debug(message: string, data?: unknown): void;
+  info(message: string, data?: unknown): void;
+  warn(message: string, data?: unknown): void;
+  error(message: string, error?: Error): void;
+}
+
+class LoggerService {
   private config: LoggerConfig = {
-    minLevel: 'info',
-    showTimestamp: true,
-    showCategory: true
+    level: "info",
+    prefix: "[App]",
+    timestamp: true,
   };
 
-  private readonly levelPriority: Record<LogLevel, number> = {
-    debug: 0,
-    info: 1,
-    warn: 2,
-    error: 3
-  };
-
-  private constructor() {}
-
-  /**
-   * Get the singleton instance of the logger.
-   */
-  public static getInstance(): Logger {
-    if (!Logger.instance) {
-      Logger.instance = new Logger();
-    }
-    return Logger.instance;
-  }
-
-  /**
-   * Configure the logger.
-   * @param config - Logger configuration options
-   */
-  public configure(config: Partial<LoggerConfig>): void {
+  constructor(config?: Partial<LoggerConfig>) {
     this.config = { ...this.config, ...config };
   }
 
-  /**
-   * Log a debug message.
-   * @param category - Category of the log
-   * @param message - Message to log
-   * @param data - Optional data to include
-   */
-  public debug(category: LogCategory, message: string, data?: unknown): void {
-    this.log('debug', category, message, data);
+  private getTimestamp(): string {
+    return new Date().toISOString();
   }
 
-  /**
-   * Log an info message.
-   * @param category - Category of the log
-   * @param message - Message to log
-   * @param data - Optional data to include
-   */
-  public info(category: LogCategory, message: string, data?: unknown): void {
-    this.log('info', category, message, data);
+  private formatMessage(
+    level: string,
+    message: string,
+    ...args: unknown[]
+  ): string {
+    const parts = [
+      this.config.timestamp ? `[${this.getTimestamp()}]` : "",
+      this.config.prefix,
+      `[${level.toUpperCase()}]`,
+      message,
+      ...args.map((arg) =>
+        typeof arg === "object" ? JSON.stringify(arg, null, 2) : String(arg)
+      ),
+    ];
+
+    return parts.filter(Boolean).join(" ");
   }
 
-  /**
-   * Log a warning message.
-   * @param category - Category of the log
-   * @param message - Message to log
-   * @param data - Optional data to include
-   */
-  public warn(category: LogCategory, message: string, data?: unknown): void {
-    this.log('warn', category, message, data);
-  }
-
-  /**
-   * Log an error message.
-   * @param category - Category of the log
-   * @param message - Message to log
-   * @param error - Optional error object
-   */
-  public error(category: LogCategory, message: string, error?: Error): void {
-    this.log('error', category, message, error);
-  }
-
-  private log(level: LogLevel, category: LogCategory, message: string, data?: unknown): void {
-    if (this.levelPriority[level] < this.levelPriority[this.config.minLevel]) {
-      return;
+  public debug(message: string, ...args: unknown[]): void {
+    if (this.config.level === "debug") {
+      // eslint-disable-next-line no-console
+      console.debug(this.formatMessage("debug", message, ...args));
     }
+  }
 
-    const timestamp = this.config.showTimestamp ? new Date().toISOString() : '';
-    const categoryStr = this.config.showCategory ? `[${category}]` : '';
-    const formattedMessage = this.config.formatter
-      ? this.config.formatter(level, category, message)
-      : `${timestamp} ${level.toUpperCase()} ${categoryStr} ${message}`;
-
-    switch (level) {
-      case 'debug':
-        console.debug(formattedMessage, data || '');
-        break;
-      case 'info':
-        console.info(formattedMessage, data || '');
-        break;
-      case 'warn':
-        console.warn(formattedMessage, data || '');
-        break;
-      case 'error':
-        console.error(formattedMessage, data || '');
-        if (data instanceof Error) {
-          console.error(data.stack);
-        }
-        break;
+  public info(message: string, ...args: unknown[]): void {
+    if (["debug", "info"].includes(this.config.level)) {
+      // eslint-disable-next-line no-console
+      console.info(this.formatMessage("info", message, ...args));
     }
+  }
+
+  public warn(message: string, ...args: unknown[]): void {
+    if (["debug", "info", "warn"].includes(this.config.level)) {
+      // eslint-disable-next-line no-console
+      console.warn(this.formatMessage("warn", message, ...args));
+    }
+  }
+
+  public error(message: string, error?: Error, ...args: unknown[]): void {
+    // Always log errors regardless of level
+    // eslint-disable-next-line no-console
+    console.error(
+      this.formatMessage(
+        "error",
+        message,
+        error ? `${error.name}: ${error.message}\n${error.stack}` : "",
+        ...args
+      )
+    );
+  }
+
+  public setConfig(config: Partial<LoggerConfig>): void {
+    this.config = { ...this.config, ...config };
   }
 }
 
+export const Logger = new LoggerService({
+  level: process.env.NODE_ENV === "production" ? "info" : "debug",
+});
+
 /**
  * Create a logger instance for a specific category.
- * @param category - Category for the logger
+ * @param _category - Category for the logger (unused for now but kept for future use)
  */
-export function createLogger(category: LogCategory) {
-  const logger = Logger.getInstance();
-
+export function createLogger(_category: LogCategory): ILogger {
   return {
-    debug: (message: string, data?: unknown) => logger.debug(category, message, data),
-    info: (message: string, data?: unknown) => logger.info(category, message, data),
-    warn: (message: string, data?: unknown) => logger.warn(category, message, data),
-    error: (message: string, error?: Error) => logger.error(category, message, error)
+    debug: (message: string, data?: unknown): void =>
+      Logger.debug(message, data),
+    info: (message: string, data?: unknown): void => Logger.info(message, data),
+    warn: (message: string, data?: unknown): void => Logger.warn(message, data),
+    error: (message: string, error?: Error): void =>
+      Logger.error(message, error),
   };
 }

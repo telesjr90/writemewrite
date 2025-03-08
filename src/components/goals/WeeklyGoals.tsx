@@ -18,7 +18,7 @@ import {
   Typography,
 } from '@mui/material';
 import React, { useState } from 'react';
-import { useMetrics } from '../../hooks/useMetrics';
+import { useMetrics } from '@/components/goals/hooks/useMetrics';
 
 interface Goal {
   id: string;

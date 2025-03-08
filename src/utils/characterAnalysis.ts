@@ -1,4 +1,4 @@
-import type { Character, Relationship } from '../types';
+import type { Character, Relationship } from '@/utils/types';
 
 export interface RelationshipAnalysis {
     centralCharacters: Character[];

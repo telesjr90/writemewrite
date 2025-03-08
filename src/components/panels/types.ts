@@ -1,4 +1,4 @@
-import { AnalysisResult, TextAnalysisMetrics } from '../../types';
+import { AnalysisResult, TextAnalysisMetrics } from '@/components/panels/types';
 
 export interface PanelProps {
   isOpen: boolean;

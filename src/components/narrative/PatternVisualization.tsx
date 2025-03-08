@@ -1,8 +1,8 @@
 import React from 'react';
-import { DramaticaPattern } from '../../types/narrative';
+import { DramaticaPattern } from '@/components/narrative/types/narrative';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Line, Radar, Scatter } from 'react-chartjs-2';
-import { DramaticaQuad } from '../../types/dramatica';
+import { DramaticaQuad } from '@/components/narrative/types/dramatica';
 import { ErrorBoundary } from 'react-error-boundary';
 import { LoaderIcon } from 'lucide-react';
 

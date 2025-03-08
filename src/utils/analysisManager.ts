@@ -1,6 +1,6 @@
-import { FrameworkIntegrator } from './frameworkIntegration';
-import { CustomNarrativeFramework } from '../types/customNarrativeFramework';
-import { DramaticaAnalysis } from '../types/dramatica';
+import { FrameworkIntegrator } from '@/utils/frameworkIntegration';
+import { CustomNarrativeFramework } from '@/utils/types/customNarrativeFramework';
+import { DramaticaAnalysis } from '@/utils/types/dramatica';
 
 export class AnalysisManager {
     private frameworkIntegrator?: FrameworkIntegrator;

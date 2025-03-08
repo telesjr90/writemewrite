@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { database } from '../../firebaseConfig';
+import { database } from '@/components/muse/firebaseConfig';
 
 interface Idea {
   id: string;

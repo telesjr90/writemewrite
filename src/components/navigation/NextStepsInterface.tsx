@@ -1,7 +1,7 @@
 import React from 'react';
-import { useNavigation } from '../../providers/NavigationProvider';
-import { useAnalytics } from '../../providers/AnalyticsProvider';
-import { Step } from '../../types/navigation';
+import { useNavigation } from '@/components/navigation/providers/NavigationProvider';
+import { useAnalytics } from '@/components/navigation/providers/AnalyticsProvider';
+import { Step } from '@/components/navigation/types/navigation';
 
 interface StepCardProps {
   step: Step;

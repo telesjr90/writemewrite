@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 
 interface SentimentScore {
   positive: number;
@@ -80,7 +80,7 @@ export class SentimentAnalyzer {
   }
 
   private async calculateBaseSentiment(tokens: string[]): Promise<SentimentScore> {
-    let score: SentimentScore = {
+    const score: SentimentScore = {
       positive: 0,
       negative: 0,
       neutral: 0,

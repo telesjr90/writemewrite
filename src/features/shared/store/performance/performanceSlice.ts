@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { RootState } from '../store';
+import { RootState } from '@/features/shared/store/performance/store';
 
 // Types
 export interface PerformanceMetric {
@@ -98,7 +98,7 @@ const performanceSlice = createSlice({
   initialState,
   reducers: {
     addMetric: (state, action: PayloadAction<Omit<PerformanceMetric, 'id' | 'timestamp'>>) => {
-      if (!state.isMonitoring) return;
+      if (!state.isMonitoring) {return;}
       const id = `metric_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
       state.metrics[id] = {
         ...action.payload,
@@ -178,7 +178,7 @@ const performanceSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(startOperation.fulfilled, (state, action) => {
-        if (!state.isMonitoring) return;
+        if (!state.isMonitoring) {return;}
         state.operations[action.payload.id] = {
           ...action.payload,
           metrics: {},

@@ -1,5 +1,5 @@
-import { EmotionAnalyzer } from './emotionAnalyzer';
-import { NLPProcessor } from './nlp/processor';
+import { EmotionAnalyzer } from '@/utils/emotionAnalyzer';
+import { NLPProcessor } from '@/utils/nlp/processor';
 
 export class RelationshipAnalyzer {
   private nlp: NLPProcessor;
@@ -81,9 +81,9 @@ export class RelationshipAnalyzer {
     const sentiment2 =
       entitySentiments.find(s => s.name === char2.name)?.sentiment?.score || 0;
 
-    if (sentiment1 * sentiment2 > 0.3) return 'allied';
-    if (sentiment1 * sentiment2 < -0.3) return 'antagonistic';
-    if (Math.abs(sentiment1 - sentiment2) > 0.5) return 'complex';
+    if (sentiment1 * sentiment2 > 0.3) {return 'allied';}
+    if (sentiment1 * sentiment2 < -0.3) {return 'antagonistic';}
+    if (Math.abs(sentiment1 - sentiment2) > 0.5) {return 'complex';}
     return 'neutral';
   }
 
@@ -185,8 +185,8 @@ export class RelationshipAnalyzer {
   }
 
   private categorizeDistribution(variance: number): string {
-    if (variance < 0.1) return 'balanced';
-    if (variance < 0.3) return 'moderately centralized';
+    if (variance < 0.1) {return 'balanced';}
+    if (variance < 0.3) {return 'moderately centralized';}
     return 'highly centralized';
   }
 

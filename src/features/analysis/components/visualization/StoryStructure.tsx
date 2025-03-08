@@ -1,142 +1,192 @@
-import { Box, Chip, Typography } from '@mui/material';
-import React from 'react';
-import { Visualization, VisualizationData } from './Visualization';
+import React, { useEffect, useRef } from 'react';
+import { styled } from '@mui/material/styles';
+import { Card } from '@/features/analysis/components/visualization/common/Card';
+import { NarrativeAnalysisData } from '@/types/analysis';
+import * as d3 from 'd3';
 
-interface StoryEvent {
-  id: string;
-  title: string;
+export interface StoryStructureProps {
+  data: NarrativeAnalysisData;
+  height?: string;
+  onElementClick?: (element: {
+    type: 'act' | 'scene' | 'beat';
+    name: string;
+    description: string;
+  }) => void;
+}
+
+const StructureContainer = styled('div')({
+  width: '100%',
+  height: '100%',
+  minHeight: '400px',
+  position: 'relative',
+  overflow: 'hidden',
+});
+
+interface TreeNode {
+  name: string;
   description: string;
-  type: 'plot_point' | 'character_arc' | 'theme_development';
-  importance: number;
-  position: number; // 0-100 representing position in story timeline
+  type: 'act' | 'scene' | 'beat';
+  children?: TreeNode[];
 }
 
-interface StoryStructureData extends VisualizationData {
-  data: {
-    events: StoryEvent[];
-    title: string;
-    totalLength: number;
-  };
+interface D3Node extends d3.HierarchyNode<TreeNode> {
+  x: number;
+  y: number;
 }
 
-interface StoryStructureProps {
-  data: StoryStructureData;
-  isLoading?: boolean;
-  error?: string;
+interface D3Link extends d3.HierarchyLink<TreeNode> {
+  source: D3Node;
+  target: D3Node;
 }
-
-const getEventColor = (type: StoryEvent['type']): string => {
-  switch (type) {
-    case 'plot_point':
-      return '#1976d2';
-    case 'character_arc':
-      return '#2e7d32';
-    case 'theme_development':
-      return '#ed6c02';
-    default:
-      return '#757575';
-  }
-};
 
 export const StoryStructure: React.FC<StoryStructureProps> = ({
   data,
-  isLoading = false,
-  error,
+  height = '600px',
+  onElementClick,
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    if (!containerRef.current) {return;}
+
+    // Convert the data into a hierarchical structure
+    const root: TreeNode = {
+      name: 'Story',
+      description: 'Complete narrative structure',
+      type: 'act',
+      children: data.structure.acts.map((act) => ({
+        name: act.name,
+        description: act.description,
+        type: 'act',
+        children: act.scenes.map((scene) => ({
+          name: scene.name,
+          description: scene.description,
+          type: 'scene',
+          children: scene.beats.map((beat) => ({
+            name: beat,
+            description: beat,
+            type: 'beat',
+          })),
+        })),
+      })),
+    };
+
+    // Clear previous SVG
+    if (svgRef.current) {
+      svgRef.current.remove();
+    }
+
+    // Set up dimensions
+    const margin = { top: 40, right: 120, bottom: 40, left: 120 };
+    const width = containerRef.current.clientWidth - margin.left - margin.right;
+    const containerHeight = parseInt(height, 10);
+    const treeHeight = containerHeight - margin.top - margin.bottom;
+
+    // Create SVG
+    const svg = d3
+      .select(containerRef.current)
+      .append('svg')
+      .attr('width', width + margin.left + margin.right)
+      .attr('height', containerHeight)
+      .attr('viewBox', [
+        -margin.left,
+        -margin.top,
+        width + margin.left + margin.right,
+        containerHeight,
+      ]);
+
+    svgRef.current = svg.node() as SVGSVGElement;
+
+    // Create tree layout
+    const tree = d3.tree<TreeNode>().size([width, treeHeight]);
+
+    // Create hierarchy
+    const hierarchy = d3.hierarchy(root);
+    const treeData = tree(hierarchy);
+
+    // Add links
+    svg
+      .append('g')
+      .attr('fill', 'none')
+      .attr('stroke', '#999')
+      .attr('stroke-opacity', 0.4)
+      .attr('stroke-width', 1.5)
+      .selectAll('path')
+      .data(treeData.links())
+      .join('path')
+      .attr(
+        'd',
+        d3
+          .linkHorizontal<D3Link, D3Node>()
+          .x((d) => d.y)
+          .y((d) => d.x)
+      );
+
+    // Add nodes
+    const node = svg
+      .append('g')
+      .selectAll('g')
+      .data(treeData.descendants())
+      .join('g')
+      .attr('transform', (d: D3Node) => `translate(${d.y},${d.x})`);
+
+    // Node circles
+    node
+      .append('circle')
+      .attr('fill', (d: D3Node) => getColorForType(d.data.type))
+      .attr('r', 6)
+      .style('cursor', 'pointer')
+      .on('click', (_event: MouseEvent, d: D3Node) => {
+        if (onElementClick) {
+          onElementClick({
+            type: d.data.type,
+            name: d.data.name,
+            description: d.data.description,
+          });
+        }
+      });
+
+    // Node labels
+    node
+      .append('text')
+      .attr('dy', '0.31em')
+      .attr('x', (d: D3Node) => (d.children ? -8 : 8))
+      .attr('text-anchor', (d: D3Node) => (d.children ? 'end' : 'start'))
+      .text((d: D3Node) => d.data.name)
+      .style('font-size', '12px')
+      .style('font-family', 'sans-serif')
+      .clone(true)
+      .lower()
+      .attr('stroke', 'white')
+      .attr('stroke-width', 3);
+
+    // Add tooltips
+    node.append('title').text((d: D3Node) => d.data.description);
+
+    return () => {
+      if (svgRef.current) {
+        svgRef.current.remove();
+      }
+    };
+  }, [data, height, onElementClick]);
+
   return (
-    <Visualization
-      data={data}
-      type="story-structure"
-      title="Story Structure Timeline"
-      description="Visualization of key story events, character arcs, and theme developments"
-      isLoading={isLoading}
-      error={error}
+    <Card
+      title="Story Structure"
+      subtitle="Hierarchical visualization of narrative elements"
+      sx={{ height }}
     >
-      <Box
-        sx={{
-          position: 'relative',
-          width: '100%',
-          minHeight: 300,
-          p: 2,
-        }}
-      >
-        {/* Timeline base */}
-        <Box
-          sx={{
-            position: 'absolute',
-            top: '50%',
-            left: 0,
-            right: 0,
-            height: 4,
-            bgcolor: 'grey.300',
-            borderRadius: 2,
-          }}
-        />
-
-        {/* Events */}
-        {data.data.events.map((event) => (
-          <Box
-            key={event.id}
-            sx={{
-              position: 'absolute',
-              left: `${event.position}%`,
-              top: event.position % 2 === 0 ? '20%' : '60%',
-              transform: 'translate(-50%, -50%)',
-              maxWidth: 200,
-              zIndex: event.importance,
-            }}
-          >
-            <Chip
-              label={event.title}
-              sx={{
-                bgcolor: getEventColor(event.type),
-                color: 'white',
-                mb: 1,
-                fontSize: `${Math.min(14 + event.importance, 16)}px`,
-                '&:hover': {
-                  bgcolor: getEventColor(event.type),
-                  opacity: 0.9,
-                },
-              }}
-            />
-            <Typography
-              variant="caption"
-              sx={{
-                display: 'block',
-                textAlign: 'center',
-                color: 'text.secondary',
-              }}
-            >
-              {event.description}
-            </Typography>
-          </Box>
-        ))}
-
-        {/* Legend */}
-        <Box
-          sx={{
-            position: 'absolute',
-            bottom: 0,
-            right: 0,
-            display: 'flex',
-            gap: 1,
-          }}
-        >
-          {['plot_point', 'character_arc', 'theme_development'].map((type) => (
-            <Chip
-              key={type}
-              size="small"
-              label={type.split('_').join(' ')}
-              sx={{
-                bgcolor: getEventColor(type as StoryEvent['type']),
-                color: 'white',
-              }}
-            />
-          ))}
-        </Box>
-      </Box>
-    </Visualization>
+      <StructureContainer ref={containerRef} />
+    </Card>
   );
 };
 
-export default StoryStructure;
+const getColorForType = (type: string): string => {
+  const colors: Record<string, string> = {
+    act: '#2196f3',
+    scene: '#4caf50',
+    beat: '#ff9800',
+  };
+  return colors[type] || '#757575';
+}; 

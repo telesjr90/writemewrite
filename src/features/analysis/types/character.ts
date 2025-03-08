@@ -1,10 +1,20 @@
+import { AnalysisType } from '@/features/analysis/types/index';
+
+export type CharacterRole = 'protagonist' | 'antagonist' | 'supporting';
+
 export interface Character {
   id: string;
   name: string;
-  type: string;
-  importance: string;
+  role: CharacterRole;
   traits: CharacterTrait[];
-  relationships: CharacterRelationship[];
+  appearances: {
+    chapter: number;
+    context: string;
+    significance: number;
+  }[];
+  development: DevelopmentPoint[];
+  relationships?: CharacterRelationship[];
+  metrics: CharacterMetric[];
   trends?: Record<string, number>;
 }
 
@@ -36,7 +46,7 @@ export interface CharacterRelationship {
   targetId: string;
   type: string;
   strength: number;
-  dynamics: string[];
+  dynamics: RelationshipDynamic[];
   interactions: number;
   sentiment: number;
 }
@@ -60,4 +70,34 @@ export interface ArcStage {
   position: number;
   events: string[];
   impact: number;
+}
+
+export interface DevelopmentPoint {
+  chapter: number;
+  description: string;
+  impact: number;
+  evidence?: string[];
+}
+
+export interface RelationshipDynamic {
+  chapter: number;
+  type: string;
+  description: string;
+  impact?: number;
+}
+
+export interface CharacterMetrics {
+  screenTime: number;
+  relationshipCount: number;
+  developmentScore: number;
+  consistency: number;
+  complexity?: number;
+}
+
+export interface CharacterAnalysisResult {
+  type: AnalysisType.Character;
+  characters: Character[];
+  relationships: CharacterRelationship[];
+  arcs: CharacterArc[];
+  metrics: CharacterMetrics;
 }

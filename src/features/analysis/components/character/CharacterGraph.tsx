@@ -1,7 +1,7 @@
 import { Box, useTheme } from '@mui/material';
 import { useCallback, useEffect, useRef } from 'react';
 import { ForceGraph2D } from 'react-force-graph';
-import { Character, Relationship } from '../../types';
+import { Character, Relationship } from '@/features/analysis/components/character/types';
 
 interface CharacterGraphProps {
   characters: Character[];

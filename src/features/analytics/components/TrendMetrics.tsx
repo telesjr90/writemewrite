@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Bar } from 'react-chartjs-2';
-import { usePerformanceMonitor } from '../../../hooks/usePerformanceMonitor';
-import { TrendMetric } from '../types';
+import { usePerformanceMonitor } from '@/features/analytics/components/hooks/usePerformanceMonitor';
+import { TrendMetric } from '@/features/analytics/components/types';
 
 interface TrendMetricsProps {
   metrics: TrendMetric[];

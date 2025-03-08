@@ -1,4 +1,4 @@
-import { CharacterNode, Relationship, CharacterTrait } from '../types/analysis';
+import { CharacterNode, Relationship, CharacterTrait } from '@/utils/types/analysis';
 
 export const calculateGraphLayout = (
     characters: CharacterNode[],

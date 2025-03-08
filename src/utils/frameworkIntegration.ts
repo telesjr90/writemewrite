@@ -1,5 +1,5 @@
-import { CustomNarrativeFramework, NarrativeElement } from '../types/customNarrativeFramework';
-import { DramaticaStoryStructure, ThroughlineAnalysis } from '../types/dramatica';
+import { CustomNarrativeFramework, NarrativeElement } from '@/utils/types/customNarrativeFramework';
+import { DramaticaStoryStructure, ThroughlineAnalysis } from '@/utils/types/dramatica';
 
 interface FrameworkMapping {
     elementToDramatica: Map<string, string>;

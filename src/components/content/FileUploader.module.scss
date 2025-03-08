@@ -1,80 +1,189 @@
-.container {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
+@use '@/styles/abstracts/mixins' as mix;
+
+.uploader-container {
+  @include mix.panel-base;
+  height: 100%;
 }
 
-.dropzone {
-  border: 2px dashed #e2e8f0;
-  border-radius: 8px;
-  padding: 2rem;
-  text-align: center;
-  background-color: #f8fafc;
-  transition: all 0.2s ease;
+.drop-zone {
+  @include mix.flex(column, center, center);
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius-lg);
+  background-color: var(--surface-background);
+  transition: all var(--transition-normal);
   cursor: pointer;
 
   &:hover {
-    border-color: #007bff;
-    background-color: #f1f5f9;
+    border-color: var(--primary-color);
+    background-color: color-mix(in srgb, var(--primary-color) 5%, transparent);
   }
 
-  &.dragging {
-    border-color: #007bff;
-    background-color: #e8f4ff;
+  &.drag-active {
+    border-color: var(--primary-color);
+    background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  }
+
+  &.error {
+    border-color: var(--error-color);
+    background-color: color-mix(in srgb, var(--error-color) 5%, transparent);
+  }
+
+  .icon {
+    font-size: 48px;
+    color: var(--text-color-secondary);
+  }
+
+  .text {
+    text-align: center;
+    color: var(--text-color-secondary);
+
+    .highlight {
+      color: var(--primary-color);
+      font-weight: 500;
+    }
+  }
+
+  .error-text {
+    color: var(--error-color);
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-xs);
   }
 }
 
-.fileInput {
-  display: none;
+.file-list {
+  margin-top: var(--spacing-lg);
+
+  .file-item {
+    @include mix.flex(row, space-between, center);
+    padding: var(--spacing-sm);
+    background-color: var(--surface-background-alt);
+    border-radius: var(--border-radius-sm);
+    margin-bottom: var(--spacing-xs);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .file-info {
+      @include mix.flex(row, flex-start, center);
+      gap: var(--spacing-sm);
+
+      .file-icon {
+        font-size: var(--font-size-xl);
+        color: var(--text-color-secondary);
+
+        &.image { color: var(--success-color); }
+        &.document { color: var(--primary-color); }
+        &.video { color: var(--warning-color); }
+        &.audio { color: var(--error-color); }
+      }
+
+      .file-details {
+        @include mix.flex(column);
+        gap: var(--spacing-xxs);
+
+        .file-name {
+          font-size: var(--font-size-sm);
+          font-weight: 500;
+          color: var(--text-color-primary);
+        }
+
+        .file-meta {
+          font-size: var(--font-size-xs);
+          color: var(--text-color-secondary);
+        }
+      }
+    }
+
+    .file-actions {
+      @include mix.flex(row, flex-end, center);
+      gap: var(--spacing-xs);
+    }
+  }
 }
 
-.uploadLabel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  cursor: pointer;
-}
+.upload-progress {
+  margin-top: var(--spacing-sm);
+  width: 100%;
 
-.uploadIcon {
-  width: 48px;
-  height: 48px;
-  color: #64748b;
-  transition: color 0.2s ease;
+  .progress-info {
+    @include mix.flex(row, space-between, center);
+    margin-bottom: var(--spacing-xxs);
 
-  .dragging & {
-    color: #007bff;
+    .progress-text {
+      font-size: var(--font-size-xs);
+      color: var(--text-color-secondary);
+    }
+
+    .progress-percentage {
+      font-size: var(--font-size-xs);
+      font-weight: 500;
+      color: var(--text-color-primary);
+    }
   }
 
-  svg {
+  .progress-bar {
     width: 100%;
-    height: 100%;
+    height: 4px;
+    background-color: var(--surface-background-alt);
+    border-radius: var(--border-radius-sm);
+    overflow: hidden;
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary-color);
+      transition: width var(--transition-normal);
+
+      &.complete {
+        background-color: var(--success-color);
+      }
+
+      &.error {
+        background-color: var(--error-color);
+      }
+    }
   }
 }
 
-.uploadText {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.upload-controls {
+  @include mix.flex(row, flex-end, center);
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
 }
 
-.primary {
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: #334155;
+.file-preview {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--surface-background-alt);
+  border-radius: var(--border-radius-sm);
+
+  .preview-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-sm);
+  }
+
+  .preview-content {
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    color: var(--text-color-secondary);
+    white-space: pre-wrap;
+  }
 }
 
-.secondary {
-  font-size: 0.875rem;
-  color: #64748b;
+.validation-error {
+  color: var(--error-color);
+  font-size: var(--font-size-sm);
+  margin-top: var(--spacing-xs);
 }
 
-.error {
-  margin-top: 1rem;
-  padding: 0.75rem;
-  border-radius: 4px;
-  background-color: #fee2e2;
-  color: #dc2626;
-  font-size: 0.875rem;
-  text-align: center;
+.max-size-warning {
+  color: var(--warning-color);
+  font-size: var(--font-size-sm);
+  margin-top: var(--spacing-xs);
 }

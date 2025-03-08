@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { database } from '../../firebaseConfig';
-import { CharacterArc } from '../../types/character';
+import { database } from '@/components/muse/firebaseConfig';
+import { CharacterArc } from '@/components/muse/types/character';
 
 const CharacterArcEditor: React.FC = () => {
   const [characterId, setCharacterId] = useState('');

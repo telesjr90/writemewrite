@@ -146,23 +146,23 @@ export class TextContextBuilder {
   }
 
   build(): TextAnalysisContext {
-    if (!this.context.previousText) this.context.previousText = '';
-    if (!this.context.currentChapter) this.context.currentChapter = 1;
-    if (!this.context.totalChapters) this.context.totalChapters = 1;
+    if (!this.context.previousText) {this.context.previousText = '';}
+    if (!this.context.currentChapter) {this.context.currentChapter = 1;}
+    if (!this.context.totalChapters) {this.context.totalChapters = 1;}
     if (!this.context.characters) {
       this.context.characters = {
         active: new Set(),
         all: new Set(),
       };
     }
-    if (!this.context.settings) this.context.settings = new Set();
-    if (!this.context.themes) this.context.themes = new Set();
-    if (!this.context.emotions) this.context.emotions = new Map();
-    if (!this.context.relationships) this.context.relationships = new Map();
-    if (!this.context.timeline) this.context.timeline = [];
-    if (!this.context.annotations) this.context.annotations = [];
+    if (!this.context.settings) {this.context.settings = new Set();}
+    if (!this.context.themes) {this.context.themes = new Set();}
+    if (!this.context.emotions) {this.context.emotions = new Map();}
+    if (!this.context.relationships) {this.context.relationships = new Map();}
+    if (!this.context.timeline) {this.context.timeline = [];}
+    if (!this.context.annotations) {this.context.annotations = [];}
     if (typeof this.context.currentPosition !== 'number')
-      this.context.currentPosition = 0;
+      {this.context.currentPosition = 0;}
 
     return this.context as TextAnalysisContext;
   }

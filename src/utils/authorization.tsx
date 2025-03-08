@@ -1,4 +1,4 @@
-import { useAuth } from '../services/auth';
+import { useAuth } from '@/utils/services/auth';
 
 type Permission = string;
 type Role = 'user' | 'admin' | 'analyst';
@@ -14,28 +14,28 @@ export function useAuthorization() {
   const { user } = useAuth();
 
   const hasPermission = (permission: Permission): boolean => {
-    if (!user) return false;
+    if (!user) {return false;}
     return user.permissions.includes(permission);
   };
 
   const hasRole = (role: Role): boolean => {
-    if (!user) return false;
+    if (!user) {return false;}
     return user.role === role;
   };
 
   const isAuthorized = (config: AuthorizationConfig): boolean => {
-    if (!user) return false;
+    if (!user) {return false;}
 
     if (config.requiredRoles) {
       const hasRequiredRole = config.requiredRoles.some(role => hasRole(role));
-      if (!hasRequiredRole && !config.anyRole) return false;
+      if (!hasRequiredRole && !config.anyRole) {return false;}
     }
 
     if (config.requiredPermissions) {
       const hasRequiredPermissions = config.anyPermission
         ? config.requiredPermissions.some(perm => hasPermission(perm))
         : config.requiredPermissions.every(perm => hasPermission(perm));
-      if (!hasRequiredPermissions) return false;
+      if (!hasRequiredPermissions) {return false;}
     }
 
     return true;

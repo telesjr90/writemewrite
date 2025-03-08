@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { DramaticaPattern } from '../../types/narrative';
+import { DramaticaPattern } from '@/components/narrative/types/narrative';
 import { ErrorBoundary } from 'react-error-boundary';
 
 interface GanttItem {
@@ -90,7 +90,7 @@ export const GanttChart: React.FC<GanttChartProps> = ({
           {items.map(item =>
             item.dependencies?.map(depId => {
               const dep = items.find(i => i.id === depId);
-              if (!dep) return null;
+              if (!dep) {return null;}
               return (
                 <line
                   key={`${item.id}-${depId}`}

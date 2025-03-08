@@ -1,7 +1,7 @@
 import { Box, Button, CircularProgress, Paper, Tab, Tabs } from '@mui/material';
 import React, { useCallback, useEffect, useState } from 'react';
-import { useWebSocket } from '../../hooks/useWebSocket';
-import { nlpAnalysisService } from '../../services/nlpAnalysis';
+import { useWebSocket } from '@/components/containers/hooks/useWebSocket';
+import { nlpAnalysisService } from '@/components/containers/services/nlpAnalysis';
 import {
   AnalysisUpdate,
   Conflict,
@@ -9,11 +9,11 @@ import {
   Theme,
   ThroughlineAnalysis,
   VisualizationOptions,
-} from '../../types/throughline';
-import { ConflictEditor } from '../editors/ConflictEditor';
-import { StoryArcEditor } from '../editors/StoryArcEditor';
-import { ThemeEditor } from '../editors/ThemeEditor';
-import { ThroughlineVisualization } from '../visualization/ThroughlineVisualization';
+} from '@/components/containers/types/throughline';
+import { ConflictEditor } from '@/components/containers/editors/ConflictEditor';
+import { StoryArcEditor } from '@/components/containers/editors/StoryArcEditor';
+import { ThemeEditor } from '@/components/containers/editors/ThemeEditor';
+import { ThroughlineVisualization } from '@/components/containers/visualization/ThroughlineVisualization';
 
 interface TabPanelProps {
   children?: React.ReactNode;

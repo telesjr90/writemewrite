@@ -1,5 +1,5 @@
 import React from 'react';
-import { Suggestion } from '../../types/writing';
+import { Suggestion } from '@/components/writing/types/writing';
 
 interface SuggestionPanelProps {
   suggestions: Suggestion[];

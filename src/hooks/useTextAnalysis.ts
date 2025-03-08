@@ -1,9 +1,9 @@
 import { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { TextAnalyzer } from '../services/TextAnalyzer';
-import { TextAnalysisOptions, TextAnalysisResult } from '../types/text-analysis';
-import { RootState } from '../store/store';
-import { setTextAnalysis, setTextAnalysisStatus, setTextAnalysisError } from '../store/analysis/slice';
+import { TextAnalyzer } from '@/hooks/services/TextAnalyzer';
+import { TextAnalysisOptions, TextAnalysisResult } from '@/hooks/types/text-analysis';
+import { RootState } from '@/hooks/store/store';
+import { setTextAnalysis, setTextAnalysisStatus, setTextAnalysisError } from '@/hooks/store/analysis/slice';
 
 const textAnalyzer = new TextAnalyzer();
 

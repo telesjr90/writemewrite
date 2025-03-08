@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { ChapterStatus } from './FavoritesManager';
+import { ChapterStatus } from '@/components/sidebar/FavoritesManager';
 
 export interface PlotSection {
   id: string;

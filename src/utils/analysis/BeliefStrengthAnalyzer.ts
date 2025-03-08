@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 
 interface StrengthMetrics {
   evidenceStrength: number;
@@ -43,7 +43,7 @@ export class BeliefStrengthAnalyzer {
   }
 
   private evaluateEvidence(belief: BeliefNode): number {
-    if (!belief.evidence?.length) return 0;
+    if (!belief.evidence?.length) {return 0;}
 
     const evidenceScores = belief.evidence.map(evidence => {
       // Evaluate each piece of evidence based on:
@@ -70,7 +70,7 @@ export class BeliefStrengthAnalyzer {
       (rel.sourceId === belief.id || rel.targetId === belief.id)
     );
 
-    if (!supportingRelations.length) return 0;
+    if (!supportingRelations.length) {return 0;}
 
     const supportStrength = supportingRelations.reduce(
       (acc, rel) => acc + rel.strength, 0
@@ -99,7 +99,7 @@ export class BeliefStrengthAnalyzer {
       (rel.sourceId === belief.id || rel.targetId === belief.id)
     );
 
-    if (contradictions.length === 0) return 1;
+    if (contradictions.length === 0) {return 1;}
 
     const consistencyScore = 1 - (contradictions.length / relations.length);
     const contradictionStrength = contradictions.reduce(
@@ -113,10 +113,10 @@ export class BeliefStrengthAnalyzer {
     belief: BeliefNode,
     historicalData?: Map<string, BeliefNode[]>
   ): number {
-    if (!historicalData?.has(belief.id)) return 0.5;
+    if (!historicalData?.has(belief.id)) {return 0.5;}
 
     const history = historicalData.get(belief.id) || [];
-    if (history.length < 2) return 0.5;
+    if (history.length < 2) {return 0.5;}
 
     const strengthVariation = this.calculateStrengthVariation(history);
     const timeSpan = this.calculateTimeSpan(history);
@@ -125,7 +125,7 @@ export class BeliefStrengthAnalyzer {
   }
 
   private evaluateContextualRelevance(belief: BeliefNode): number {
-    if (!belief.context?.length) return 0.5;
+    if (!belief.context?.length) {return 0.5;}
 
     const contextScores = belief.context.map(context => {
       // Evaluate each context based on:

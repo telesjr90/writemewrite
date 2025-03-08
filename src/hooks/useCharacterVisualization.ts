@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import type { Character } from '../types';
+import type { Character } from '@/hooks/types';
 
 interface CharacterVisualizationState {
     selectedCharacter: Character | null;

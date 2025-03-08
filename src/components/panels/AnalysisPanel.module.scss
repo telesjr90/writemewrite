@@ -1,128 +1,94 @@
-@import '../../styles/variables';
+@import '././styles/variables';
+@import '././styles/mixins';
 
 .analysisPanel {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 400px;
-  background-color: var(--background-paper);
-  border-left: 1px solid var(--border);
+  background: var(--surface-background);
+  border-radius: $border-radius-lg;
   box-shadow: var(--shadow-lg);
-  transform: translateX(100%);
-  transition: transform 0.3s ease;
-  z-index: var(--z-modal);
+  height: 100%;
   display: flex;
   flex-direction: column;
+}
 
-  &.open {
-    transform: translateX(0);
+.tabList {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
-.header {
+.tabButton {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--spacing-4);
-  border-bottom: 1px solid var(--border);
-
-  h2 {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-}
-
-.closeButton {
-  width: 32px;
-  height: 32px;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
   border: none;
   background: none;
-  border-radius: var(--radius-full);
   color: var(--text-secondary);
-  font-size: 1.5rem;
-  line-height: 1;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
 
   &:hover {
-    background-color: var(--hover-background);
     color: var(--text-primary);
   }
 
-  &:focus {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--focus-ring);
+  &.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  .tabIcon {
+    font-size: 1.25rem;
   }
 }
 
-.content {
+.tabContent {
   flex: 1;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}
+
+.comingSoon {
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-secondary);
+  font-style: italic;
+  background: var(--surface-raised);
+  border-radius: $border-radius-lg;
+  border: 1px dashed var(--border-subtle);
 }
 
-.tabs {
-  display: flex;
-  border-bottom: 1px solid var(--border);
-}
-
-.section {
-  margin-bottom: var(--spacing-6);
-
-  h4 {
-    margin: 0 0 var(--spacing-3);
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--text-primary);
+// Responsive Design
+@media (max-width: $breakpoint-md) {
+  .tabList {
+    padding: 0 1rem;
   }
-}
 
-.metricGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-4);
-  margin-bottom: var(--spacing-6);
-}
+  .tabButton {
+    padding: 0.75rem 1rem;
 
-// Section styles
-.overviewSection,
-.storySection,
-.connectionsSection,
-.styleSection {
-  h3 {
-    margin: 0 0 var(--spacing-4);
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-}
+    span {
+      display: none;
+    }
 
-// Responsive styles
-@media (max-width: 768px) {
-  .analysisPanel {
-    width: 100%;
+    .tabIcon {
+      margin: 0;
+    }
   }
-}
 
-// Animation
-@keyframes slideIn {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideOut {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(100%);
+  .tabContent {
+    padding: 1rem;
   }
 }

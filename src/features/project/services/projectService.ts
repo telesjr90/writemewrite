@@ -1,10 +1,23 @@
-import { Project, ProjectData, ProjectError, ProjectStats } from '../types';
+import { Project, ProjectData, ProjectError, ProjectStats, ProjectTemplate } from './types';
 
-class ProjectService {
+export class ProjectService {
   private static instance: ProjectService;
   private storageKey = 'projects';
+  private templatesKey = 'project_templates';
 
-  private constructor() {}
+  private constructor() {
+    // Initialize empty projects array if none exists
+    const projects = this.getFromStorage();
+    if (!projects) {
+      this.saveToStorage([]);
+    }
+
+    // Initialize default templates if none exist
+    const templates = this.getTemplatesFromStorage();
+    if (!templates) {
+      this.saveTemplatesToStorage(DEFAULT_TEMPLATES);
+    }
+  }
 
   public static getInstance(): ProjectService {
     if (!ProjectService.instance) {
@@ -32,6 +45,25 @@ class ProjectService {
     }
   }
 
+  private getTemplatesFromStorage(): ProjectTemplate[] {
+    try {
+      const data = localStorage.getItem(this.templatesKey);
+      return data ? JSON.parse(data) : null;
+    } catch (error) {
+      console.error('Error reading templates from storage:', error);
+      return [];
+    }
+  }
+
+  private saveTemplatesToStorage(templates: ProjectTemplate[]): void {
+    try {
+      localStorage.setItem(this.templatesKey, JSON.stringify(templates));
+    } catch (error) {
+      console.error('Error saving templates to storage:', error);
+      throw new Error('Failed to save templates');
+    }
+  }
+
   public async getAllProjects(): Promise<Project[]> {
     try {
       return this.getFromStorage();
@@ -55,23 +87,41 @@ class ProjectService {
 
   public async createProject(data: ProjectData): Promise<Project> {
     try {
+      if (!data.title) {
+        throw new Error('Project title is required');
+      }
+
       const projects = this.getFromStorage();
       const now = Date.now();
+
+      // Create initial document with empty chapter
+      const firstDocument = {
+        id: `doc_${now}_${Math.random().toString(36).substring(2, 9)}`,
+        title: 'Chapter 1',
+        content: '',
+        createdAt: now,
+        updatedAt: now,
+        wordCount: 0,
+      };
+
       const newProject: Project = {
         id: `project_${now}_${Math.random().toString(36).substring(2, 9)}`,
         title: data.title,
-        synopsis: data.synopsis,
+        synopsis: data.synopsis || '',
         metadata: {
-          type: data.type,
-          genre: data.genre,
-          targetAudience: data.targetAudience,
-          exportPreferences: data.exportPreferences,
+          type: data.type || 'novel',
+          genre: data.genre || '',
+          targetAudience: data.targetAudience || '',
+          exportPreferences: data.exportPreferences || {
+            format: 'pdf',
+            template: 'standard',
+          },
         },
         createdAt: now,
         updatedAt: now,
         wordCount: 0,
         progress: 0,
-        documents: [],
+        documents: [firstDocument],
       };
 
       projects.push(newProject);
@@ -82,10 +132,7 @@ class ProjectService {
     }
   }
 
-  public async updateProject(
-    id: string,
-    data: Partial<Project>
-  ): Promise<Project> {
+  public async updateProject(id: string, data: Partial<Project>): Promise<Project> {
     try {
       const projects = this.getFromStorage();
       const index = projects.findIndex(p => p.id === id);
@@ -135,14 +182,21 @@ class ProjectService {
       const totalProjects = projects.length;
       const totalWords = projects.reduce((sum, p) => sum + p.wordCount, 0);
       const totalProgress = projects.reduce((sum, p) => sum + p.progress, 0);
-      const averageProgress =
-        totalProjects > 0 ? totalProgress / totalProjects : 0;
+      const averageProgress = totalProjects > 0 ? totalProgress / totalProjects : 0;
 
       return {
         totalProjects,
         totalWords,
         averageProgress,
       };
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  public async getTemplates(): Promise<ProjectTemplate[]> {
+    try {
+      return this.getTemplatesFromStorage() || DEFAULT_TEMPLATES;
     } catch (error) {
       throw this.handleError(error);
     }
@@ -163,4 +217,44 @@ class ProjectService {
   }
 }
 
-export const projectService = ProjectService.getInstance();
+const DEFAULT_TEMPLATES: ProjectTemplate[] = [
+  {
+    id: 'novel_template',
+    name: 'Novel',
+    description: 'A traditional novel structure with chapters and scenes',
+    type: 'novel',
+    metadata: {
+      type: 'novel',
+      exportPreferences: {
+        format: 'pdf',
+        template: 'standard',
+      },
+    },
+  },
+  {
+    id: 'short_story_template',
+    name: 'Short Story',
+    description: 'A concise narrative format for shorter works',
+    type: 'short_story',
+    metadata: {
+      type: 'short_story',
+      exportPreferences: {
+        format: 'pdf',
+        template: 'standard',
+      },
+    },
+  },
+  {
+    id: 'screenplay_template',
+    name: 'Screenplay',
+    description: 'Standard screenplay format with scenes and dialogue',
+    type: 'screenplay',
+    metadata: {
+      type: 'screenplay',
+      exportPreferences: {
+        format: 'pdf',
+        template: 'screenplay',
+      },
+    },
+  },
+];

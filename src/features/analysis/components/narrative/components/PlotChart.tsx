@@ -9,11 +9,11 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ChartPoint, PlotPoint } from '../../../types/narrative';
+import { ChartPoint, PlotPoint } from '@/features/analysis/components/narrative/components/types/narrative';
 import {
   calculateChartDimensions,
   getPlotPointColor,
-} from '../utils/chartUtils';
+} from '@/features/analysis/components/narrative/components/utils/chartUtils';
 
 /**
  * Props for the PlotChart component

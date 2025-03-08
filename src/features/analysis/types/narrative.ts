@@ -1,4 +1,4 @@
-import { AnalysisResult, AnalysisType } from './index';
+import { AnalysisType, BaseAnalysisResult } from '@/features/analysis/types/index';
 
 export interface PlotPoint {
   id: string;
@@ -59,7 +59,7 @@ export interface NarrativeMetrics {
   };
 }
 
-export interface NarrativeAnalysisResult extends AnalysisResult {
+export interface NarrativeAnalysisResult extends BaseAnalysisResult {
   type: AnalysisType.Narrative;
   plotPoints: PlotPoint[];
   storyArcs: StoryArc[];

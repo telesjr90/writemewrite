@@ -1,4 +1,4 @@
-import { CacheManager } from '../processing/cache/AnalysisCache';
+import { CacheManager } from '@/services/optimization/processing/cache/AnalysisCache';
 
 export interface MemoryStats {
   heapUsed: number;
@@ -171,7 +171,7 @@ export class AdvancedMemoryManager implements MemoryOptimizer {
   }
 
   private analyzeMemoryTrends(): void {
-    if (this.memoryHistory.length < 2) return;
+    if (this.memoryHistory.length < 2) {return;}
 
     const recentStats = this.memoryHistory.slice(-10);
     const trend = this.calculateMemoryTrend(recentStats);
@@ -183,7 +183,7 @@ export class AdvancedMemoryManager implements MemoryOptimizer {
   }
 
   private calculateMemoryTrend(stats: MemoryStats[]): number {
-    if (stats.length < 2) return 0;
+    if (stats.length < 2) {return 0;}
 
     const first = stats[0].heapUsed;
     const last = stats[stats.length - 1].heapUsed;

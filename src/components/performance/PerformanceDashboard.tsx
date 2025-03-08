@@ -1,7 +1,7 @@
 import { Box, Card, LinearProgress, Typography } from '@mui/material';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
-import { PerformanceMonitor } from './PerformanceMonitor';
+import { PerformanceMonitor } from '@/components/performance/PerformanceMonitor';
 
 interface MetricCardProps {
   label: string;

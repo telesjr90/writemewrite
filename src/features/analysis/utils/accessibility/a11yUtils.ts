@@ -1,4 +1,4 @@
-import { MetricThresholds } from '../metrics/calculationUtils';
+import { MetricThresholds } from '@/features/analysis/utils/accessibility/metrics/calculationUtils';
 
 export const getAriaLabel = (
   metricName: string,
@@ -26,8 +26,8 @@ export const getMetricDescription = (
 ): string => {
   const { low, medium } = thresholds;
 
-  if (value < low) return descriptions.low;
-  if (value < medium) return descriptions.medium;
+  if (value < low) {return descriptions.low;}
+  if (value < medium) {return descriptions.medium;}
   return descriptions.high;
 };
 

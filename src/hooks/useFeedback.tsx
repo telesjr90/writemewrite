@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { useAnalytics } from './useAnalytics';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 interface FeedbackOptions {
   onSubmit?: (feedback: FeedbackData) => Promise<void>;

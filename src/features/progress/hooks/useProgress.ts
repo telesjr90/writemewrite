@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { ProgressContext } from '../contexts/ProgressContext';
+import { ProgressContext } from '@/features/progress/hooks/contexts/ProgressContext';
 
 export function useProgress() {
   const context = useContext(ProgressContext);

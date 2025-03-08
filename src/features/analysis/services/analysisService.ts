@@ -5,7 +5,7 @@ import {
   CharacterAnalysisResult,
   TextAnalysisResult,
   ThemeAnalysisResult,
-} from '../types/analysis';
+} from '@/features/analysis/services/types/analysis';
 
 class AnalysisService {
   private baseUrl = '/api/analysis';

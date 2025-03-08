@@ -2,11 +2,11 @@ import { configureStore } from '@reduxjs/toolkit';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 
 // Import reducers
-import analysisReducer from '../features/analysis/store/analysisSlice';
-import projectReducer from '../features/project/store/projectSlice';
-import templateReducer from '../features/template/store/templateSlice';
-import authReducer from './slices/authSlice';
-import uiReducer from './slices/uiSlice';
+import analysisReducer from '@/store/features/analysis/store/analysisSlice';
+import projectReducer from '@/store/features/project/store/projectSlice';
+import templateReducer from '@/store/features/template/store/templateSlice';
+import authReducer from '@/store/slices/authSlice';
+import uiReducer from '@/store/slices/uiSlice';
 
 // Configure the store
 export const store = configureStore({

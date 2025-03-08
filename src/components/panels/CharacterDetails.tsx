@@ -1,5 +1,5 @@
 import React from 'react';
-import useCharacterStore from '../../store/characterStore';
+import useCharacterStore from '@/components/panels/store/characterStore';
 
 const CharacterDetails: React.FC = () => {
   const { characters, selectedCharacterId } = useCharacterStore();
@@ -8,7 +8,7 @@ const CharacterDetails: React.FC = () => {
     char => char.id === selectedCharacterId
   );
 
-  if (!selectedCharacter) return null;
+  if (!selectedCharacter) {return null;}
 
   return (
     <div className="p-4 bg-white rounded-lg shadow">

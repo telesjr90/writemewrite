@@ -7,7 +7,7 @@ import {
   Tooltip,
   Legend
 } from 'chart.js';
-import { RadarChartData, LineChartData } from '../../types/charts';
+import { RadarChartData, LineChartData } from '@/components/narrative/types/charts';
 
 ChartJS.register(
   RadialLinearScale,

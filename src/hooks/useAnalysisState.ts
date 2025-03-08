@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
-import { useAnalysis } from '../contexts/AnalysisContext';
-import { useMonitoring } from '../contexts/MonitoringContext';
-import type { TextAnalysis, AnalysisOptions } from '../types/analysis';
+import { useAnalysis } from '@/hooks/contexts/AnalysisContext';
+import { useMonitoring } from '@/hooks/contexts/MonitoringContext';
+import type { TextAnalysis, AnalysisOptions } from '@/hooks/types/analysis';
 
 export function useAnalysisState(initialOptions?: AnalysisOptions) {
     const { 

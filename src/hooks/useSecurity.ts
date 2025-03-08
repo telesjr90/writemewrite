@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from 'react';
-import { monitoring } from '../infrastructure/observability/monitoring';
-import { security } from '../services/security';
-import { useAuth } from './useAuth';
+import { monitoring } from '@/hooks/infrastructure/observability/monitoring';
+import { security } from '@/hooks/services/security';
+import { useAuth } from '@/hooks/useAuth';
 
 interface UseSecurityOptions {
   validateInput?: boolean;
@@ -25,7 +25,7 @@ export function useSecurity(options: UseSecurityOptions = {}) {
 
   const validateData = useCallback(
     (data: unknown, schema: any) => {
-      if (!options.validateInput) return true;
+      if (!options.validateInput) {return true;}
       return security.validateInput(data, schema);
     },
     [options.validateInput]
@@ -33,14 +33,14 @@ export function useSecurity(options: UseSecurityOptions = {}) {
 
   const checkPermissions = useCallback(
     (permissions: string[]) => {
-      if (!options.checkPermissions || !user?.id) return false;
+      if (!options.checkPermissions || !user?.id) {return false;}
       return permissions.every(p => security.checkPermission(user.id, p));
     },
     [options.checkPermissions, user?.id]
   );
 
   const checkRateLimit = useCallback(() => {
-    if (!options.enforceRateLimit || !user?.id) return true;
+    if (!options.enforceRateLimit || !user?.id) {return true;}
     return security.checkRateLimit(user.id);
   }, [options.enforceRateLimit, user?.id]);
 

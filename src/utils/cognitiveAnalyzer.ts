@@ -4,7 +4,7 @@ import {
     DecisionMakingAnalysis,
     BeliefSystemAnalysis,
     LearningAnalysis
-} from '../types/cognitiveAnalysis';
+} from '@/utils/types/cognitiveAnalysis';
 
 export class CognitiveAnalyzer {
     private mentalModelTracker: MentalModelTracker;

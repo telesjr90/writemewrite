@@ -1,201 +1,108 @@
-@import '../../styles/variables';
+@use '@/styles/abstracts' as *;
 
-.analysisPage {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background-color: var(--bg-color);
-  color: var(--text-color);
+.root {
+  @include flex(column, flex-start, stretch);
+  min-height: 100vh;
+  background-color: var(--background-default);
 }
 
-.editorToolbar {
-  display: flex;
+.header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--divider);
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+}
+
+.headerContent {
+  @include flex(row, space-between, center);
+  min-height: 64px;
+  padding: $spacing-sm 0;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.actions {
+  @include flex(row, flex-end, center);
   gap: $spacing-sm;
-  padding: $spacing-md;
-  border-bottom: $border-width solid var(--border-color);
-  background-color: var(--bg-color);
 }
 
-.toolbarButton {
-  padding: $spacing-xs $spacing-md;
-  border: $border-width solid var(--border-color);
-  border-radius: $border-radius;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  cursor: pointer;
-  transition: $transition-base;
+.actionButton {
+  color: var(--text-secondary);
 
   &:hover {
-    background-color: rgba($primary-color, 0.1);
-    border-color: $primary-color;
+    color: var(--text-primary);
   }
 }
 
-.analysisPageContent {
+.content {
   flex: 1;
-  padding: $spacing-lg;
-  overflow-y: auto;
+  padding: $spacing-lg 0;
+
+  @include mobile {
+    padding: $spacing-md 0;
+  }
 }
 
-.analysisSection {
-  background-color: var(--bg-color);
-  border: $border-width solid var(--border-color);
-  border-radius: $border-radius;
-  padding: $spacing-lg;
+.tabs {
   margin-bottom: $spacing-lg;
+  background-color: var(--surface);
+}
 
-  h2 {
-    font-size: 1.4em;
-    font-weight: 500;
-    margin: 0 0 $spacing-md;
-    color: var(--text-color);
+.tabList {
+  min-height: 48px;
+
+  :global {
+    .MuiTab-root {
+      min-height: 48px;
+      font-weight: $font-weight-medium;
+      font-size: $font-size-sm;
+
+      &.Mui-selected {
+        color: var(--primary);
+      }
+    }
+
+    .MuiTabs-indicator {
+      background-color: var(--primary);
+    }
   }
 }
 
-.metricsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: $spacing-md;
-}
-
-.metricItem {
-  background-color: var(--bg-color);
-  border: $border-width solid var(--border-color);
-  border-radius: $border-radius;
-  padding: $spacing-md;
-  transition: $transition-base;
-
-  &:hover {
-    border-color: $primary-color;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-}
-
-.metricContent {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.metricValue {
-  font-size: 2em;
-  font-weight: 500;
-  color: $primary-color;
-  margin-bottom: $spacing-xs;
-}
-
-.metricLabel {
-  font-size: 0.9em;
-  color: $secondary-color;
-}
-
-.progressContainer {
-  margin-bottom: $spacing-md;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-
-.progressHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: $spacing-xs;
-  color: var(--text-color);
-}
-
-.progressTrack {
-  height: 8px;
-  background-color: rgba($primary-color, 0.1);
-  border-radius: $border-radius;
-  overflow: hidden;
-}
-
-.progressBarFill {
+.panel {
+  background-color: var(--surface);
+  padding: $spacing-lg;
   height: 100%;
-  background-color: $primary-color;
-  border-radius: $border-radius;
-  transition: width 0.3s ease;
-}
 
-.characterList {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-sm;
-}
-
-.characterItem {
-  background-color: var(--bg-color);
-  border: $border-width solid var(--border-color);
-  border-radius: $border-radius;
-  padding: $spacing-md;
-  transition: $transition-base;
-
-  &:hover {
-    border-color: $primary-color;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  @include mobile {
+    padding: $spacing-md;
   }
 }
 
-.characterInfo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.panelTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: var(--text-primary);
+  margin: 0 0 $spacing-lg;
+
+  @include mobile {
+    margin-bottom: $spacing-md;
+  }
 }
 
-.characterName {
-  font-size: 1.1em;
-  font-weight: 500;
-  color: var(--text-color);
+.history {
+  min-height: 150px;
+  @include flex(column, center, center);
 }
 
-.characterStats {
-  display: flex;
-  gap: $spacing-md;
-  color: $secondary-color;
-  font-size: 0.9em;
-}
-
-.suggestionsList {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-sm;
-}
-
-.suggestionItem {
-  background-color: var(--bg-color);
-  border: $border-width solid var(--border-color);
-  border-radius: $border-radius;
-  padding: $spacing-md;
-  transition: $transition-base;
-
-  strong {
-    display: block;
-    margin-bottom: $spacing-xs;
-    color: var(--text-color);
-  }
-
-  p {
-    margin: 0;
-    color: $secondary-color;
-    font-size: 0.9em;
-  }
-
-  &.suggestionImprovement {
-    border-left: 4px solid $primary-color;
-  }
-
-  &.suggestionWarning {
-    border-left: 4px solid $warning-color;
-  }
-
-  &.suggestionInfo {
-    border-left: 4px solid $info-color;
-  }
-
-  &:hover {
-    transform: translateX(4px);
-  }
+.noData {
+  color: var(--text-secondary);
+  font-style: italic;
+  text-align: center;
+  margin: 0;
 }

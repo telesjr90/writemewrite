@@ -1,6 +1,6 @@
 import React, { Suspense, useMemo } from 'react';
 import { FixedSizeList, ListChildComponentProps } from 'react-window';
-import { PerformanceMonitor } from '../../utils/performanceMonitor';
+import { PerformanceMonitor } from '@/components/optimized/utils/performanceMonitor';
 
 export interface ListItem {
   id: string;
@@ -87,7 +87,7 @@ export const OptimizedList: React.FC<OptimizedListProps> = React.memo(({
     }
 
     const item = items[index];
-    if (!item) return null;
+    if (!item) {return null;}
 
     return (
       <div style={style}>

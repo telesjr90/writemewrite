@@ -1,51 +1,58 @@
-import { Button } from '@novo/elements';
-import React from 'react';
-import { ErrorBoundary } from '../../../infrastructure/error-handling/ErrorBoundary';
-import { metrics } from '../../../infrastructure/observability/monitoring';
+import { Alert, Button } from '@mui/material';
+import React, { Component, ErrorInfo, ReactNode } from 'react';
 
 interface Props {
-  children: React.ReactNode;
-  onRetry?: () => void;
+  children: ReactNode;
+  onReset?: () => void;
 }
 
-export function AnalysisErrorBoundary({ children, onRetry }: Props) {
-  const handleError = (error: Error) => {
-    metrics.recordMetric('analysis_error', 1, {
-      error: error.name,
-      message: error.message,
-    });
+interface State {
+  hasError: boolean;
+  error: Error | null;
+}
+
+export class AnalysisErrorBoundary extends Component<Props, State> {
+  public state: State = {
+    hasError: false,
+    error: null,
   };
 
-  const renderFallback = (error: Error) => (
-    <div className="p-4 rounded-lg bg-red-50 border border-red-100">
-      <h3 className="text-lg font-semibold text-red-800 mb-2">
-        Analysis Error
-      </h3>
-      <p className="text-red-600 mb-4">
-        {error.message || 'An error occurred while analyzing your text.'}
-      </p>
-      <div className="flex gap-2">
-        <Button theme="primary" onClick={onRetry} icon="refresh">
-          Retry Analysis
-        </Button>
-        <Button
-          theme="secondary"
-          onClick={() => window.location.reload()}
-          icon="refresh-o"
-        >
-          Reload Page
-        </Button>
-      </div>
-    </div>
-  );
+  public static getDerivedStateFromError(error: Error): State {
+    return {
+      hasError: true,
+      error,
+    };
+  }
 
-  return (
-    <ErrorBoundary
-      onError={handleError}
-      fallback={renderFallback}
-      resetKeys={[onRetry]}
-    >
-      {children}
-    </ErrorBoundary>
-  );
+  public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.error('Analysis error:', error, errorInfo);
+  }
+
+  private handleReset = () => {
+    this.setState({ hasError: false, error: null });
+    this.props.onReset?.();
+  };
+
+  public render() {
+    if (this.state.hasError) {
+      return (
+        <Alert
+          severity="error"
+          action={
+            <Button
+              color="inherit"
+              size="small"
+              onClick={this.handleReset}
+            >
+              Try Again
+            </Button>
+          }
+        >
+          {this.state.error?.message || 'An error occurred during analysis'}
+        </Alert>
+      );
+    }
+
+    return this.props.children;
+  }
 }

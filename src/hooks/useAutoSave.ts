@@ -1,41 +1,41 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 interface AutoSaveOptions {
-  content: string;
-  onSave: (content: string) => Promise<void>;
+  onSave: (value: string) => void | Promise<void>;
+  value: string;
   delay?: number;
   enabled?: boolean;
 }
 
 export const useAutoSave = ({
-  content,
   onSave,
+  value,
   delay = 1000,
   enabled = true,
 }: AutoSaveOptions) => {
-  const [isSaving, setIsSaving] = useState(false);
-  const [lastSaved, setLastSaved] = useState<Date | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout>();
-  const contentRef = useRef(content);
+  const valueRef = useRef(value);
+  const savedValueRef = useRef(value);
+
+  // Update the ref when value changes
+  useEffect(() => {
+    valueRef.current = value;
+  }, [value]);
 
   const save = useCallback(async () => {
-    if (!enabled || contentRef.current === '') return;
+    if (!enabled || valueRef.current === savedValueRef.current) {return;}
 
     try {
-      setIsSaving(true);
-      await onSave(contentRef.current);
-      setLastSaved(new Date());
+      await onSave(valueRef.current);
+      savedValueRef.current = valueRef.current;
     } catch (error) {
       console.error('Auto-save failed:', error);
-    } finally {
-      setIsSaving(false);
     }
   }, [enabled, onSave]);
 
+  // Set up auto-save with debounce
   useEffect(() => {
-    contentRef.current = content;
-
-    if (!enabled) return;
+    if (!enabled) {return;}
 
     // Clear existing timeout
     if (timeoutRef.current) {
@@ -51,25 +51,20 @@ export const useAutoSave = ({
         clearTimeout(timeoutRef.current);
       }
     };
-  }, [content, delay, enabled, save]);
+  }, [value, delay, enabled, save]);
 
-  // Save on window unload
-  useEffect(() => {
-    if (!enabled) return;
-
-    const handleUnload = () => {
-      if (contentRef.current !== '') {
-        onSave(contentRef.current);
-      }
-    };
-
-    window.addEventListener('beforeunload', handleUnload);
-    return () => window.removeEventListener('beforeunload', handleUnload);
-  }, [enabled, onSave]);
+  // Force save function for manual saving
+  const forceSave = useCallback(async () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    await save();
+  }, [save]);
 
   return {
-    isSaving,
-    lastSaved,
-    save: () => save(), // Manual save trigger
+    forceSave,
+    isSaved: valueRef.current === savedValueRef.current,
   };
 };
+
+export default useAutoSave;

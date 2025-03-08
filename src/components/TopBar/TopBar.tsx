@@ -5,7 +5,7 @@ import {
 } from '@mui/icons-material';
 import { AppBar, Button, IconButton, Toolbar, Typography } from '@mui/material';
 import { memo, useCallback } from 'react';
-import useAnalysisStore from '../../store/analysisStore';
+import useAnalysisStore from '@/components/TopBar/store/analysisStore';
 
 interface TopBarProps {
   projectTitle: string;
@@ -42,12 +42,12 @@ export const TopBar = memo<TopBarProps>(
     }, [onSave]);
 
     const getAnalysisStatusText = () => {
-      if (!isAnalyzing) return 'Ready for analysis';
+      if (!isAnalyzing) {return 'Ready for analysis';}
       return `Analyzing... ${Math.round(analysisProgress)}%`;
     };
 
     const getAnalysisStatusClass = () => {
-      if (!isAnalyzing) return 'text-gray-300';
+      if (!isAnalyzing) {return 'text-gray-300';}
       return 'text-blue-300';
     };
 

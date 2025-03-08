@@ -107,8 +107,8 @@ export const useCognitiveMetrics = ({
 
   // Get color based on complexity value
   const getComplexityColor = (value: number): string => {
-    if (value < 0.4) return '#28a745';
-    if (value < 0.7) return '#ffc107';
+    if (value < 0.4) {return '#28a745';}
+    if (value < 0.7) {return '#ffc107';}
     return '#dc3545';
   };
 

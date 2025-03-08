@@ -1,11 +1,6 @@
-import {
-  Clear,
-  FilterList,
-  Search,
-  Sort,
-  Star,
-  StarBorder,
-} from '@mui/icons-material';
+import styles from '@/features/project/components/ProjectFilters/ProjectFilters.module.scss';
+import { ProjectFilters as ProjectFiltersType } from '@/features/project/components/ProjectFilters/types';
+import { Clear, FilterList, Search, Sort, Star, StarBorder } from '@mui/icons-material';
 import {
   Box,
   Chip,
@@ -21,8 +16,6 @@ import {
   Typography,
 } from '@mui/material';
 import clsx from 'clsx';
-import { ProjectFilters as ProjectFiltersType } from '../../types';
-import styles from './ProjectFilters.module.scss';
 
 interface ProjectFiltersProps {
   filters: ProjectFiltersType;
@@ -74,10 +67,18 @@ export const ProjectFilters = ({
 
   const getActiveFiltersCount = () => {
     let count = 0;
-    if (filters.type) count++;
-    if (filters.genre) count++;
-    if (filters.search) count++;
-    if (filters.favoritesOnly) count++;
+    if (filters.type) {
+      count++;
+    }
+    if (filters.genre) {
+      count++;
+    }
+    if (filters.search) {
+      count++;
+    }
+    if (filters.favoritesOnly) {
+      count++;
+    }
     return count;
   };
 
@@ -88,11 +89,7 @@ export const ProjectFilters = ({
           <FilterList />
           <Typography variant="h6">Filters</Typography>
           {getActiveFiltersCount() > 0 && (
-            <Chip
-              size="small"
-              label={getActiveFiltersCount()}
-              color="primary"
-            />
+            <Chip size="small" label={getActiveFiltersCount()} color="primary" />
           )}
         </div>
         <div className={styles['project-filters__controls']}>
@@ -101,8 +98,7 @@ export const ProjectFilters = ({
             selected={filters.favoritesOnly}
             onChange={handleFavoriteToggle}
             className={clsx(styles['project-filters__favorite-toggle'], {
-              [styles['project-filters__favorite-toggle--active']]:
-                filters.favoritesOnly,
+              [styles['project-filters__favorite-toggle--active']]: filters.favoritesOnly,
             })}
             size="small"
           >
@@ -142,6 +138,25 @@ export const ProjectFilters = ({
             value={filters.type || ''}
             label="Type"
             onChange={handleTypeChange}
+            MenuProps={{
+              PaperProps: {
+                sx: {
+                  backgroundColor: 'var(--mui-palette-background-paper)',
+                  '& .MuiMenuItem-root': {
+                    color: 'var(--mui-palette-text-primary)',
+                    '&:hover': {
+                      backgroundColor: 'var(--mui-palette-action-hover)',
+                    },
+                    '&.Mui-selected': {
+                      backgroundColor: 'var(--mui-palette-action-selected)',
+                      '&:hover': {
+                        backgroundColor: 'var(--mui-palette-action-selected)',
+                      },
+                    },
+                  },
+                },
+              },
+            }}
           >
             <MenuItem value="">All</MenuItem>
             <MenuItem value="novel">Novel</MenuItem>
@@ -156,6 +171,25 @@ export const ProjectFilters = ({
             value={filters.genre || ''}
             label="Genre"
             onChange={handleGenreChange}
+            MenuProps={{
+              PaperProps: {
+                sx: {
+                  backgroundColor: 'var(--mui-palette-background-paper)',
+                  '& .MuiMenuItem-root': {
+                    color: 'var(--mui-palette-text-primary)',
+                    '&:hover': {
+                      backgroundColor: 'var(--mui-palette-action-hover)',
+                    },
+                    '&.Mui-selected': {
+                      backgroundColor: 'var(--mui-palette-action-selected)',
+                      '&:hover': {
+                        backgroundColor: 'var(--mui-palette-action-selected)',
+                      },
+                    },
+                  },
+                },
+              },
+            }}
           >
             <MenuItem value="">All</MenuItem>
             {availableGenres.map(genre => (
@@ -183,6 +217,25 @@ export const ProjectFilters = ({
                 <Sort />
               </InputAdornment>
             }
+            MenuProps={{
+              PaperProps: {
+                sx: {
+                  backgroundColor: 'var(--mui-palette-background-paper)',
+                  '& .MuiMenuItem-root': {
+                    color: 'var(--mui-palette-text-primary)',
+                    '&:hover': {
+                      backgroundColor: 'var(--mui-palette-action-hover)',
+                    },
+                    '&.Mui-selected': {
+                      backgroundColor: 'var(--mui-palette-action-selected)',
+                      '&:hover': {
+                        backgroundColor: 'var(--mui-palette-action-selected)',
+                      },
+                    },
+                  },
+                },
+              },
+            }}
           >
             <MenuItem value="title">Title</MenuItem>
             <MenuItem value="lastModified">Last Modified</MenuItem>

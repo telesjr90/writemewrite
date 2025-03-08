@@ -1,4 +1,4 @@
-import { ProcessedText, ProcessingMetadata } from '../types/Processing';
+import { ProcessedText, ProcessingMetadata } from '@/services/processing/cache/types/Processing';
 
 export enum CachePriority {
   HIGH = 'high', // Character and theme data
@@ -130,7 +130,7 @@ export class AnalysisCache {
 
   private async evictFromMemory(): Promise<void> {
     const entryToEvict = this.selectEntryForEviction(this.memoryCache);
-    if (!entryToEvict) return;
+    if (!entryToEvict) {return;}
 
     this.memoryCache.delete(entryToEvict.key);
     if (entryToEvict.priority !== CachePriority.LOW) {
@@ -141,7 +141,7 @@ export class AnalysisCache {
 
   private async evictFromDisk(): Promise<void> {
     const entryToEvict = this.selectEntryForEviction(this.diskCache);
-    if (!entryToEvict) return;
+    if (!entryToEvict) {return;}
 
     this.diskCache.delete(entryToEvict.key);
     this.stats.evictionCount++;

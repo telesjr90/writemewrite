@@ -41,7 +41,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
 
   // Calculate overall performance score
   const overallScore = useMemo(() => {
-    if (metrics.length === 0) return 0;
+    if (metrics.length === 0) {return 0;}
 
     const scores = metrics.map(metric =>
       Math.min(100, (metric.value / metric.target) * 100)

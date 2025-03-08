@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
-import { Box } from '../layout/Box';
-import { Achievement } from './AchievementBadge';
-import { AchievementNotification } from './AchievementNotification';
+import { Box } from '@/design-system/Box';
+import { Achievement } from '@/components/achievements/AchievementBadge';
+import { AchievementNotification } from '@/components/achievements/AchievementNotification';
 
 interface NotificationItem {
   id: string;

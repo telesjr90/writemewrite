@@ -1,4 +1,4 @@
-import { TextContext } from '../core/TextContext';
+import { TextContext } from '@/services/analysis/nlp/core/TextContext';
 
 export interface EmotionMap {
   joy: number;
@@ -150,7 +150,7 @@ export class ContextAwareSentimentAnalyzer {
   }
 
   private calculateVolatility(timeline: EmotionalPoint[]): number {
-    if (timeline.length < 2) return 0;
+    if (timeline.length < 2) {return 0;}
 
     let totalChange = 0;
     for (let i = 1; i < timeline.length; i++) {

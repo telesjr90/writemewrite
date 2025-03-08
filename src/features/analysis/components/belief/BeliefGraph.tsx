@@ -1,7 +1,7 @@
 import { BeliefGraphProps } from '@/features/analysis/types/props';
 import * as d3 from 'd3';
 import { useEffect, useRef } from 'react';
-import styles from './BeliefGraph.module.css';
+import styles from '@/features/analysis/components/belief/BeliefGraph.module.css';
 
 export const BeliefGraph = ({
   beliefs,
@@ -29,7 +29,7 @@ export const BeliefGraph = ({
   }
 
   useEffect(() => {
-    if (!svgRef.current || beliefs.length === 0) return;
+    if (!svgRef.current || beliefs.length === 0) {return;}
 
     const width = 600;
     const height = 400;

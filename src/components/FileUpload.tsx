@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import styles from './FileUpload.module.scss';
+import styles from 'FileUpload.module.scss';
 
 /**
  * FileUpload Component
@@ -74,7 +74,7 @@ export const FileUpload = ({
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const fileList = event.target.files;
-    if (!fileList) return;
+    if (!fileList) {return;}
 
     const files = Array.from(fileList) as File[];
     setError('');
@@ -114,7 +114,7 @@ export const FileUpload = ({
     setIsDragging(false);
 
     const files = Array.from(e.dataTransfer.files);
-    if (!files.length) return;
+    if (!files.length) {return;}
 
     if (!multiple && files.length > 1) {
       setError('Only one file can be uploaded at a time');

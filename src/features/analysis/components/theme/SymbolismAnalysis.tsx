@@ -6,13 +6,13 @@ import {
   ListItemText,
   Typography,
 } from '@mui/material';
-import { Symbol } from '../../types';
+import { Symbol } from '@/features/analysis/components/theme/types';
 
 interface SymbolismAnalysisProps {
-  symbols: Symbol[];
+  symbols: symbol[];
   contexts: { symbol: string; contexts: string[] }[];
-  selectedSymbol: Symbol | null;
-  onSelectSymbol: (symbol: Symbol | null) => void;
+  selectedSymbol: symbol | null;
+  onSelectSymbol: (symbol: symbol | null) => void;
 }
 
 const SymbolismAnalysis = ({

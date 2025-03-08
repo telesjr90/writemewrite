@@ -1,34 +1,26 @@
-import { Component } from 'react';
-import { Radar } from 'react-chartjs-2';
+import { ThemeAnalysis as ThemeAnalysisType } from '@/analysis/types/themes';
+import { ChartData, ChartOptions } from '@/types/chart';
 import {
   Chart as ChartJS,
-  RadialLinearScale,
-  PointElement,
-  LineElement,
   Filler,
+  Legend,
+  LineElement,
+  PointElement,
+  RadialLinearScale,
   Tooltip,
-  Legend
-} from 'chart.js';
-import type { RadarChartData } from '../../types/chart-types';
-import type { ChartOptions } from 'chart.js';
-import type { NarrativeAnalysis } from '../../types/narrative';
+} from 'chart.js/auto';
+import { Component } from 'react';
+import { Radar } from 'react-chartjs-2';
 
-ChartJS.register(
-  RadialLinearScale,
-  PointElement,
-  LineElement,
-  Filler,
-  Tooltip,
-  Legend
-);
+ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
 interface ThemeAnalysisProps {
-  analysis: NarrativeAnalysis;
+  analysis: ThemeAnalysisType;
 }
 
 interface ThemeAnalysisState {
-  data: RadarChartData;
-  options: ChartOptions<'radar'>;
+  data: ChartData;
+  options: ChartOptions;
 }
 
 export class ThemeAnalysis extends Component<ThemeAnalysisProps, ThemeAnalysisState> {
@@ -40,23 +32,25 @@ export class ThemeAnalysis extends Component<ThemeAnalysisProps, ThemeAnalysisSt
   private getInitialState(props: ThemeAnalysisProps): ThemeAnalysisState {
     return {
       data: {
-        labels: props.analysis.themes.map(theme => theme.name),
-        datasets: [{
-          label: 'Theme Strength',
-          data: props.analysis.themes.map(theme => theme.strength),
-          backgroundColor: 'rgba(75, 192, 192, 0.2)',
-          borderColor: 'rgb(75, 192, 192)',
-          pointBackgroundColor: 'rgb(75, 192, 192)',
-        }]
+        labels: props.analysis.theme.map(theme => theme.name),
+        datasets: [
+          {
+            label: 'Theme Strength',
+            data: props.analysis.theme.map(theme => theme.strength),
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            borderColor: 'rgb(75, 192, 192)',
+            pointBackgroundColor: 'rgb(75, 192, 192)',
+          },
+        ],
       },
       options: {
         scales: {
           r: {
             beginAtZero: true,
             max: 5,
-          }
-        }
-      }
+          },
+        },
+      },
     };
   }
 
@@ -79,11 +73,11 @@ export class ThemeAnalysis extends Component<ThemeAnalysisProps, ThemeAnalysisSt
         <div className="mt-4">
           <h4 className="font-semibold mb-2">Theme Details:</h4>
           <ul className="space-y-2">
-            {analysis.themes.map(theme => (
+            {analysis.theme.map(theme => (
               <li key={theme.name} className="flex items-center">
                 <span className="w-24 font-medium">{theme.name}</span>
                 <div className="flex-1 h-2 bg-gray-200 rounded-full ml-2">
-                  <div 
+                  <div
                     className="h-full bg-blue-500 rounded-full"
                     style={{ width: `${(theme.strength / 5) * 100}%` }}
                   />

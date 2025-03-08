@@ -1,5 +1,5 @@
-import { AnalyticsEvent } from '../analytics';
-import { MonitoringConfig } from '../monitoring';
+import { AnalyticsEvent } from '@/types/integration/analytics';
+import { MonitoringConfig } from '@/types/integration/monitoring';
 
 export interface DramaticaAnalysisConfig {
     analytics: {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { DramaticaPattern } from '../../types/narrative';
-import { getPatternColor } from '../../utils/patternColors';
+import { DramaticaPattern } from '@/components/narrative/types/narrative';
+import { getPatternColor } from '@/components/narrative/utils/patternColors';
 
 interface HeatmapProps {
   data: Array<{

@@ -1,8 +1,8 @@
 import { ValidationError as JoiValidationError } from 'joi';
-import { ValidationError } from '../../types/validation/errors';
-import { ValidationDetail } from '../../types/validation/joi';
-import { ValidationErrorCode } from '../../types/validation/errorTypes';
-import { formatErrorMessage } from '../../constants/validation/errorMessages';
+import { ValidationError } from '@/utils/validation/types/validation/errors';
+import { ValidationDetail } from '@/utils/validation/types/validation/joi';
+import { ValidationErrorCode } from '@/utils/validation/types/validation/errorTypes';
+import { formatErrorMessage } from '@/utils/validation/constants/validation/errorMessages';
 
 export function mapJoiError(error: JoiValidationError): ValidationError {
   const details = mapJoiDetails(error.details);

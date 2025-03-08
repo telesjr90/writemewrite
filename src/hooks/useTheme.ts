@@ -8,7 +8,7 @@ export const useTheme = () => {
   const [theme, setTheme] = useState<Theme>(() => {
     // Try to get theme from localStorage
     const savedTheme = localStorage.getItem(THEME_KEY) as Theme;
-    if (savedTheme) return savedTheme;
+    if (savedTheme) {return savedTheme;}
 
     // Check system preference
     if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {

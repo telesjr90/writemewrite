@@ -23,7 +23,7 @@ import {
   Theme,
   ThemeProgressionPoint,
   ThemeRelation,
-} from '../../types/throughline';
+} from '@/components/editors/types/throughline';
 
 interface ThemeEditorProps {
   theme?: Theme;

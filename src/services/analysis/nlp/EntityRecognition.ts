@@ -3,7 +3,7 @@ import {
   EntityMention,
   EntityMetadata,
   EntityType,
-} from '../../processing/types/Entity';
+} from '@/services/analysis/nlp/processing/types/Entity';
 
 export interface EntityContext {
   previousEntities: Entity[];
@@ -155,7 +155,7 @@ export class LiteraryEntityRecognizer implements EntityRecognitionSystem {
     entities: Entity[],
     context?: EntityContext
   ): Promise<Entity[]> {
-    if (!context) return entities;
+    if (!context) {return entities;}
 
     return entities.map(entity => {
       const contextualConfidence = this.calculateContextualConfidence(

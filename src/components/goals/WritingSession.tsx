@@ -8,7 +8,7 @@ import {
   Typography,
 } from '@mui/material';
 import React, { useCallback, useEffect, useState } from 'react';
-import { useMetrics } from '../../hooks/useMetrics';
+import { useMetrics } from '@/components/goals/hooks/useMetrics';
 
 export const WritingSession: React.FC = () => {
   const { metrics, updateWordCount, updateWritingTime } = useMetrics();

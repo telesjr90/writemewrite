@@ -2,9 +2,9 @@ import { Project } from '@/types/project';
 import { app } from 'electron';
 import fs from 'fs/promises';
 import { join } from 'path';
-import { backup } from './backup';
-import { createLogger } from './logger';
-import { storage } from './storage';
+import { backup } from '@/utils/backup';
+import { createLogger } from '@/utils/logger';
+import { storage } from '@/utils/storage';
 
 const logger = createLogger('autoSave');
 
@@ -106,7 +106,7 @@ export class AutoSave {
   }
 
   startAutoSave(project: Project): void {
-    if (!this.config.enabled) return;
+    if (!this.config.enabled) {return;}
 
     // Clear existing timers
     this.stopAutoSave(project.id);
@@ -167,7 +167,7 @@ export class AutoSave {
   }
 
   queueChanges(project: Project): void {
-    if (!this.config.enabled) return;
+    if (!this.config.enabled) {return;}
 
     this.pendingChanges.set(project.id, project);
     logger.debug(`Changes queued for project ${project.id}`);

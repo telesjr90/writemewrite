@@ -4,7 +4,7 @@ import {
     TransformationPatternSet,
     ResonancePatternSet,
     EvolutionPatternSet
-} from '../types/relationshipPatterns';
+} from '@/utils/types/relationshipPatterns';
 
 export class DomainPatternLibrary {
     private patterns: PatternLibrary;

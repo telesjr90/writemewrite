@@ -1,4 +1,4 @@
-import { ErrorBoundary } from './ErrorBoundary';
+import { ErrorBoundary } from '@/components/error/ErrorBoundary';
 
 export const AppRoot = () => (
     <ErrorBoundary>

@@ -2,7 +2,7 @@ import {
   AnalysisStatus,
   AnalysisType,
   CharacterAnalysisResult,
-} from '../types';
+} from '@/features/analysis/__mocks__/types';
 
 export const mockCharacterData: CharacterAnalysisResult = {
   id: 'analysis-1',

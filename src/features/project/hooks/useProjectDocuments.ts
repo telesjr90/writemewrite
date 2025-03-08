@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { Project } from '../types';
-import { useProject } from './useProject';
+import { Project } from '@/features/project/hooks/types';
+import { useProject } from '@/features/project/hooks/useProject';
 
 interface DocumentData {
   title: string;
@@ -14,7 +14,7 @@ export const useProjectDocuments = (projectId: string) => {
   // Create new document
   const createDocument = useCallback(
     async (data: DocumentData) => {
-      if (!project) return;
+      if (!project) {return;}
 
       const now = Date.now();
       const newDocument = {
@@ -41,12 +41,12 @@ export const useProjectDocuments = (projectId: string) => {
   // Update document
   const updateDocument = useCallback(
     async (documentId: string, data: Partial<DocumentData>) => {
-      if (!project) return;
+      if (!project) {return;}
 
       const documentIndex = project.documents.findIndex(
         d => d.id === documentId
       );
-      if (documentIndex === -1) return;
+      if (documentIndex === -1) {return;}
 
       const oldDocument = project.documents[documentIndex];
       const oldWordCount = oldDocument.content.match(/\b\w+\b/g)?.length || 0;
@@ -79,10 +79,10 @@ export const useProjectDocuments = (projectId: string) => {
   // Delete document
   const deleteDocument = useCallback(
     async (documentId: string) => {
-      if (!project) return;
+      if (!project) {return;}
 
       const document = project.documents.find(d => d.id === documentId);
-      if (!document) return;
+      if (!document) {return;}
 
       const wordCount = document.content.match(/\b\w+\b/g)?.length || 0;
       const updatedProject: Project = {
@@ -109,7 +109,7 @@ export const useProjectDocuments = (projectId: string) => {
   const getDocumentStats = useCallback(
     (documentId: string) => {
       const document = getDocument(documentId);
-      if (!document) return null;
+      if (!document) {return null;}
 
       const wordCount = document.content.match(/\b\w+\b/g)?.length || 0;
       const charCount = document.content.length;

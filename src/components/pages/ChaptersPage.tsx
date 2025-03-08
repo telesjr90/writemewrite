@@ -1,5 +1,5 @@
+import styles from '@/components/pages/ChaptersPage.module.scss';
 import React, { useState } from 'react';
-import styles from './ChaptersPage.module.scss';
 
 interface Chapter {
   id: string;
@@ -10,7 +10,7 @@ interface Chapter {
   scenes: number;
 }
 
-const ChaptersPage: React.FC = () => {
+export const ChaptersPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [sortBy, setSortBy] = useState('title');
@@ -74,9 +74,7 @@ const ChaptersPage: React.FC = () => {
         case 'wordCount':
           return b.wordCount - a.wordCount;
         case 'lastEdited':
-          return (
-            new Date(b.lastEdited).getTime() - new Date(a.lastEdited).getTime()
-          );
+          return new Date(b.lastEdited).getTime() - new Date(a.lastEdited).getTime();
         default:
           return 0;
       }
@@ -99,10 +97,7 @@ const ChaptersPage: React.FC = () => {
           />
         </div>
         <div className={styles.filters}>
-          <select
-            value={statusFilter}
-            onChange={e => setStatusFilter(e.target.value)}
-          >
+          <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
             <option value="all">All Status</option>
             <option value="draft">Draft</option>
             <option value="in-progress">In Progress</option>
@@ -142,5 +137,3 @@ const ChaptersPage: React.FC = () => {
     </div>
   );
 };
-
-export default ChaptersPage;

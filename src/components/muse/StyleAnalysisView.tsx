@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleAnalysis } from '../../types/muse';
+import { StyleAnalysis } from '@/components/muse/types/muse';
 
 interface StyleAnalysisViewProps {
   analysis: StyleAnalysis | null;

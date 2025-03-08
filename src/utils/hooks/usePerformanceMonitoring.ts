@@ -1,5 +1,5 @@
 import { Profiler, ProfilerOnRenderCallback, useCallback, useRef } from 'react';
-import { PerformanceMonitor } from '../performanceMonitor';
+import { PerformanceMonitor } from '@/utils/hooks/performanceMonitor';
 
 export interface ComponentMetrics {
   id: string;

@@ -1,6 +1,6 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 import * as tf from '@tensorflow/tfjs';
-import { BeliefEmbedding } from './types';
+import { BeliefEmbedding } from '@/utils/analysis/types';
 
 interface ClusterConfig {
   minClusters: number;

@@ -1,6 +1,6 @@
 import React from 'react';
-import { TabPanelProps } from '../types';
-import styles from './TabPanel.module.scss';
+import { TabPanelProps } from '@/components/panels/components/types';
+import styles from 'TabPanel.module.scss';
 
 export const TabPanel: React.FC<TabPanelProps> = ({
   children,

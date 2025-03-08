@@ -1,5 +1,5 @@
 import { EventEmitter } from 'events';
-import { MetricsSnapshot } from './RealTimeMetrics';
+import { MetricsSnapshot } from '@/services/processing/metrics/RealTimeMetrics';
 
 export interface MetricsAnalysis {
   performance: PerformanceAnalysis;
@@ -205,7 +205,7 @@ export class MetricsProcessor extends EventEmitter {
   }
 
   private calculateCompletionRate(snapshots: MetricsSnapshot[]): number {
-    if (snapshots.length < 2) return 0;
+    if (snapshots.length < 2) {return 0;}
 
     const timeSpan =
       snapshots[snapshots.length - 1].timestamp - snapshots[0].timestamp;
@@ -217,7 +217,7 @@ export class MetricsProcessor extends EventEmitter {
   }
 
   private calculateFailureRate(snapshots: MetricsSnapshot[]): number {
-    if (snapshots.length < 2) return 0;
+    if (snapshots.length < 2) {return 0;}
 
     const latest = snapshots[snapshots.length - 1];
     const totalAttempted =
@@ -232,7 +232,7 @@ export class MetricsProcessor extends EventEmitter {
     const latest = snapshots[snapshots.length - 1];
     const completionRate = this.calculateCompletionRate(snapshots);
 
-    if (completionRate <= 0) return Infinity;
+    if (completionRate <= 0) {return Infinity;}
 
     const remainingTasks =
       latest.progress.totalTasks - latest.progress.completedTasks;
@@ -242,13 +242,13 @@ export class MetricsProcessor extends EventEmitter {
   private analyzeTaskTrend(
     snapshots: MetricsSnapshot[]
   ): 'increasing' | 'stable' | 'decreasing' {
-    if (snapshots.length < 3) return 'stable';
+    if (snapshots.length < 3) {return 'stable';}
 
     const recentRates = this.calculateRecentCompletionRates(snapshots);
     const trend = this.calculateTrendSlope(recentRates);
 
-    if (trend > 0.1) return 'increasing';
-    if (trend < -0.1) return 'decreasing';
+    if (trend > 0.1) {return 'increasing';}
+    if (trend < -0.1) {return 'decreasing';}
     return 'stable';
   }
 
@@ -267,7 +267,7 @@ export class MetricsProcessor extends EventEmitter {
   }
 
   private calculateTrendSlope(values: number[]): number {
-    if (values.length < 2) return 0;
+    if (values.length < 2) {return 0;}
 
     const xMean = (values.length - 1) / 2;
     const yMean = this.calculateAverage(values);

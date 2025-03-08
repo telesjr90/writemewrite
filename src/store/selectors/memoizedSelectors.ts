@@ -1,10 +1,10 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { RootState } from '../index';
-import { WritingState } from '../writing/slice';
-import { AnalysisState } from '../analysis/slice';
-import { ConnectionState } from '../connection/slice';
-import { logger } from '../../logging/config';
-import { performanceMonitor } from '../../performance/monitor';
+import { RootState } from '@/store/selectors/index';
+import { WritingState } from '@/store/selectors/writing/slice';
+import { AnalysisState } from '@/store/selectors/analysis/slice';
+import { ConnectionState } from '@/store/selectors/connection/slice';
+import { logger } from '@/store/selectors/logging/config';
+import { performanceMonitor } from '@/store/selectors/performance/monitor';
 
 // Base selectors
 const selectWritingState = (state: RootState): WritingState => state.writing;

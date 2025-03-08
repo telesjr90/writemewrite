@@ -1,8 +1,8 @@
+import { PatternList } from '@/design-system/PatternList';
 import { BeliefGraph } from '@/features/analysis/components/belief/BeliefGraph';
 import { CognitiveMetrics } from '@/features/analysis/components/metrics/CognitiveMetrics';
 import { MetricsDisplay } from '@/features/analysis/components/metrics/MetricsDisplay';
 import { BiasPatternList } from '@/features/analysis/components/patterns/BiasPatternList';
-import { PatternList } from '@/features/analysis/components/patterns/PatternList';
 import { ProcessGraph } from '@/features/analysis/components/process/ProcessGraph';
 import { DomainMap } from '@/features/analysis/components/visualization/DomainMap';
 import { DomainRelationships } from '@/features/analysis/components/visualization/DomainRelationships';
@@ -32,26 +32,14 @@ export const DomainAnalysisContainer = ({
   initialData,
   className = '',
 }: DomainAnalysisContainerProps): JSX.Element => {
-  const [domains, setDomains] = useState<DomainNode[]>(
-    initialData?.domains || []
-  );
+  const [domains, setDomains] = useState<DomainNode[]>(initialData?.domains || []);
   const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null);
   const [patterns, setPatterns] = useState<DomainPattern[]>([]);
-  const [selectedPatternId, setSelectedPatternId] = useState<string | null>(
-    null
-  );
-  const [processes, setProcesses] = useState<ProcessNode[]>(
-    initialData?.processes || []
-  );
-  const [processEdges, setProcessEdges] = useState<ProcessEdge[]>(
-    initialData?.processEdges || []
-  );
-  const [beliefs, setBeliefs] = useState<BeliefNode[]>(
-    initialData?.beliefs || []
-  );
-  const [beliefEdges, setBeliefEdges] = useState<BeliefEdge[]>(
-    initialData?.beliefEdges || []
-  );
+  const [selectedPatternId, setSelectedPatternId] = useState<string | null>(null);
+  const [processes, setProcesses] = useState<ProcessNode[]>(initialData?.processes || []);
+  const [processEdges, setProcessEdges] = useState<ProcessEdge[]>(initialData?.processEdges || []);
+  const [beliefs, setBeliefs] = useState<BeliefNode[]>(initialData?.beliefs || []);
+  const [beliefEdges, setBeliefEdges] = useState<BeliefEdge[]>(initialData?.beliefEdges || []);
 
   useEffect(() => {
     if (domains.length > 0) {
@@ -80,10 +68,7 @@ export const DomainAnalysisContainer = ({
           selectedDomainId={selectedDomainId}
           onDomainSelect={handleDomainSelect}
         />
-        <DomainRelationships
-          domains={domains}
-          selectedDomainId={selectedDomainId}
-        />
+        <DomainRelationships domains={domains} selectedDomainId={selectedDomainId} />
       </div>
       <div className="domain-analysis-patterns">
         <PatternList
@@ -91,10 +76,7 @@ export const DomainAnalysisContainer = ({
           selectedPatternId={selectedPatternId}
           onPatternSelect={handlePatternSelect}
         />
-        <BiasPatternList
-          domains={domains}
-          selectedDomainId={selectedDomainId}
-        />
+        <BiasPatternList domains={domains} selectedDomainId={selectedDomainId} />
       </div>
       <div className="domain-analysis-process">
         <ProcessGraph
@@ -110,11 +92,7 @@ export const DomainAnalysisContainer = ({
       </div>
       <div className="domain-analysis-metrics">
         <MetricsDisplay domains={domains} selectedDomainId={selectedDomainId} />
-        <CognitiveMetrics
-          domains={domains}
-          processes={processes}
-          beliefs={beliefs}
-        />
+        <CognitiveMetrics domains={domains} processes={processes} beliefs={beliefs} />
       </div>
     </div>
   );

@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { loggingService } from '../infrastructure/observability/logging/logging-service';
+import { loggingService } from '@/hooks/infrastructure/observability/logging/logging-service';
 import {
   MetricData,
   PerformanceMetrics,
   SystemHealth,
-} from '../infrastructure/observability/types';
+} from '@/hooks/infrastructure/observability/types';
+import { useCallback, useEffect, useRef } from 'react';
 
 interface UseMonitoringOptions {
   enabled?: boolean;
@@ -13,14 +13,7 @@ interface UseMonitoringOptions {
   onHealth?: (health: SystemHealth) => void;
 }
 
-interface ExtendedPerformance extends Performance {
-  memory?: {
-    usedJSHeapSize: number;
-    totalJSHeapSize: number;
-    jsHeapSizeLimit: number;
-  };
-}
-
+// Note: Using the global ExtendedPerformance interface from test/types.ts
 declare global {
   interface Window {
     performance: ExtendedPerformance;
@@ -40,12 +33,9 @@ export function useMonitoring({
       const metrics: PerformanceMetrics = {
         timestamp: Date.now(),
         memory: {
-          heapUsed:
-            (performance as ExtendedPerformance).memory?.usedJSHeapSize || 0,
-          heapTotal:
-            (performance as ExtendedPerformance).memory?.totalJSHeapSize || 0,
-          external:
-            (performance as ExtendedPerformance).memory?.jsHeapSizeLimit || 0,
+          heapUsed: (window.performance as any).memory?.usedJSHeapSize || 0,
+          heapTotal: (window.performance as any).memory?.totalJSHeapSize || 0,
+          external: (window.performance as any).memory?.jsHeapSizeLimit || 0,
         },
         cpu: {
           system: 0, // Not available in browser
@@ -121,26 +111,20 @@ export function useMonitoring({
     }
   }, [enabled, sampleRate, collectMetrics, checkHealth]);
 
-  const logEvent = useCallback(
-    (event: string, data?: Record<string, unknown>) => {
-      const metricData: MetricData = {
-        name: event,
-        value: 1,
-        labels: data as Record<string, string>,
-        timestamp: Date.now(),
-      };
+  const logEvent = useCallback((event: string, data?: Record<string, unknown>) => {
+    const metricData: MetricData = {
+      name: event,
+      value: 1,
+      labels: data as Record<string, string>,
+      timestamp: Date.now(),
+    };
 
-      loggingService.info('Event logged', { event: metricData });
-    },
-    []
-  );
+    loggingService.info('Event logged', { event: metricData });
+  }, []);
 
-  const logError = useCallback(
-    (error: Error, context?: Record<string, unknown>) => {
-      loggingService.error('Error logged', error, context);
-    },
-    []
-  );
+  const logError = useCallback((error: Error, context?: Record<string, unknown>) => {
+    loggingService.error('Error logged', error, context);
+  }, []);
 
   return {
     logEvent,

@@ -1,4 +1,4 @@
-import { database } from '../firebaseConfig';
+import { database } from '@/utils/firebaseConfig';
 
 export const setUserPresence = (userId: string, isOnline: boolean) => {
   const userRef = database.ref(`users/${userId}`);

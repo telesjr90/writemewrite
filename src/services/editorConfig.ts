@@ -1,5 +1,5 @@
 import type { editor } from 'monaco-editor';
-import { EditorTheme } from '../types/editor';
+import { EditorTheme } from '@/services/types/editor';
 
 export interface EditorConfig {
   theme: EditorTheme;

@@ -1,9 +1,9 @@
 import { useEffect, useCallback } from 'react';
-import { useMonitoring } from '../providers/MonitoringProvider';
-import { useError } from './useError';
-import { AppError } from '../errors/AppError';
-import { ERROR_SEVERITIES } from '../constants/errors';
-import { formatErrorForLogging } from '../utils/errorUtils';
+import { useMonitoring } from '@/hooks/providers/MonitoringProvider';
+import { useError } from '@/hooks/useError';
+import { AppError } from '@/hooks/errors/AppError';
+import { ERROR_SEVERITIES } from '@/hooks/constants/errors';
+import { formatErrorForLogging } from '@/hooks/utils/errorUtils';
 
 interface MonitoringOptions {
   component: string;

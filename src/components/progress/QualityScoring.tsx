@@ -47,26 +47,26 @@ export const QualityScoring: React.FC<QualityScoreProps> = ({
   }, [categories]);
 
   const getScoreColor = useCallback((score: number): string => {
-    if (score >= 90) return '#2ecc71';
-    if (score >= 80) return '#3498db';
-    if (score >= 70) return '#f1c40f';
-    if (score >= 60) return '#e67e22';
+    if (score >= 90) {return '#2ecc71';}
+    if (score >= 80) {return '#3498db';}
+    if (score >= 70) {return '#f1c40f';}
+    if (score >= 60) {return '#e67e22';}
     return '#e74c3c';
   }, []);
 
   const getGradeLabel = useCallback((score: number): string => {
-    if (score >= 97) return 'A+';
-    if (score >= 93) return 'A';
-    if (score >= 90) return 'A-';
-    if (score >= 87) return 'B+';
-    if (score >= 83) return 'B';
-    if (score >= 80) return 'B-';
-    if (score >= 77) return 'C+';
-    if (score >= 73) return 'C';
-    if (score >= 70) return 'C-';
-    if (score >= 67) return 'D+';
-    if (score >= 63) return 'D';
-    if (score >= 60) return 'D-';
+    if (score >= 97) {return 'A+';}
+    if (score >= 93) {return 'A';}
+    if (score >= 90) {return 'A-';}
+    if (score >= 87) {return 'B+';}
+    if (score >= 83) {return 'B';}
+    if (score >= 80) {return 'B-';}
+    if (score >= 77) {return 'C+';}
+    if (score >= 73) {return 'C';}
+    if (score >= 70) {return 'C-';}
+    if (score >= 67) {return 'D+';}
+    if (score >= 63) {return 'D';}
+    if (score >= 60) {return 'D-';}
     return 'F';
   }, []);
 

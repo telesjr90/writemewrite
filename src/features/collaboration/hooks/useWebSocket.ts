@@ -14,7 +14,7 @@ export function useWebSocket(
   const wsRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {
-    if (!url) return;
+    if (!url) {return;}
 
     const ws = new WebSocket(url);
     wsRef.current = ws;

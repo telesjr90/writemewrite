@@ -1,72 +1,159 @@
+import { WritingContextType, WritingSuggestion, WritingSuggestionType } from '@/utils/types/muse';
+
+interface SuggestionTemplate {
+  type: WritingSuggestionType;
+  context: WritingContextType;
+  template: string;
+  confidence: number;
+}
+
+interface Character {
+  id: string;
+  name: string;
+  traits?: string[];
+  relationships?: Map<string, string>;
+}
+
+interface CharacterArcStatus {
+  development: number;
+  consistency: number;
+  relationships: Map<string, number>;
+}
+
+interface SuggestionContext {
+  characterArcs: Map<string, CharacterArcStatus>;
+  content: string;
+  selection: { start: number; end: number } | null;
+}
+
+interface Story {
+  getCharacters(): Character[];
+  content: string;
+  analysis?: any;
+}
+
 export class SuggestionEngine {
-    private templates: Map<SuggestionType, SuggestionTemplate[]>;
-    private patternMatcher: PatternMatcher;
-    private contextEvaluator: ContextEvaluator;
+  private templates: Map<WritingContextType, SuggestionTemplate[]>;
+  private defaultConfidence = 0.8;
 
-    constructor() {
-        this.templates = this.loadTemplates();
-        this.patternMatcher = new PatternMatcher();
-        this.contextEvaluator = new ContextEvaluator();
-    }
+  constructor() {
+    this.templates = this.loadTemplates();
+  }
 
-    async generateCharacterSuggestions(
-        story: Story,
-        context: SuggestionContext
-    ): Promise<ContentSuggestion[]> {
-        const suggestions: ContentSuggestion[] = [];
-        const characters = story.getCharacters();
+  private loadTemplates(): Map<WritingContextType, SuggestionTemplate[]> {
+    const templates = new Map<WritingContextType, SuggestionTemplate[]>();
 
-        for (const character of characters) {
-            const arc = context.characterArcs.get(character.id);
-            
-            if (this.needsCharacterDevelopment(character, arc)) {
-                suggestions.push(...await this.createCharacterDevelopmentSuggestions(
-                    character,
-                    arc,
-                    context
-                ));
-            }
+    // Character Development Templates
+    templates.set('character_development', [
+      {
+        type: 'enhancement',
+        context: 'character_development',
+        template: 'Consider adding more background details about {character}\'s past to deepen their motivations.',
+        confidence: 0.85
+      },
+      {
+        type: 'revision',
+        context: 'character_development',
+        template: 'The character arc for {character} could be strengthened by showing more internal conflict.',
+        confidence: 0.82
+      }
+    ]);
 
-            if (this.needsRelationshipDevelopment(character, story)) {
-                suggestions.push(...this.createRelationshipSuggestions(
-                    character,
-                    story,
-                    context
-                ));
-            }
-        }
+    // Scene Dynamics Templates
+    templates.set('scene_dynamics', [
+      {
+        type: 'revision',
+        context: 'scene_dynamics',
+        template: 'The pacing in this scene could be tightened by reducing descriptive passages.',
+        confidence: 0.78
+      },
+      {
+        type: 'enhancement',
+        context: 'scene_dynamics',
+        template: 'Consider adding more tension to this scene through environmental details.',
+        confidence: 0.75
+      }
+    ]);
 
-        return this.filterAndRankSuggestions(suggestions, context);
-    }
+    // Dialogue Templates
+    templates.set('dialogue', [
+      {
+        type: 'enhancement',
+        context: 'dialogue',
+        template: 'Add more distinct voice patterns to differentiate between characters in dialogue.',
+        confidence: 0.92
+      },
+      {
+        type: 'revision',
+        context: 'dialogue',
+        template: 'The dialogue could be more natural by including more character-specific mannerisms.',
+        confidence: 0.88
+      }
+    ]);
 
-    private async createCharacterDevelopmentSuggestions(
-        character: Character,
-        arc: CharacterArcStatus,
-        context: SuggestionContext
-    ): Promise<ContentSuggestion[]> {
+    return templates;
+  }
+
+  async generateCharacterSuggestions(
+    story: Story,
+    context: SuggestionContext
+  ): Promise<WritingSuggestion[]> {
+    const suggestions: WritingSuggestion[] = [];
+    const characters = story.getCharacters();
+
+    for (const character of characters) {
+      const arc = context.characterArcs.get(character.id);
+
+      if (this.needsCharacterDevelopment(character, arc)) {
         const templates = this.templates.get('character_development') || [];
-        const suggestions: ContentSuggestion[] = [];
-
         for (const template of templates) {
-            if (this.contextEvaluator.isTemplateApplicable(template, character, context)) {
-                suggestions.push(await this.applySuggestionTemplate(
-                    template,
-                    character,
-                    context
-                ));
-            }
+          suggestions.push({
+            type: template.type,
+            context: template.context,
+            content: template.template.replace('{character}', character.name),
+            confidence: template.confidence
+          });
         }
+      }
 
-        return suggestions;
+      // Add scene dynamics suggestions
+      const sceneTemplates = this.templates.get('scene_dynamics') || [];
+      suggestions.push(...sceneTemplates.map(template => ({
+        type: template.type,
+        context: template.context,
+        content: template.template,
+        confidence: template.confidence
+      })));
+
+      // Add dialogue suggestions if there's dialogue in the content
+      if (this.hasDialogue(story.content)) {
+        const dialogueTemplates = this.templates.get('dialogue') || [];
+        suggestions.push(...dialogueTemplates.map(template => ({
+          type: template.type,
+          context: template.context,
+          content: template.template,
+          confidence: template.confidence
+        })));
+      }
     }
 
-    private filterAndRankSuggestions(
-        suggestions: ContentSuggestion[],
-        context: SuggestionContext
-    ): ContentSuggestion[] {
-        return suggestions
-            .filter(suggestion => this.isSuggestionRelevant(suggestion, context))
-            .sort((a, b) => this.calculateRelevanceScore(b, context) - 
-                           this.calculateRelevanceScore(a, context));
-    }
-} 
+    return this.filterAndRankSuggestions(suggestions);
+  }
+
+  private needsCharacterDevelopment(character: Character, arc?: CharacterArcStatus): boolean {
+    if (!arc) {return true;}
+    return arc.development < 0.7 || arc.consistency < 0.7;
+  }
+
+  private hasDialogue(content: string): boolean {
+    // Simple check for dialogue markers
+    return content.includes('"') || content.includes('"') || content.includes("'");
+  }
+
+  private filterAndRankSuggestions(suggestions: WritingSuggestion[]): WritingSuggestion[] {
+    // Remove duplicates and sort by confidence
+    return Array.from(new Set(suggestions))
+      .sort((a, b) => b.confidence - a.confidence)
+      .slice(0, 5); // Limit to top 5 suggestions
+  }
+}

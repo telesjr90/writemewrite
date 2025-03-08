@@ -1,3 +1,5 @@
+import { NLPAnalysisService } from './nlpAnalysis';
+
 export type AnalysisStatus = 'idle' | 'analyzing' | 'complete' | 'error';
 
 export interface AnalysisResult {
@@ -22,8 +24,11 @@ export class AnalysisService {
   private static instance: AnalysisService;
   private currentStatus: AnalysisStatus = 'idle';
   private listeners: ((status: AnalysisStatus) => void)[] = [];
+  private nlpService: NLPAnalysisService;
 
-  private constructor() {}
+  private constructor() {
+    this.nlpService = NLPAnalysisService.getInstance();
+  }
 
   /**
    * Gets the singleton instance of AnalysisService.
@@ -49,16 +54,45 @@ export class AnalysisService {
     try {
       this.setStatus('analyzing');
 
-      // Simulate API call to NLP backend
-      const response = await fetch('api/analyze', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content }),
+      // Basic analysis
+      const wordCount = content.trim().split(/\s+/).length;
+      const characterCount = content.length;
+      const readingTime = Math.ceil(wordCount / 200); // Assuming 200 words per minute
+
+      // Perform NLP analysis
+      await this.nlpService.analyzeText(content);
+      const nlpResults = await this.nlpService.processAnalysisResponse({
+        type: 'analysis_update',
+        data: {
+          character_traits: {},
+          emotional_arcs: [],
+          themes: [],
+          entities: [],
+          dialogue_analysis: {
+            segments: [],
+            speakers: {},
+            patterns: {
+              speech_style: {},
+              emotions: {},
+              interactions: [],
+            },
+          },
+          character_arcs: {},
+        },
       });
 
-      if (!response.ok) throw new Error('Analysis failed');
+      const result: AnalysisResult = {
+        wordCount,
+        readingTime,
+        characterCount,
+        suggestions: [],
+        structureAnalysis: {
+          throughlines: nlpResults.themes?.map(theme => theme.name) || [],
+          characterArcs: Object.keys(nlpResults.characterArcs || {}),
+          plotPoints: nlpResults.narrativeArcs?.map(arc => arc.description) || [],
+        },
+      };
 
-      const result = await response.json();
       this.setStatus('complete');
       return result;
     } catch (error) {

@@ -1,5 +1,5 @@
-import { ProcessingOptions } from '../types/Processing';
-import { ProcessingTask } from './ProcessingQueue';
+import { ProcessingOptions } from '@/services/processing/core/types/Processing';
+import { ProcessingTask } from '@/services/processing/core/ProcessingQueue';
 
 export interface ErrorContext {
   taskId: string;

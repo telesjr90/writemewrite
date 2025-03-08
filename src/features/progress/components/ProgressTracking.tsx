@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Priority } from '../../../types/common';
-import { useProgress } from '../hooks/useProgress';
+import { Priority } from '@/features/progress/components/types/common';
+import { useProgress } from '@/features/progress/components/hooks/useProgress';
 import {
   ProgressFilter,
   ProgressItem,
   ProgressSort,
   ProgressStatus,
-} from '../types';
+} from '@/features/progress/components/types';
 
 interface ProgressTrackingProps {
   onItemUpdate?: (item: ProgressItem) => void;

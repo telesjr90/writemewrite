@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 
 interface Topic {
   id: string;

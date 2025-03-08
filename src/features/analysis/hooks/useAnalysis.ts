@@ -1,88 +1,98 @@
-import { useCallback, useEffect } from 'react';
+import type { AnalysisError, AnalysisResults } from '@/store/types';
+import { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { analysisService } from '../services';
-import { analysisActions, analysisSelectors } from '../store/analysisSlice';
-import { AnalysisFilters, AnalysisResult } from '../types';
+import { v4 as uuidv4 } from 'uuid';
+import {
+    cancelAnalysis,
+    setError,
+    setResults,
+    startAnalysis,
+    updateProgress,
+    updateSettings,
+} from '@/features/analysis/store/analysisSlice';
+import {
+    selectAnalysisProgress,
+    selectAnalysisServices,
+    selectAnalysisSettings,
+    selectCurrentAnalysis,
+    selectCurrentError,
+    selectCurrentResults,
+    selectIsAnalyzing,
+} from '@/features/analysis/store/selectors';
+import type { AnalysisProps, AnalysisSettings } from '@/features/analysis/types';
 
-export interface UseAnalysisResult {
-  results: AnalysisResult | null;
-  loading: boolean;
-  error: Error | null;
-  selectedId: string | null;
-  filters: AnalysisFilters;
-  setSelectedId: (id: string | null) => void;
-  setFilters: (filters: Partial<AnalysisFilters>) => void;
-  resetFilters: () => void;
-  runAnalysis: (id: string) => Promise<void>;
-  clearResults: () => void;
-}
-
-export const useAnalysis = (): UseAnalysisResult => {
+export const useAnalysis = (props: AnalysisProps) => {
   const dispatch = useDispatch();
-  const results = useSelector(analysisSelectors.selectResults);
-  const loading = useSelector(analysisSelectors.selectLoading);
-  const error = useSelector(analysisSelectors.selectError);
-  const selectedId = useSelector(analysisSelectors.selectSelectedId);
-  const filters = useSelector(analysisSelectors.selectFilters);
+  const currentAnalysis = useSelector(selectCurrentAnalysis);
+  const progress = useSelector(selectAnalysisProgress);
+  const results = useSelector(selectCurrentResults);
+  const error = useSelector(selectCurrentError);
+  const services = useSelector(selectAnalysisServices);
+  const settings = useSelector(selectAnalysisSettings);
+  const isAnalyzing = useSelector(selectIsAnalyzing);
 
-  const setSelectedId = useCallback(
-    (id: string | null) => {
-      dispatch(analysisActions.setSelectedId(id));
-    },
-    [dispatch]
-  );
+  const handleAnalyze = useCallback(async () => {
+    const analysisId = uuidv4();
+    dispatch(startAnalysis(analysisId));
 
-  const setFilters = useCallback(
-    (newFilters: Partial<AnalysisFilters>) => {
-      dispatch(analysisActions.setFilters(newFilters));
-    },
-    [dispatch]
-  );
-
-  const resetFilters = useCallback(() => {
-    dispatch(analysisActions.resetFilters());
-  }, [dispatch]);
-
-  const runAnalysis = useCallback(
-    async (id: string) => {
-      dispatch(analysisActions.setLoading(true));
-      dispatch(analysisActions.setError(null));
-
-      try {
-        const result = await analysisService.analyze(id);
-        dispatch(analysisActions.setResults(result));
-      } catch (err) {
-        const error =
-          err instanceof Error ? err : new Error('Failed to run analysis');
-        dispatch(analysisActions.setError(error));
-      } finally {
-        dispatch(analysisActions.setLoading(false));
+    try {
+      // Simulated analysis process - replace with actual API calls
+      for (let i = 0; i <= 100; i += 20) {
+        await new Promise(resolve => setTimeout(resolve, 500));
+        dispatch(updateProgress({
+          overall: i,
+          stage: i < 100 ? 'processing' : 'finalizing',
+          details: `Processing text... ${i}%`,
+        }));
       }
-    },
-    [dispatch]
-  );
 
-  const clearResults = useCallback(() => {
-    dispatch(analysisActions.clearState());
+      const mockResults: AnalysisResults = {
+        id: analysisId,
+        timestamp: Date.now(),
+        content: {
+          text: props.content,
+          annotations: [],
+          metadata: {},
+        },
+        metrics: {
+          processingTime: 2500,
+          tokenCount: props.content.split(/\s+/).length,
+          entityCount: 0,
+        },
+      };
+
+      dispatch(setResults({ id: analysisId, results: mockResults }));
+      props.onAnalysisComplete?.(mockResults);
+    } catch (err) {
+      const analysisError: AnalysisError = {
+        code: 'ANALYSIS_FAILED',
+        message: err instanceof Error ? err.message : 'Analysis failed',
+        timestamp: Date.now(),
+        recoverable: true,
+      };
+      dispatch(setError({ id: analysisId, error: analysisError }));
+      props.onError?.(analysisError);
+    }
+  }, [dispatch, props]);
+
+  const handleCancel = useCallback(() => {
+    dispatch(cancelAnalysis());
   }, [dispatch]);
 
-  // Clean up on unmount
-  useEffect(() => {
-    return () => {
-      clearResults();
-    };
-  }, [clearResults]);
+  const handleUpdateSettings = useCallback((newSettings: Partial<AnalysisSettings>) => {
+    dispatch(updateSettings(newSettings));
+  }, [dispatch]);
 
   return {
+    currentAnalysis,
+    progress,
     results,
-    loading,
     error,
-    selectedId,
-    filters,
-    setSelectedId,
-    setFilters,
-    resetFilters,
-    runAnalysis,
-    clearResults,
+    services,
+    settings,
+    isAnalyzing,
+    onAnalyze: handleAnalyze,
+    onCancel: handleCancel,
+    onUpdateSettings: handleUpdateSettings,
   };
 };

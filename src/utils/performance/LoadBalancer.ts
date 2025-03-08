@@ -98,7 +98,7 @@ export class LoadBalancer {
     const availableWorkers = Array.from(this.stats.entries())
       .filter(([_, stats]) => stats.active);
 
-    if (availableWorkers.length === 0) return null;
+    if (availableWorkers.length === 0) {return null;}
 
     switch (this.config.strategy) {
       case 'round-robin':
@@ -134,7 +134,7 @@ export class LoadBalancer {
     
     for (const [id, stats] of workers) {
       random -= stats.weight;
-      if (random <= 0) return id;
+      if (random <= 0) {return id;}
     }
     
     return workers[0][0];

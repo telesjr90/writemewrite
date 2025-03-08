@@ -4,7 +4,7 @@ import {
     RelationshipAnalysis,
     GroupAnalysis,
     InfluenceAnalysis
-} from '../types/characterContext';
+} from '@/utils/types/characterContext';
 
 export class CharacterContextAnalyzer {
     private individualAnalyzer: IndividualAnalyzer;

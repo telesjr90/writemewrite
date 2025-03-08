@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Citation, ResearchItem, ResearchManager } from '../../services/features/research/researchIntegration';
+import { Citation, ResearchItem, ResearchManager } from '@/components/advanced/services/features/research/researchIntegration';
 
 interface ResearchPanelProps {
   documentId: string;

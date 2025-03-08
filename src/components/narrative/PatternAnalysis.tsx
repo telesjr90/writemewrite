@@ -47,7 +47,7 @@ const analyzeSequentialPatterns = (conflicts: EnhancedConflict[]): DramaticaPatt
   for (let i = 0; i <= conflicts.length - windowSize; i++) {
     const window = conflicts.slice(i, i + windowSize);
     const pattern = identifySequencePattern(window);
-    if (pattern) sequences.push(pattern);
+    if (pattern) {sequences.push(pattern);}
   }
 
   return sequences;
@@ -88,7 +88,7 @@ const calculateIntensityProgression = (conflicts: EnhancedConflict[]) => {
   }));
 
   const trend = progression.reduce((acc, curr, idx, arr) => {
-    if (idx === 0) return 0;
+    if (idx === 0) {return 0;}
     return acc + (curr.value - arr[idx - 1].value);
   }, 0) / (progression.length - 1);
 

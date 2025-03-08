@@ -1,7 +1,7 @@
 import React from 'react';
-import { Box } from '../layout/Box';
-import { Flex } from '../layout/Flex';
-import { useTheme } from '../../styles/theme';
+import { Box } from '@/design-system/Box';
+import { Flex } from '@/design-system/Flex';
+import { useTheme } from '@/components/achievements/styles/theme';
 
 export interface Achievement {
   id: string;

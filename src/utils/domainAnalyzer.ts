@@ -4,7 +4,7 @@ import {
     DomainRelationship,
     DomainContext,
     DomainMetrics
-} from '../types/domainAnalysis';
+} from '@/utils/types/domainAnalysis';
 
 export class DomainAnalyzer {
     private elementDetector: DomainElementDetector;

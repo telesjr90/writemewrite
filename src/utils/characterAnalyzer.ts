@@ -2,9 +2,9 @@ import {
     CharacterFeedback, 
     OverallFeedback, 
     DevelopmentFeedback 
-} from '../types/characterFeedback';
-import { CharacterAnalysis } from '../types/characters';
-import { CharacterDevelopmentAnalyzer } from '../utils/characterDevelopmentAnalyzer';
+} from '@/utils/types/characterFeedback';
+import { CharacterAnalysis } from '@/utils/types/characters';
+import { CharacterDevelopmentAnalyzer } from '@/utils/utils/characterDevelopmentAnalyzer';
 
 export class EnhancedCharacterAnalyzer {
     private nlp: NLPProcessor;

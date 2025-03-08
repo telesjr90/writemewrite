@@ -1,5 +1,5 @@
-import type { CharacterTrait, TraitEvolution, DetectedCharacter } from '../types/character';
-import { memoize } from './memoization';
+import type { CharacterTrait, TraitEvolution, DetectedCharacter } from '@/utils/types/character';
+import { memoize } from '@/utils/memoization';
 
 interface TraitMatch {
     trait: string;
@@ -91,7 +91,7 @@ function findTraitMatches(text: string, characterName: string): TraitMatch[] {
         patterns.forEach(pattern => {
             // Look for traits in proximity to character name
             const nameIndex = text.indexOf(characterName);
-            if (nameIndex === -1) return;
+            if (nameIndex === -1) {return;}
             
             const contextWindow = text.slice(
                 Math.max(0, nameIndex - 100),
@@ -168,7 +168,7 @@ function calculateTraitConfidence(evolution: Array<{ value: number }>): number {
 }
 
 function calculateConsistency(evolution: Array<{ value: number }>): number {
-    if (evolution.length < 2) return 1;
+    if (evolution.length < 2) {return 1;}
     
     const values = evolution.map(e => e.value);
     const variance = values.reduce((sum, value) => {

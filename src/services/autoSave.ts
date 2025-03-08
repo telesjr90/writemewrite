@@ -1,5 +1,5 @@
-import type { ProjectData } from '../types/project';
-import { fileSystem } from './fileSystem';
+import type { ProjectData } from '@/services/types/project';
+import { fileSystem } from '@/services/fileSystem';
 
 interface AutoSaveConfig {
   interval: number; // milliseconds
@@ -47,7 +47,7 @@ class AutoSaveService {
   }
 
   private async performAutoSave() {
-    if (!this.currentProject) return;
+    if (!this.currentProject) {return;}
 
     try {
       const now = Date.now();

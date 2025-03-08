@@ -1,12 +1,12 @@
 import { useCallback, useEffect } from 'react';
-import { useAnalytics } from '../contexts/AnalyticsContext';
-import { AnalyticsService } from '../services/AnalyticsService';
+import { useAnalytics } from '@/features/analytics/hooks/contexts/AnalyticsContext';
+import { AnalyticsService } from '@/features/analytics/hooks/services/AnalyticsService';
 import {
   AnalyticsConfig,
   AnalyticsEvent,
   DramaticaAnalyticsEvent,
   Metric,
-} from '../types';
+} from '@/features/analytics/hooks/types';
 
 export function useAnalyticsService() {
   const analyticsService = AnalyticsService.getInstance();

@@ -1,5 +1,5 @@
 import { SessionsClient } from '@google-cloud/dialogflow';
-import { DialogflowError } from './errors';
+import { DialogflowError } from '@/utils/errors';
 
 interface DialogflowResponse {
     fulfillmentText: string;

@@ -1,7 +1,17 @@
 import React, { useState } from 'react';
-import { useContentProcessor } from '../../../middleware/analysis/ContentProcessor';
-import { useTaskManager } from '../../../middleware/analysis/TaskManager';
-import { useFeedbackCollector } from '../../../middleware/feedback/FeedbackCollector';
+
+// Import analysis components
+
+// Import analysis types
+
+// Import analysis services
+
+// Import middleware
+import { useContentProcessor } from '../middleware/analysis/ContentProcessor';
+import { useTaskManager } from '../middleware/analysis/TaskManager';
+import { useFeedbackCollector } from '../middleware/feedback/FeedbackCollector';
+
+// Import types
 import { DashboardMetric, DashboardSection } from '../types';
 
 interface AnalysisDashboardProps {
@@ -22,9 +32,7 @@ export const AnalysisDashboard: React.FC<AnalysisDashboardProps> = ({
     setSelectedMetrics(prev =>
       prev.includes(label) ? prev.filter(m => m !== label) : [...prev, label]
     );
-    onMetricClick?.(
-      sections.flatMap(s => s.metrics).find(m => m.label === label)!
-    );
+    onMetricClick?.(sections.flatMap(s => s.metrics).find(m => m.label === label)!);
   };
 
   const handleSectionClick = (section: DashboardSection) => {
@@ -158,18 +166,14 @@ export const AnalysisDashboard: React.FC<AnalysisDashboardProps> = ({
                 <div
                   key={metric.label}
                   className={`p-4 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors ${
-                    selectedMetrics.includes(metric.label)
-                      ? 'ring-2 ring-blue-500'
-                      : ''
+                    selectedMetrics.includes(metric.label) ? 'ring-2 ring-blue-500' : ''
                   }`}
                   onClick={e => {
                     e.stopPropagation();
                     handleMetricToggle(metric.label);
                   }}
                 >
-                  <div className="text-sm text-gray-600 mb-1">
-                    {metric.label}
-                  </div>
+                  <div className="text-sm text-gray-600 mb-1">{metric.label}</div>
                   <div className="text-2xl font-semibold text-gray-900">
                     {typeof metric.value === 'number'
                       ? metric.unit
@@ -186,18 +190,12 @@ export const AnalysisDashboard: React.FC<AnalysisDashboardProps> = ({
                             : 'text-gray-500'
                         }`}
                       >
-                        {metric.trend === 'up'
-                          ? '↑'
-                          : metric.trend === 'down'
-                          ? '↓'
-                          : '→'}
+                        {metric.trend === 'up' ? '↑' : metric.trend === 'down' ? '↓' : '→'}
                       </span>
                     )}
                   </div>
                   {metric.description && (
-                    <div className="text-xs text-gray-500 mt-1">
-                      {metric.description}
-                    </div>
+                    <div className="text-xs text-gray-500 mt-1">{metric.description}</div>
                   )}
                 </div>
               ))}

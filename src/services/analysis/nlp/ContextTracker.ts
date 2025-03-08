@@ -1,5 +1,5 @@
-import { TextContext } from '../core/TextContext';
-import { ContextTracker, EmotionMap } from './SentimentAnalysis';
+import { TextContext } from '@/services/analysis/nlp/core/TextContext';
+import { ContextTracker, EmotionMap } from '@/services/analysis/nlp/SentimentAnalysis';
 
 interface ContextualPattern {
   trigger: RegExp;
@@ -172,7 +172,7 @@ export class NLPContextTracker implements ContextTracker {
     scene: TextContext['scene'],
     contextStrength: number
   ): void {
-    if (!scene) return;
+    if (!scene) {return;}
 
     const relevantPatterns = this.contextualPatterns.filter(pattern =>
       pattern.trigger.test(scene.type || '')
@@ -192,7 +192,7 @@ export class NLPContextTracker implements ContextTracker {
     characters: TextContext['characters'],
     contextStrength: number
   ): void {
-    if (!characters?.active) return;
+    if (!characters?.active) {return;}
 
     for (const character of characters.active) {
       const relevantPatterns = this.contextualPatterns.filter(pattern =>
@@ -214,7 +214,7 @@ export class NLPContextTracker implements ContextTracker {
     timeframe: TextContext['timeframe'],
     contextStrength: number
   ): void {
-    if (!timeframe?.period) return;
+    if (!timeframe?.period) {return;}
 
     const relevantPatterns = this.contextualPatterns.filter(pattern =>
       pattern.trigger.test(timeframe.period)
@@ -301,7 +301,7 @@ export class NLPContextTracker implements ContextTracker {
     const duration = text.match(timePatterns.duration)?.[0];
     const sequence = text.match(timePatterns.sequence)?.[1];
 
-    if (!period && !duration && !sequence) return null;
+    if (!period && !duration && !sequence) {return null;}
 
     return {
       period,
@@ -316,7 +316,7 @@ export class NLPContextTracker implements ContextTracker {
       pattern.trigger.test(text)
     );
 
-    if (scenePatterns.length === 0) return null;
+    if (scenePatterns.length === 0) {return null;}
 
     return {
       type: this.determineSceneType(scenePatterns),
@@ -326,7 +326,7 @@ export class NLPContextTracker implements ContextTracker {
 
   private extractCharacterContext(text: string): TextContext['characters'] {
     const active = this.extractCharacterMentions(text);
-    if (active.length === 0) return null;
+    if (active.length === 0) {return null;}
 
     return {
       active,
@@ -336,7 +336,7 @@ export class NLPContextTracker implements ContextTracker {
 
   private extractTimeContext(text: string): TextContext['timeframe'] {
     const timeContext = this.extractTimeReferences(text);
-    if (!timeContext) return null;
+    if (!timeContext) {return null;}
 
     return {
       ...timeContext,

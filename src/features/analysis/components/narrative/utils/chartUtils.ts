@@ -1,4 +1,4 @@
-import { ChartPoint, PlotPoint } from '../../../types/narrative';
+import { ChartPoint, PlotPoint } from '@/features/analysis/components/narrative/utils/types/narrative';
 
 /**
  * Transforms plot points into chart-compatible data format
@@ -67,7 +67,7 @@ export const getAdjacentPlotPoint = (
     p => p.chapter === currentChapter
   );
 
-  if (currentIndex === -1) return undefined;
+  if (currentIndex === -1) {return undefined;}
 
   const targetIndex =
     direction === 'next' ? currentIndex + 1 : currentIndex - 1;

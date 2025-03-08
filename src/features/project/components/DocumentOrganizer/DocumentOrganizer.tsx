@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Document, Project } from '../../../../services/storage/localStorage';
-import { ProjectManager } from '../../../../services/storage/projectManager';
-import styles from './DocumentOrganizer.module.scss';
+import { Document, Project } from '@/features/project/components/DocumentOrganizer/services/storage/localStorage';
+import { ProjectManager } from '@/features/project/components/DocumentOrganizer/services/storage/projectManager';
+import styles from '@/features/project/components/DocumentOrganizer/DocumentOrganizer.module.scss';
 
 interface DocumentOrganizerProps {
   project: Project;

@@ -1,11 +1,11 @@
 import { Card, Grid, Typography } from '@mui/material';
 import React from 'react';
-import { useNarrativeAnalysis } from '../../hooks/useNarrativeAnalysis';
-import { NarrativeAnalysisResult } from '../../types/narrative';
-import ConflictAnalysis from './ConflictAnalysis';
-import PacingMetrics from './PacingMetrics';
-import PlotStructure from './PlotStructure';
-import StoryArcs from './StoryArcs';
+import { useNarrativeAnalysis } from '@/features/analysis/components/narrative/hooks/useNarrativeAnalysis';
+import { NarrativeAnalysisResult } from '@/features/analysis/components/narrative/types/narrative';
+import ConflictAnalysis from '@/features/analysis/components/narrative/ConflictAnalysis';
+import PacingMetrics from '@/features/analysis/components/narrative/PacingMetrics';
+import PlotStructure from '@/features/analysis/components/narrative/PlotStructure';
+import StoryArcs from '@/features/analysis/components/narrative/StoryArcs';
 
 interface NarrativeAnalysisProps {
   data: NarrativeAnalysisResult;

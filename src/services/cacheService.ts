@@ -62,7 +62,7 @@ export class CacheService {
         [hash, type]
       );
 
-      if (!entry) return null;
+      if (!entry) {return null;}
 
       // Check if cache entry has expired
       if (Date.now() - entry.timestamp > this.cacheTimeout) {

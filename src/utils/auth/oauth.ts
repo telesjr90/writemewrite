@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { BeliefAuthenticationError } from '../../errors/types';
+import { BeliefAuthenticationError } from '@/utils/auth/errors/types';
 import crypto from 'crypto';
 
 export const OAuthProviderConfigSchema = z.object({

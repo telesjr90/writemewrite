@@ -1,4 +1,4 @@
-import { LLMConfig } from '../../../types/llm';
+import { LLMConfig } from '@/features/ai/prompts/types/llm';
 
 export interface PromptTemplate {
   systemPrompt: string;

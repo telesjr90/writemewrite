@@ -1,9 +1,9 @@
-import type { AnalysisRequest, Mention } from '../types/analysis';
+import type { AnalysisRequest, Mention } from '@/features/ai/services/types/analysis';
 import type {
   CharacterDevelopment,
   DramaticaCharacter,
   DramaticaTrait,
-} from '../types/character';
+} from '@/features/ai/services/types/character';
 
 export class CharacterAnalyzer {
   private readonly archetypePatterns = {
@@ -206,7 +206,7 @@ export class CharacterAnalyzer {
     characters: DramaticaCharacter[]
   ): DramaticaCharacter | undefined {
     return characters.reduce((main, current) => {
-      if (!main) return current;
+      if (!main) {return current;}
       const mainScore = this.calculateCharacterScore(main);
       const currentScore = this.calculateCharacterScore(current);
       return currentScore > mainScore ? current : main;
@@ -217,12 +217,12 @@ export class CharacterAnalyzer {
     characters: DramaticaCharacter[],
     mainCharacter?: DramaticaCharacter
   ): DramaticaCharacter | undefined {
-    if (!mainCharacter || characters.length < 2) return undefined;
+    if (!mainCharacter || characters.length < 2) {return undefined;}
 
     return characters
       .filter(char => char.id !== mainCharacter.id)
       .reduce((impact, current) => {
-        if (!impact) return current;
+        if (!impact) {return current;}
         const impactScore = this.calculateImpactScore(impact, mainCharacter);
         const currentScore = this.calculateImpactScore(current, mainCharacter);
         return currentScore > impactScore ? current : impact;

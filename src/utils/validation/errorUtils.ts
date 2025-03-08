@@ -1,14 +1,14 @@
-import { ValidationError } from '../../types/validation/errors';
-import { ValidationDetail } from '../../types/validation/joi';
-import { ERROR_CODES } from '../../constants/validation/errorCodes';
-import { formatErrorMessage } from '../../constants/validation/errorMessages';
+import { ValidationError } from '@/utils/validation/types/validation/errors';
+import { ValidationDetail } from '@/utils/validation/types/validation/joi';
+import { ERROR_CODES } from '@/utils/validation/constants/validation/errorCodes';
+import { formatErrorMessage } from '@/utils/validation/constants/validation/errorMessages';
 import {
   ValidationErrorCode,
   ErrorVariant,
   AuthErrorCode,
   AuthErrorVariant,
   DomainErrorVariant
-} from '../../types/validation/errorTypes';
+} from '@/utils/validation/types/validation/errorTypes';
 
 export function createValidationError(
   code: ValidationErrorCode,

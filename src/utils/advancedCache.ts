@@ -1,4 +1,4 @@
-import { Cache } from './cache';
+import { Cache } from '@/utils/cache';
 
 interface AdvancedCacheOptions {
   maxAge?: number;
@@ -94,7 +94,7 @@ export class AdvancedCache<T> extends Cache<T> {
   }
 
   private async saveToStorage(): Promise<void> {
-    if (typeof localStorage === 'undefined') return;
+    if (typeof localStorage === 'undefined') {return;}
 
     const data = Array.from(this.cache.entries()).map(([key, entry]) => ({
       key,
@@ -114,11 +114,11 @@ export class AdvancedCache<T> extends Cache<T> {
   }
 
   private async loadFromStorage(): Promise<void> {
-    if (typeof localStorage === 'undefined') return;
+    if (typeof localStorage === 'undefined') {return;}
 
     try {
       const serialized = localStorage.getItem('advanced-cache');
-      if (!serialized) return;
+      if (!serialized) {return;}
 
       const data = JSON.parse(
         this.compression
@@ -137,7 +137,7 @@ export class AdvancedCache<T> extends Cache<T> {
   }
 
   private async compress(data: string): Promise<string> {
-    if (!this.compression) return data;
+    if (!this.compression) {return data;}
     
     const msgBuffer = new TextEncoder().encode(data);
     const compressed = await (window as any).CompressionStream
@@ -148,7 +148,7 @@ export class AdvancedCache<T> extends Cache<T> {
   }
 
   private async decompress(data: string): Promise<string> {
-    if (!this.compression) return data;
+    if (!this.compression) {return data;}
     
     const msgBuffer = Uint8Array.from(atob(data), c => c.charCodeAt(0));
     const decompressed = await (window as any).DecompressionStream

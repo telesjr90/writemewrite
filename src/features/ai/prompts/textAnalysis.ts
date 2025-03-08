@@ -1,5 +1,5 @@
-import { SHARED_CONTEXT } from './index';
-import { PromptLibrary } from './types';
+import { SHARED_CONTEXT } from '@/features/ai/prompts/index';
+import { PromptLibrary } from '@/features/ai/prompts/types';
 
 export const textAnalysisPrompts: PromptLibrary = {
   styleAnalysis: {

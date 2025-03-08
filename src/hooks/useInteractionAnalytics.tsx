@@ -1,5 +1,5 @@
 import { useEffect, useCallback, useRef } from 'react';
-import { useAnalytics } from './useAnalytics';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 interface InteractionAnalyticsOptions {
   enabled?: boolean;
@@ -56,7 +56,7 @@ export function useInteractionAnalytics({
   // Check if element should be tracked
   const shouldTrackElement = useCallback(
     (element: Element): boolean => {
-      if (!enabled || Math.random() > sampleRate) return false;
+      if (!enabled || Math.random() > sampleRate) {return false;}
 
       // Check exclude selectors
       if (excludeSelectors.some((selector) => element.matches(selector))) {
@@ -86,11 +86,11 @@ export function useInteractionAnalytics({
 
   // Track click events
   useEffect(() => {
-    if (!trackClicks) return;
+    if (!trackClicks) {return;}
 
     const handleClick = (event: MouseEvent) => {
       const target = event.target as Element;
-      if (!shouldTrackElement(target)) return;
+      if (!shouldTrackElement(target)) {return;}
 
       const interactionEvent: InteractionEvent = {
         type: 'click',
@@ -121,11 +121,11 @@ export function useInteractionAnalytics({
 
   // Track hover events
   useEffect(() => {
-    if (!trackHovers) return;
+    if (!trackHovers) {return;}
 
     const handleMouseEnter = (event: MouseEvent) => {
       const target = event.target as Element;
-      if (!shouldTrackElement(target)) return;
+      if (!shouldTrackElement(target)) {return;}
 
       const interactionEvent: InteractionEvent = {
         type: 'hover',
@@ -150,7 +150,7 @@ export function useInteractionAnalytics({
 
   // Track scroll events
   useEffect(() => {
-    if (!trackScroll) return;
+    if (!trackScroll) {return;}
 
     const getScrollMetrics = (): ScrollMetrics => {
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
@@ -172,7 +172,7 @@ export function useInteractionAnalytics({
     };
 
     const handleScroll = () => {
-      if (!enabled || Math.random() > sampleRate) return;
+      if (!enabled || Math.random() > sampleRate) {return;}
 
       if (scrollTimeout.current) {
         clearTimeout(scrollTimeout.current);
@@ -211,11 +211,11 @@ export function useInteractionAnalytics({
 
   // Track form interactions
   useEffect(() => {
-    if (!trackForms) return;
+    if (!trackForms) {return;}
 
     const handleFormInteraction = (event: Event) => {
       const target = event.target as Element;
-      if (!shouldTrackElement(target)) return;
+      if (!shouldTrackElement(target)) {return;}
 
       const interactionEvent: InteractionEvent = {
         type: event.type,
@@ -253,10 +253,10 @@ export function useInteractionAnalytics({
 
   // Track errors
   useEffect(() => {
-    if (!trackErrors) return;
+    if (!trackErrors) {return;}
 
     const handleError = (event: ErrorEvent) => {
-      if (!enabled || Math.random() > sampleRate) return;
+      if (!enabled || Math.random() > sampleRate) {return;}
 
       const interactionEvent: InteractionEvent = {
         type: 'error',
@@ -290,10 +290,10 @@ export function useInteractionAnalytics({
 
   // Track performance
   useEffect(() => {
-    if (!trackPerformance) return;
+    if (!trackPerformance) {return;}
 
     performanceObserver.current = new PerformanceObserver((list) => {
-      if (!enabled || Math.random() > sampleRate) return;
+      if (!enabled || Math.random() > sampleRate) {return;}
 
       list.getEntries().forEach((entry) => {
         const interactionEvent: InteractionEvent = {

@@ -19,7 +19,7 @@ import {
   ConflictResolution,
   ConflictType,
   Theme,
-} from '../../types/throughline';
+} from '@/components/editors/types/throughline';
 
 interface ConflictEditorProps {
   conflict?: Conflict;

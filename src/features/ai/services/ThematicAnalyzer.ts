@@ -1,5 +1,5 @@
-import { logger } from '../../../logging/logger';
-import { StoryTheme, ThematicElement, ThematicPattern } from '../types';
+import { logger } from '@/features/ai/services/logging/logger';
+import { StoryTheme, ThematicElement, ThematicPattern } from '@/features/ai/services/types';
 
 export class ThematicAnalyzer {
   private readonly thematicPatterns: ThematicPattern[] = [
@@ -105,7 +105,7 @@ export class ThematicAnalyzer {
 
     for (const pattern of this.thematicPatterns) {
       const matches = this.findThematicMatches(text, pattern);
-      if (matches.length === 0) continue;
+      if (matches.length === 0) {continue;}
 
       const variations = this.findVariations(text, pattern.name);
       const contexts = this.findContexts(
@@ -194,15 +194,15 @@ export class ThematicAnalyzer {
   private determineThematicType(
     impact: number
   ): 'central' | 'supporting' | 'background' {
-    if (impact > 0.7) return 'central';
-    if (impact > 0.3) return 'supporting';
+    if (impact > 0.7) {return 'central';}
+    if (impact > 0.3) {return 'supporting';}
     return 'background';
   }
 
   private identifyMainTheme(elements: ThematicElement[]): ThematicElement {
     return elements.reduce((main, current) => {
-      if (!main) return current;
-      if (current.impact > main.impact) return current;
+      if (!main) {return current;}
+      if (current.impact > main.impact) {return current;}
       if (
         current.impact === main.impact &&
         current.confidence > main.confidence

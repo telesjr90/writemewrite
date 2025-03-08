@@ -28,4 +28,18 @@ export interface NavigationState {
   history: string[];
   loading: boolean;
   error: string | null;
-} 
+}
+
+export type Page =
+  | 'dashboard'
+  | 'chapters'
+  | 'plot-outline'
+  | 'characters'
+  | 'locations'
+  | 'timeline'
+  | 'analysis'
+  | 'search'
+  | 'export'
+  | 'help'
+  | 'editor'
+  | 'settings';

@@ -1,68 +1,53 @@
+import { useTheme } from '@/components/pages/context/ThemeContext';
+import { useSettings } from '@/hooks/useSettings';
 import * as React from 'react';
-import { useTheme } from '../../context/ThemeContext';
-import styles from './SettingsPage.module.scss';
-
-interface Settings {
-  general: {
-    autoSave: boolean;
-    autoSaveInterval: number;
-    wordCountTarget: number;
-  };
-  editor: {
-    fontSize: number;
-    lineHeight: number;
-    showLineNumbers: boolean;
-    spellCheck: boolean;
-  };
-  analysis: {
-    autoAnalyze: boolean;
-    showSuggestions: boolean;
-    minWordCount: number;
-  };
-}
+import styles from 'SettingsPage.module.scss';
 
 export const SettingsPage: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
-  const [settings, setSettings] = React.useState<Settings>({
-    general: {
-      autoSave: true,
-      autoSaveInterval: 30,
-      wordCountTarget: 2000,
-    },
-    editor: {
-      fontSize: 16,
-      lineHeight: 1.6,
-      showLineNumbers: true,
-      spellCheck: true,
-    },
-    analysis: {
-      autoAnalyze: true,
-      showSuggestions: true,
-      minWordCount: 500,
-    },
-  });
+  const { settings, updateSetting, resetSettings, exportSettings } = useSettings();
+  const [importError, setImportError] = React.useState<string | null>(null);
 
-  const handleSettingChange = (
-    category: keyof Settings,
-    setting: string,
-    value: any
-  ) => {
-    setSettings(prev => ({
-      ...prev,
-      [category]: {
-        ...prev[category],
-        [setting]: value,
-      },
-    }));
+  const handleFileImport = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setImportError(null);
+    const file = event.target.files?.[0];
+    if (!file) {
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = e => {
+      const content = e.target?.result;
+      if (typeof content === 'string') {
+        const success = importSettings(content);
+        if (!success) {
+          setImportError('Invalid settings file format');
+        }
+      }
+    };
+    reader.readAsText(file);
   };
 
   return (
     <div className={styles.settingsPage}>
       <div className={styles.editorToolbar}>
-        <button className={styles.toolbarButton}>Save Changes</button>
-        <button className={styles.toolbarButton}>Reset Defaults</button>
-        <button className={styles.toolbarButton}>Export Settings</button>
+        <button className={styles.toolbarButton} onClick={resetSettings}>
+          Reset Defaults
+        </button>
+        <button className={styles.toolbarButton} onClick={exportSettings}>
+          Export Settings
+        </button>
+        <label className={styles.toolbarButton}>
+          Import Settings
+          <input
+            type="file"
+            accept=".json"
+            style={{ display: 'none' }}
+            onChange={handleFileImport}
+          />
+        </label>
       </div>
+      {importError && <div className={styles.errorMessage}>{importError}</div>}
       <div className={styles.settingsContent}>
         <div className={styles.settingsSection}>
           <h2>Theme</h2>
@@ -82,9 +67,7 @@ export const SettingsPage: React.FC = () => {
               <input
                 type="checkbox"
                 checked={settings.general.autoSave}
-                onChange={e =>
-                  handleSettingChange('general', 'autoSave', e.target.checked)
-                }
+                onChange={e => updateSetting('general', 'autoSave', e.target.checked)}
               />
               <span className={styles.slider} />
             </label>
@@ -94,13 +77,7 @@ export const SettingsPage: React.FC = () => {
             <input
               type="number"
               value={settings.general.autoSaveInterval}
-              onChange={e =>
-                handleSettingChange(
-                  'general',
-                  'autoSaveInterval',
-                  parseInt(e.target.value)
-                )
-              }
+              onChange={e => updateSetting('general', 'autoSaveInterval', parseInt(e.target.value))}
               min="10"
               max="300"
             />
@@ -110,13 +87,7 @@ export const SettingsPage: React.FC = () => {
             <input
               type="number"
               value={settings.general.wordCountTarget}
-              onChange={e =>
-                handleSettingChange(
-                  'general',
-                  'wordCountTarget',
-                  parseInt(e.target.value)
-                )
-              }
+              onChange={e => updateSetting('general', 'wordCountTarget', parseInt(e.target.value))}
               min="100"
               step="100"
             />
@@ -130,13 +101,7 @@ export const SettingsPage: React.FC = () => {
             <input
               type="number"
               value={settings.editor.fontSize}
-              onChange={e =>
-                handleSettingChange(
-                  'editor',
-                  'fontSize',
-                  parseInt(e.target.value)
-                )
-              }
+              onChange={e => updateSetting('editor', 'fontSize', parseInt(e.target.value))}
               min="12"
               max="24"
             />
@@ -146,13 +111,7 @@ export const SettingsPage: React.FC = () => {
             <input
               type="number"
               value={settings.editor.lineHeight}
-              onChange={e =>
-                handleSettingChange(
-                  'editor',
-                  'lineHeight',
-                  parseFloat(e.target.value)
-                )
-              }
+              onChange={e => updateSetting('editor', 'lineHeight', parseFloat(e.target.value))}
               min="1"
               max="2"
               step="0.1"
@@ -164,13 +123,7 @@ export const SettingsPage: React.FC = () => {
               <input
                 type="checkbox"
                 checked={settings.editor.showLineNumbers}
-                onChange={e =>
-                  handleSettingChange(
-                    'editor',
-                    'showLineNumbers',
-                    e.target.checked
-                  )
-                }
+                onChange={e => updateSetting('editor', 'showLineNumbers', e.target.checked)}
               />
               <span className={styles.slider} />
             </label>
@@ -181,9 +134,7 @@ export const SettingsPage: React.FC = () => {
               <input
                 type="checkbox"
                 checked={settings.editor.spellCheck}
-                onChange={e =>
-                  handleSettingChange('editor', 'spellCheck', e.target.checked)
-                }
+                onChange={e => updateSetting('editor', 'spellCheck', e.target.checked)}
               />
               <span className={styles.slider} />
             </label>
@@ -198,13 +149,7 @@ export const SettingsPage: React.FC = () => {
               <input
                 type="checkbox"
                 checked={settings.analysis.autoAnalyze}
-                onChange={e =>
-                  handleSettingChange(
-                    'analysis',
-                    'autoAnalyze',
-                    e.target.checked
-                  )
-                }
+                onChange={e => updateSetting('analysis', 'autoAnalyze', e.target.checked)}
               />
               <span className={styles.slider} />
             </label>
@@ -215,13 +160,7 @@ export const SettingsPage: React.FC = () => {
               <input
                 type="checkbox"
                 checked={settings.analysis.showSuggestions}
-                onChange={e =>
-                  handleSettingChange(
-                    'analysis',
-                    'showSuggestions',
-                    e.target.checked
-                  )
-                }
+                onChange={e => updateSetting('analysis', 'showSuggestions', e.target.checked)}
               />
               <span className={styles.slider} />
             </label>
@@ -231,13 +170,7 @@ export const SettingsPage: React.FC = () => {
             <input
               type="number"
               value={settings.analysis.minWordCount}
-              onChange={e =>
-                handleSettingChange(
-                  'analysis',
-                  'minWordCount',
-                  parseInt(e.target.value)
-                )
-              }
+              onChange={e => updateSetting('analysis', 'minWordCount', parseInt(e.target.value))}
               min="100"
               step="100"
             />

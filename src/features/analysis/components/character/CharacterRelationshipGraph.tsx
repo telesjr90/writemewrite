@@ -1,6 +1,6 @@
 import { Box, Tooltip, Typography, useTheme } from '@mui/material';
 import { useCallback, useMemo } from 'react';
-import { Character, Relationship } from '../../types';
+import { Character, Relationship } from '@/features/analysis/components/character/types';
 
 interface CharacterRelationshipGraphProps {
   characters: Character[];
@@ -63,7 +63,7 @@ const CharacterRelationshipGraph = ({
   // Get cell content
   const getCellContent = useCallback(
     (cell: MatrixCell) => {
-      if (!cell.relationship) return null;
+      if (!cell.relationship) {return null;}
 
       return (
         <Tooltip

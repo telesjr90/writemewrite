@@ -8,7 +8,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useState } from 'react';
-import { Character } from '../../types';
+import { Character } from '@/features/analysis/components/character/types';
 
 interface CharacterTraitEditorProps {
   character: Character;

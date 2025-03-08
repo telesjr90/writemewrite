@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 
 interface TimePoint {
   timestamp: number;
@@ -77,7 +77,7 @@ export class TimeSeriesAnalyzer {
     
     // Filter out points that are too close together
     return sortedPoints.filter((point, index) => {
-      if (index === 0) return true;
+      if (index === 0) {return true;}
       return point.timestamp - sortedPoints[index - 1].timestamp >= this.minTimeDelta;
     });
   }
@@ -118,7 +118,7 @@ export class TimeSeriesAnalyzer {
     currentPoint: TimePoint,
     previousPoint: TimePoint | null
   ): SignificantChange[] {
-    if (!previousPoint) return [];
+    if (!previousPoint) {return [];}
 
     const changes: SignificantChange[] = [];
     
@@ -155,7 +155,7 @@ export class TimeSeriesAnalyzer {
       );
 
       const trend = this.analyzeTrendWindow(windowPoints);
-      if (trend) trends.push(trend);
+      if (trend) {trends.push(trend);}
 
       currentWindow++;
     }

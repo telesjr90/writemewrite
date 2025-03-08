@@ -1,4 +1,4 @@
-import type { AnalyticsEvent, AnalyticsMetrics } from '../types/analytics';
+import type { AnalyticsEvent, AnalyticsMetrics } from '@/utils/types/analytics';
 
 interface ExperimentData {
   control: Array<{ value: number }>;
@@ -109,10 +109,10 @@ class AnalyticsService {
   }
 
   private getCategoryFromEvent(eventName: string): string {
-    if (eventName === 'page_view') return 'engagement';
-    if (eventName.includes('error')) return 'error';
-    if (eventName.includes('session')) return 'session';
-    if (eventName.includes('submit')) return 'conversion';
+    if (eventName === 'page_view') {return 'engagement';}
+    if (eventName.includes('error')) {return 'error';}
+    if (eventName.includes('session')) {return 'session';}
+    if (eventName.includes('submit')) {return 'conversion';}
     return 'interaction';
   }
 

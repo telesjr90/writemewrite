@@ -1,5 +1,5 @@
 import { PatternListProps } from '@/features/analysis/types/props';
-import styles from './PatternList.module.css';
+import styles from '@/features/analysis/components/patterns/PatternList.module.css';
 
 export const PatternList = ({
   patterns,

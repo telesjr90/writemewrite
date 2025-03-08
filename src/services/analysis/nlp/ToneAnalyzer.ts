@@ -1,4 +1,4 @@
-import { ToneAnalysis, ToneAnalyzer } from './SentimentAnalysis';
+import { ToneAnalysis, ToneAnalyzer } from '@/services/analysis/nlp/SentimentAnalysis';
 
 interface TonePattern {
   aspect: keyof ToneAnalysis;

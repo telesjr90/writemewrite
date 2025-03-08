@@ -1,4 +1,4 @@
-import { ERROR_CODES } from '../../constants/validation/errorCodes';
+import { ERROR_CODES } from '@/types/validation/constants/validation/errorCodes';
 
 // General validation error types
 export type ValidationErrorCode = keyof typeof ERROR_CODES;

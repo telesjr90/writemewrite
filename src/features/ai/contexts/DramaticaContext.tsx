@@ -1,12 +1,12 @@
 import * as React from 'react';
-import { DramaticaEngine } from '../services/DramaticaEngine';
+import { DramaticaEngine } from '@/features/ai/contexts/services/DramaticaEngine';
 import {
   AnalysisError,
   AnalysisProgress,
   AnalysisRequest,
   AnalysisResponse,
   DramaticaAnalysis,
-} from '../types';
+} from '@/features/ai/contexts/types';
 
 interface DramaticaState {
   analysis: DramaticaAnalysis | null;

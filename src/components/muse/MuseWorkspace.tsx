@@ -1,15 +1,15 @@
 import React from 'react';
-import IdeaGenerationTools from './IdeaGenerationTools';
-import BrainstormingCanvas from './BrainstormingCanvas';
-import InspirationalResources from './InspirationalResources';
-import Auth from './Auth';
-import CharacterArcEditor from './CharacterArcEditor';
-import CollaborativeWorkspace from './CollaborativeWorkspace';
-import StoryOutlineBuilder from './StoryOutlineBuilder';
-import TimelineBuilder from './TimelineBuilder';
-import CharacterRelationshipBuilder from './CharacterRelationshipBuilder';
-import LayeredNarrativeBuilder from './LayeredNarrativeBuilder';
-import CustomNarrativeFrameworkBuilder from './CustomNarrativeFrameworkBuilder';
+import IdeaGenerationTools from '@/components/muse/IdeaGenerationTools';
+import BrainstormingCanvas from '@/components/muse/BrainstormingCanvas';
+import InspirationalResources from '@/components/muse/InspirationalResources';
+import Auth from '@/components/muse/Auth';
+import CharacterArcEditor from '@/components/muse/CharacterArcEditor';
+import CollaborativeWorkspace from '@/components/muse/CollaborativeWorkspace';
+import StoryOutlineBuilder from '@/components/muse/StoryOutlineBuilder';
+import TimelineBuilder from '@/components/muse/TimelineBuilder';
+import CharacterRelationshipBuilder from '@/components/muse/CharacterRelationshipBuilder';
+import LayeredNarrativeBuilder from '@/components/muse/LayeredNarrativeBuilder';
+import CustomNarrativeFrameworkBuilder from '@/components/muse/CustomNarrativeFrameworkBuilder';
 
 const MuseWorkspace: React.FC = () => {
   return (

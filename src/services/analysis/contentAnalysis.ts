@@ -5,7 +5,7 @@ import {
     analyzeCharacterRelationships,
     analyzeEmotionalArcs,
     analyzeThemeProgressions
-} from './advancedAnalysis';
+} from '@/services/analysis/advancedAnalysis';
 
 export interface Character {
   name: string;

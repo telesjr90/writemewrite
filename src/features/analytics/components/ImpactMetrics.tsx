@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
 import { Bar } from 'react-chartjs-2';
-import { usePerformanceMonitor } from '../../../hooks/usePerformanceMonitor';
-import { monitoring } from '../../../services/monitoring';
-import { ImpactMetric } from '../types';
+import { usePerformanceMonitor } from '@/features/analytics/components/hooks/usePerformanceMonitor';
+import { monitoring } from '@/features/analytics/components/services/monitoring';
+import { ImpactMetric } from '@/features/analytics/components/types';
 
 interface ImpactMetricsProps {
   metrics: ImpactMetric[];

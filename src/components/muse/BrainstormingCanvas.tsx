@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './BrainstormingCanvas.css'; // Import CSS for styling
+import '@/components/muse/BrainstormingCanvas.css'; // Import CSS for styling
 
 interface Idea {
   id: string;

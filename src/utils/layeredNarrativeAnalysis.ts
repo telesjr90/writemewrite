@@ -1,4 +1,4 @@
-import { LayeredNarrativeAnalysis } from '../types/layeredNarrative';
+import { LayeredNarrativeAnalysis } from '@/utils/types/layeredNarrative';
 
 export const analyzeLayeredNarrative = (analysis: LayeredNarrativeAnalysis) => {
   const feedback: string[] = [];

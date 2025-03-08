@@ -1,4 +1,4 @@
-import { SecurityContext } from './SecurityContext';
+import { SecurityContext } from '@/utils/security/SecurityContext';
 
 interface AuditConfig {
   enableRealTimeMonitoring: boolean;

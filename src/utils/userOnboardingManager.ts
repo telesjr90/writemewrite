@@ -1,7 +1,7 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
-import { UserExperienceManager } from './userExperienceManager';
-import { ErrorHandler } from './errorHandler';
+import { logger } from '@/utils/logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
+import { UserExperienceManager } from '@/utils/userExperienceManager';
+import { ErrorHandler } from '@/utils/errorHandler';
 
 interface OnboardingStep {
     id: string;
@@ -326,8 +326,8 @@ export class UserOnboardingManager {
         const toolFamiliarity = preferences.toolFamiliarity || 0;
         const averageScore = (writingExperience + toolFamiliarity) / 2;
 
-        if (averageScore < 0.3) return 'beginner';
-        if (averageScore < 0.7) return 'intermediate';
+        if (averageScore < 0.3) {return 'beginner';}
+        if (averageScore < 0.7) {return 'intermediate';}
         return 'advanced';
     }
 
@@ -347,10 +347,10 @@ export class UserOnboardingManager {
 
         try {
             const progress = this.userProgress.get(userId);
-            if (!progress) return;
+            if (!progress) {return;}
 
             const step = this.onboardingSteps.get(stepId);
-            if (!step) return;
+            if (!step) {return;}
 
             // Check completion criteria
             if (this.checkCompletionCriteria(step, action, data)) {
@@ -491,7 +491,7 @@ export class UserOnboardingManager {
 
     suggestNextAction(userId: string): OnboardingStep | undefined {
         const progress = this.userProgress.get(userId);
-        if (!progress || !progress.currentStep) return undefined;
+        if (!progress || !progress.currentStep) {return undefined;}
 
         return this.onboardingSteps.get(progress.currentStep);
     }
@@ -502,14 +502,14 @@ export class UserOnboardingManager {
 
     getCompletionRate(userId: string): number {
         const progress = this.userProgress.get(userId);
-        if (!progress || !progress.learningPath.length) return 0;
+        if (!progress || !progress.learningPath.length) {return 0;}
 
         return progress.completedSteps.size / progress.learningPath.length;
     }
 
     getAchievements(userId: string): Achievement[] {
         const progress = this.userProgress.get(userId);
-        if (!progress) return [];
+        if (!progress) {return [];}
 
         return progress.achievements.map(earned => 
             this.achievements.get(earned.id)!

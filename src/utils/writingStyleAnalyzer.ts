@@ -1,7 +1,7 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
-import { ErrorHandler } from './errorHandler';
-import { UserExperienceManager } from './userExperienceManager';
+import { logger } from '@/utils/logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
+import { ErrorHandler } from '@/utils/errorHandler';
+import { UserExperienceManager } from '@/utils/userExperienceManager';
 
 interface StyleMetrics {
     readabilityScore: number;
@@ -234,8 +234,8 @@ export class WritingStyleAnalyzer {
         let score = 0;
 
         for (const word of words) {
-            if (positiveWords.has(word)) score += 1;
-            if (negativeWords.has(word)) score -= 1;
+            if (positiveWords.has(word)) {score += 1;}
+            if (negativeWords.has(word)) {score -= 1;}
         }
 
         return Math.tanh(score / words.length);
@@ -247,8 +247,8 @@ export class WritingStyleAnalyzer {
         const casualVocabulary = this.vocabularyDatabase.get('casual')!;
 
         for (const word of words) {
-            if (formalVocabulary.has(word.toLowerCase())) formalWords++;
-            if (casualVocabulary.has(word.toLowerCase())) formalWords--;
+            if (formalVocabulary.has(word.toLowerCase())) {formalWords++;}
+            if (casualVocabulary.has(word.toLowerCase())) {formalWords--;}
         }
 
         return (formalWords / words.length + 1) / 2; // Normalize to 0-1

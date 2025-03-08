@@ -1,4 +1,4 @@
-import type { Memoizable } from '../types/memoization';
+import type { Memoizable } from '@/utils/types/memoization';
 
 export function memoize<T extends Memoizable, R>(fn: (arg: T) => R): (arg: T) => R {
     const cache = new Map<string, R>();

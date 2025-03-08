@@ -8,7 +8,7 @@ import {
   keyframes,
   useTheme,
 } from '@mui/material';
-import { useMonitoring } from '../../providers/MonitoringProvider';
+import { useMonitoring } from '@/components/design-system/providers/MonitoringProvider';
 
 export type ProgressVariant = 'linear' | 'circular' | 'steps' | 'countdown';
 export type ProgressSize = 'small' | 'medium' | 'large';

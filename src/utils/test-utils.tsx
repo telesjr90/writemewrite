@@ -2,7 +2,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import { render, RenderOptions, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ReactElement } from 'react';
-import { theme } from '../theme';
+import { theme } from '@/utils/theme';
 
 // Wrapper component with all providers
 const AllTheProviders = ({ children }: { children: ReactElement }) => {
@@ -59,7 +59,7 @@ const createTestId = (base: string, suffix?: string) =>
 
 // Helper to wait for element to be removed
 const waitForElementToBeRemoved = async (element: Element | null) => {
-  if (!element) return;
+  if (!element) {return;}
   await waitFor(() => {
     expect(element).not.toBeInTheDocument();
   });

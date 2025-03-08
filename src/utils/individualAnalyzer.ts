@@ -1,5 +1,5 @@
-import { EmotionAnalyzer } from './emotionAnalyzer';
-import { NLPProcessor } from './nlp/processor';
+import { EmotionAnalyzer } from '@/utils/emotionAnalyzer';
+import { NLPProcessor } from '@/utils/nlp/processor';
 
 export class IndividualAnalyzer {
   private nlp: NLPProcessor;
@@ -54,13 +54,13 @@ export class IndividualAnalyzer {
   }
 
   private determineDisposition(sentimentScore: number): string {
-    if (sentimentScore > 0.3) return 'positive';
-    if (sentimentScore < -0.3) return 'negative';
+    if (sentimentScore > 0.3) {return 'positive';}
+    if (sentimentScore < -0.3) {return 'negative';}
     return 'neutral';
   }
 
   private calculateTraitConsistency(mentions: any[]): number {
-    if (!mentions || mentions.length === 0) return 0;
+    if (!mentions || mentions.length === 0) {return 0;}
     const sentiments = mentions.map(m => m.sentiment?.score || 0);
     const variance = this.calculateVariance(sentiments);
     return 1 - Math.min(variance, 1);
@@ -144,9 +144,9 @@ export class IndividualAnalyzer {
     const score = sentiment.score;
     const magnitude = sentiment.magnitude;
 
-    if (magnitude < 0.3) return 'passive';
-    if (score > 0.3) return 'proactive';
-    if (score < -0.3) return 'reactive';
+    if (magnitude < 0.3) {return 'passive';}
+    if (score > 0.3) {return 'proactive';}
+    if (score < -0.3) {return 'reactive';}
     return 'balanced';
   }
 

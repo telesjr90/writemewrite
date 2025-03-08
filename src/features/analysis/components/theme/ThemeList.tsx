@@ -5,7 +5,7 @@ import {
   ListItemText,
   Typography,
 } from '@mui/material';
-import { Theme } from '../../types';
+import { Theme } from '@/features/analysis/components/theme/types';
 
 interface ThemeListProps {
   themes: Theme[];
@@ -22,18 +22,18 @@ const ThemeList = ({ themes, selectedId, onSelect }: ThemeListProps) => {
     );
   }
 
-  // Sort themes by occurrence strength
+  // Sort themes by occurrence significance
   const sortedThemes = [...themes].sort((a, b) => {
-    const aStrength = a.occurrences.reduce((sum, occ) => sum + occ.strength, 0);
-    const bStrength = b.occurrences.reduce((sum, occ) => sum + occ.strength, 0);
-    return bStrength - aStrength;
+    const aSignificance = a.occurrences.reduce((sum, occ) => sum + occ.significance, 0);
+    const bSignificance = b.occurrences.reduce((sum, occ) => sum + occ.significance, 0);
+    return bSignificance - aSignificance;
   });
 
   return (
     <List sx={{ width: '100%', bgcolor: 'background.paper' }}>
       {sortedThemes.map(theme => {
-        const totalStrength = theme.occurrences.reduce(
-          (sum, occ) => sum + occ.strength,
+        const totalSignificance = theme.occurrences.reduce(
+          (sum, occ) => sum + occ.significance,
           0
         );
         const occurrenceCount = theme.occurrences.length;
@@ -46,7 +46,7 @@ const ThemeList = ({ themes, selectedId, onSelect }: ThemeListProps) => {
             >
               <ListItemText
                 primary={theme.name}
-                secondary={`${occurrenceCount} occurrences (Strength: ${totalStrength})`}
+                secondary={`${occurrenceCount} occurrences (Significance: ${totalSignificance.toFixed(1)})`}
                 primaryTypographyProps={{
                   variant: 'subtitle1',
                   fontWeight: theme.id === selectedId ? 'bold' : 'normal',

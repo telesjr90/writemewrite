@@ -1,7 +1,7 @@
 import React, { Component, ErrorInfo } from 'react';
-import { ErrorDisplay } from './ErrorDisplay';
-import { errorService, AnalysisError } from '../../services/errorService';
-import { FeedbackForm } from './FeedbackForm';
+import { ErrorDisplay } from '@/components/error/ErrorDisplay';
+import { errorService, AnalysisError } from '@/components/error/services/errorService';
+import { FeedbackForm } from '@/components/error/FeedbackForm';
 
 interface Props {
   children: React.ReactNode;

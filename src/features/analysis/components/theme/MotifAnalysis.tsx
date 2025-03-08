@@ -6,7 +6,7 @@ import {
   ListItemText,
   Typography,
 } from '@mui/material';
-import { Motif } from '../../types';
+import { Motif } from '@/features/analysis/components/theme/types';
 
 interface MotifAnalysisProps {
   motifs: Motif[];
@@ -35,7 +35,7 @@ const MotifAnalysis = ({
       <List sx={{ width: '100%', bgcolor: 'background.paper' }}>
         {frequency.map(({ name, count }) => {
           const motif = motifs.find(m => m.name === name);
-          if (!motif) return null;
+          if (!motif) {return null;}
 
           return (
             <ListItem key={motif.id} disablePadding>

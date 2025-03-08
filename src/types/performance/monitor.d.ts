@@ -1,4 +1,4 @@
-declare module '../performance/monitor' {
+declare module './performance/monitor' {
   export const performanceMonitor: {
     trackOperation: (operationName: string, duration: number) => void;
     trackMemoryUsage: (bytes: number) => void;

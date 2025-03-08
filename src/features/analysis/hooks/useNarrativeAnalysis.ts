@@ -4,7 +4,7 @@ import {
   NarrativeAnalysisResult,
   PlotPoint,
   StoryArc,
-} from '../types/narrative';
+} from '@/features/analysis/hooks/types/narrative';
 
 interface UseNarrativeAnalysisResult {
   selectedPlotPoint: PlotPoint | null;

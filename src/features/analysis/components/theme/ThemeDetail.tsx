@@ -1,5 +1,5 @@
 import { Box, Chip, Grid, Typography } from '@mui/material';
-import { Theme, ThemeOccurrence } from '../../types';
+import { Theme, ThemeOccurrence } from '@/features/analysis/components/theme/types';
 
 interface ThemeDetailProps {
   theme: Theme;

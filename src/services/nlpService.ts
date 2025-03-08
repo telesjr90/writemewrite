@@ -1,5 +1,5 @@
-import { Character, Relationship } from '../types/character';
-import { ThroughlineAnalysis } from '../types/throughline';
+import { Character, Relationship } from '@/services/types/character';
+import { ThroughlineAnalysis } from '@/services/types/throughline';
 
 interface NLPAnalysisResult {
   suggestedTraits: string[];

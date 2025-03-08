@@ -6,8 +6,8 @@ import {
   setToken,
   setUser,
   updateUserPreferences,
-} from '../slices/authSlice';
-import { useAppDispatch, useAppSelector } from '../store';
+} from '@/store/hooks/slices/authSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks/store';
 
 export const useAuth = () => {
   const dispatch = useAppDispatch();

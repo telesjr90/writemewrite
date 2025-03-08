@@ -1,8 +1,10 @@
 import {
-  Add as AddIcon,
-  Delete as DeleteIcon,
-  Edit as EditIcon,
-} from '@mui/icons-material';
+  Character,
+  EditOperation,
+  RelationType,
+  Relationship,
+} from '@/components/muse/types/characterRelationships';
+import { Add as AddIcon, Delete as DeleteIcon, Edit as EditIcon } from '@mui/icons-material';
 import {
   Box,
   Button,
@@ -20,12 +22,6 @@ import {
   Typography,
 } from '@mui/material';
 import React, { useCallback, useState } from 'react';
-import {
-  Character,
-  EditOperation,
-  RelationType,
-  Relationship,
-} from '../../types/characterRelationships';
 
 interface CharacterRelationshipBuilderProps {
   characters: Character[];
@@ -51,9 +47,7 @@ const defaultRelationship: RelationshipFormData = {
   description: '',
 };
 
-export const CharacterRelationshipBuilder: React.FC<
-  CharacterRelationshipBuilderProps
-> = ({
+export const CharacterRelationshipBuilder: React.FC<CharacterRelationshipBuilderProps> = ({
   characters,
   relationships,
   onEdit,
@@ -61,10 +55,8 @@ export const CharacterRelationshipBuilder: React.FC<
   readOnly = false,
 }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [editingRelationship, setEditingRelationship] =
-    useState<RelationshipFormData | null>(null);
-  const [formData, setFormData] =
-    useState<RelationshipFormData>(defaultRelationship);
+  const [editingRelationship, setEditingRelationship] = useState<RelationshipFormData | null>(null);
+  const [formData, setFormData] = useState<RelationshipFormData>(defaultRelationship);
 
   const handleOpen = useCallback(
     (relationship?: Relationship) => {
@@ -155,7 +147,7 @@ export const CharacterRelationshipBuilder: React.FC<
   };
 
   return (
-    <Box>
+    <Box data-testid="character-relationship-builder">
       {!readOnly && (
         <Button
           startIcon={<AddIcon />}
@@ -163,12 +155,13 @@ export const CharacterRelationshipBuilder: React.FC<
           color="primary"
           onClick={() => handleOpen()}
           sx={{ mb: 2 }}
+          data-testid="add-relationship-button"
         >
           Add Relationship
         </Button>
       )}
 
-      <Box>
+      <Box data-testid="relationships-list">
         {relationships
           .filter(
             rel =>
@@ -179,6 +172,7 @@ export const CharacterRelationshipBuilder: React.FC<
           .map(relationship => (
             <Box
               key={relationship.id}
+              data-testid={`relationship-item-${relationship.id}`}
               sx={{
                 display: 'flex',
                 alignItems: 'center',
@@ -190,8 +184,7 @@ export const CharacterRelationshipBuilder: React.FC<
               }}
             >
               <Typography sx={{ flex: 1 }}>
-                {getCharacterName(relationship.sourceId)} →{' '}
-                {relationship.type.toLowerCase()} →{' '}
+                {getCharacterName(relationship.sourceId)} → {relationship.type.toLowerCase()} →{' '}
                 {getCharacterName(relationship.targetId)}
                 {relationship.attributes.get('description') && (
                   <Typography variant="body2" color="text.secondary">
@@ -222,10 +215,14 @@ export const CharacterRelationshipBuilder: React.FC<
           ))}
       </Box>
 
-      <Dialog open={dialogOpen} onClose={handleClose} maxWidth="sm" fullWidth>
-        <DialogTitle>
-          {editingRelationship ? 'Edit Relationship' : 'New Relationship'}
-        </DialogTitle>
+      <Dialog
+        open={dialogOpen}
+        onClose={handleClose}
+        maxWidth="sm"
+        fullWidth
+        data-testid="relationship-dialog"
+      >
+        <DialogTitle>{editingRelationship ? 'Edit Relationship' : 'New Relationship'}</DialogTitle>
         <DialogContent>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}>
             <FormControl fullWidth>
@@ -294,9 +291,7 @@ export const CharacterRelationshipBuilder: React.FC<
               <Typography gutterBottom>Relationship Strength</Typography>
               <Slider
                 value={formData.strength}
-                onChange={(_, value) =>
-                  setFormData({ ...formData, strength: value as number })
-                }
+                onChange={(_, value) => setFormData({ ...formData, strength: value as number })}
                 step={0.1}
                 marks
                 min={0}
@@ -310,9 +305,7 @@ export const CharacterRelationshipBuilder: React.FC<
               multiline
               rows={3}
               value={formData.description}
-              onChange={e =>
-                setFormData({ ...formData, description: e.target.value })
-              }
+              onChange={e => setFormData({ ...formData, description: e.target.value })}
               fullWidth
             />
           </Box>

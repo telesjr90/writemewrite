@@ -1,5 +1,5 @@
-import { Project, ProjectMetadata } from '../../types/project';
-import { LocalStorageService } from './localStorage';
+import { Project, ProjectMetadata } from '@/services/storage/types/project';
+import { LocalStorageService } from '@/services/storage/localStorage';
 
 export class ProjectManager {
   private static instance: ProjectManager;

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Character, Relationship } from '../../types/character';
+import { Character, Relationship } from '@/components/forms/types/character';
 
 interface RelationshipInputProps {
   relationships: Relationship[];

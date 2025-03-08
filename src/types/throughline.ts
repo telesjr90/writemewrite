@@ -1,10 +1,5 @@
-// Legacy types for backward compatibility
-export type ThroughlineType =
-  | 'overall'
-  | 'main'
-  | 'impact'
-  | 'relationship'
-  | 'internal';
+// Core Types
+export type ThroughlineType = 'overall' | 'main' | 'impact' | 'relationship' | 'internal';
 
 export interface ThroughlinePoint {
   id: string;
@@ -25,150 +20,38 @@ export interface Throughline {
   characters: string[]; // Character IDs involved
 }
 
-// New enhanced types for the visualization system
-export interface StoryPoint {
-  id: string;
-  title: string;
-  description: string;
-  timestamp: number;
-  characters: string[]; // Character IDs
-  location?: string;
-  type: 'scene' | 'event' | 'milestone';
-  emotionalTone: EmotionalTone;
-  themes: ThemeReference[];
-  conflicts: ConflictReference[];
-}
-
-export interface EmotionalTone {
-  primary: Emotion;
-  secondary?: Emotion;
-  intensity: number; // 0-1 scale
-  valence: number; // -1 to 1 scale (negative to positive)
-  arousal: number; // 0-1 scale (calm to excited)
-}
-
-export interface Emotion {
-  name: string;
-  category: EmotionCategory;
-  value: number; // 0-1 scale
-}
-
-export enum EmotionCategory {
-  Joy = 'joy',
-  Sadness = 'sadness',
-  Anger = 'anger',
-  Fear = 'fear',
-  Surprise = 'surprise',
-  Disgust = 'disgust',
-  Trust = 'trust',
-  Anticipation = 'anticipation',
-}
-
-export interface Theme {
+// Dramatica-specific Types
+export interface ThroughlineCharacter {
   id: string;
   name: string;
-  description: string;
-  parentId?: string; // For hierarchical themes
-  strength: number; // 0-1 scale
-  occurrences: ThemeOccurrence[];
-  relatedThemes: ThemeRelation[];
-  development: ThemeDevelopment;
+  archetype: string;
+  motivation: DramaticaElement;
+  methodology: DramaticaElement;
+  evaluation: DramaticaElement;
+  purpose: DramaticaElement;
 }
 
-export interface ThemeOccurrence {
-  storyPointId: string;
-  strength: number;
-  context: string;
-  characters: string[]; // Character IDs involved
-}
-
-export interface ThemeRelation {
-  targetThemeId: string;
-  type: 'supports' | 'conflicts' | 'parallels';
-  strength: number;
-}
-
-export interface ThemeDevelopment {
-  progression: ThemeProgressionPoint[];
-  resolution?: string;
-  impact: number; // -1 to 1 scale
-}
-
-export interface ThemeProgressionPoint {
-  storyPointId: string;
-  value: number;
-  description: string;
-}
-
-export interface ThemeReference {
-  themeId: string;
-  strength: number;
-  context: string;
-}
-
-export interface Conflict {
+export interface ThroughlinePlot {
   id: string;
-  type: ConflictType;
-  description: string;
-  parties: string[]; // Character IDs
-  stakes: string;
-  intensity: number;
-  resolution?: ConflictResolution;
-  relatedThemes: string[]; // Theme IDs
+  act: number;
+  signpost: DramaticaElement;
+  journey: {
+    from: DramaticaElement;
+    to: DramaticaElement;
+    catalyst: DramaticaElement;
+  };
 }
 
-export enum ConflictType {
-  Internal = 'internal',
-  Interpersonal = 'interpersonal',
-  Societal = 'societal',
-  Environmental = 'environmental',
-}
-
-export interface ConflictResolution {
-  storyPointId: string;
-  description: string;
-  outcome: 'resolved' | 'unresolved' | 'transformed';
-  impact: number; // -1 to 1 scale
-}
-
-export interface ConflictReference {
-  conflictId: string;
-  intensity: number;
-  development: string;
-}
-
-export interface NarrativeArc {
+export interface ThroughlineTheme {
   id: string;
-  title: string;
-  description: string;
-  type: ArcType;
-  storyPoints: StoryPoint[];
-  characters: string[]; // Character IDs
-  themes: Theme[];
-  conflicts: Conflict[];
-  emotionalProgression: EmotionalProgressionPoint[];
-  subplots: SubplotReference[];
+  issue: DramaticaElement;
+  counterpoint: DramaticaElement;
+  problem: DramaticaElement;
+  solution: DramaticaElement;
+  quad: Quad;
 }
 
-export enum ArcType {
-  MainPlot = 'main_plot',
-  CharacterArc = 'character_arc',
-  Subplot = 'subplot',
-  ThematicArc = 'thematic_arc',
-}
-
-export interface EmotionalProgressionPoint {
-  storyPointId: string;
-  emotion: EmotionalTone;
-  characters: Map<string, EmotionalTone>; // Character ID -> EmotionalTone
-}
-
-export interface SubplotReference {
-  arcId: string;
-  type: 'parallel' | 'intersecting' | 'nested';
-  connectionPoints: string[]; // StoryPoint IDs
-}
-
+// Analysis Types
 export interface ThroughlineAnalysis {
   arcs: NarrativeArc[];
   globalThemes: Theme[];
@@ -177,9 +60,22 @@ export interface ThroughlineAnalysis {
   narrativeVoice?: NarrativeVoiceAnalysis;
   version: string;
   lastUpdated: number;
-  metadata?: Map<string, any>;
+  metadata: Record<string, unknown>;
 }
 
+export interface DramaticaAnalysis {
+  character: ThroughlineCharacter;
+  plot: ThroughlinePlot[];
+  theme: ThroughlineTheme;
+  confidence: number;
+  evidence: {
+    text: string;
+    element: DramaticaElement;
+    context: string;
+  }[];
+}
+
+// Visualization Types
 export interface VisualizationOptions {
   timelineLayout: 'linear' | 'branching' | 'circular';
   showEmotionalArcs: boolean;
@@ -234,82 +130,88 @@ export interface TimelineLane {
   nodes: string[]; // Node IDs
 }
 
-export interface AnalysisUpdate {
-  type: 'add' | 'update' | 'delete';
-  target: 'arc' | 'theme' | 'conflict' | 'story_point';
+// Story Types
+export interface StoryPoint {
   id: string;
-  data: any;
+  title: string;
+  description: string;
   timestamp: number;
+  type: 'scene' | 'event' | 'milestone';
+  characters: string[];
+  emotionalTone: EmotionalTone;
+  themes: ThemeReference[];
+  conflicts: ConflictReference[];
+  dialogue?: DialogueSegment[];
 }
 
-export interface DialogueSegment {
-  id: string;
-  text: string;
-  context: string;
-  speaker?: string;
-  startChar: number;
-  endChar: number;
+export interface EmotionalTone {
+  primary: Emotion;
+  secondary?: Emotion;
+  intensity: number; // 0-1 scale
+  valence: number; // -1 to 1 scale (negative to positive)
+  arousal: number; // 0-1 scale (calm to excited)
 }
 
-export interface SpeechPattern {
-  character: string;
-  averageWordCount: number;
-  averageSentenceLength: number;
-  questionFrequency: number;
-  exclamationFrequency: number;
-  emotions: string[];
-}
-
-export enum ArcType {
-  Flat = 'flat',
-  PositiveGrowth = 'positive_growth',
-  NegativeGrowth = 'negative_growth',
-  PositiveTransformation = 'positive_transformation',
-  NegativeTransformation = 'negative_transformation',
-}
-
-export interface CharacterArc {
-  appearances: number[];
-  emotionalProgression: Array<{
-    index: number;
-    emotion: EmotionalTone;
-  }>;
-  developmentPoints: Array<{
-    index: number;
-    description: string;
-    verb: string;
-  }>;
-  arcType: ArcType;
-}
-
-export interface RelatedTheme {
-  id: string;
+export interface Emotion {
   name: string;
-  strength: number;
+  category: EmotionCategory;
+  value: number; // 0-1 scale
 }
 
-export interface ThemeDevelopment {
-  progression: Array<{
-    storyPointId: string;
-    value: number;
-    description: string;
-    relatedConcepts: string[];
-  }>;
-  impact: number;
-  variations: string[];
+export enum EmotionCategory {
+  Joy = 'joy',
+  Sadness = 'sadness',
+  Anger = 'anger',
+  Fear = 'fear',
+  Surprise = 'surprise',
+  Disgust = 'disgust',
+  Trust = 'trust',
+  Anticipation = 'anticipation',
 }
 
 export interface Theme {
   id: string;
   name: string;
   description: string;
-  strength: number;
   parentId?: string;
+  strength: number;
   occurrences: ThemeOccurrence[];
-  relatedThemes: RelatedTheme[];
+  relatedThemes: ThemeRelation[];
   development: ThemeDevelopment;
 }
 
+export interface ThemeOccurrence {
+  storyPointId: string;
+  strength: number;
+  context: string;
+  characters: string[];
+}
+
+export interface ThemeRelation {
+  targetThemeId: string;
+  type: 'supports' | 'conflicts' | 'parallels';
+  strength: number;
+}
+
+export interface ThemeDevelopment {
+  progression: ThemeProgressionPoint[];
+  resolution?: string;
+  impact: number; // -1 to 1 scale
+}
+
+export interface ThemeProgressionPoint {
+  storyPointId: string;
+  value: number;
+  description: string;
+}
+
+export interface ThemeReference {
+  themeId: string;
+  strength: number;
+  context: string;
+}
+
+// Conflict Types
 export enum ConflictType {
   Internal = 'internal',
   Interpersonal = 'interpersonal',
@@ -324,30 +226,24 @@ export interface Conflict {
   parties: string[];
   stakes: string;
   intensity: number;
+  resolution?: ConflictResolution;
   relatedThemes: string[];
 }
 
-export interface StoryPoint {
-  id: string;
-  title: string;
-  description: string;
-  timestamp: number;
-  type: 'scene' | 'event' | 'decision';
-  characters: string[];
-  emotionalTone: EmotionalTone;
-  themes: string[];
-  conflicts: string[];
-  dialogue?: DialogueSegment[];
-}
-
-export interface EmotionalProgression {
+export interface ConflictResolution {
   storyPointId: string;
-  emotion: EmotionalTone;
-  characters: Map<string, EmotionalTone>;
+  description: string;
+  outcome: 'resolved' | 'unresolved' | 'transformed';
+  impact: number; // -1 to 1 scale
 }
 
-export type ArcType = 'main_plot' | 'subplot' | 'character_arc' | 'theme_arc';
+export interface ConflictReference {
+  conflictId: string;
+  intensity: number;
+  development: string;
+}
 
+// Narrative Types
 export interface NarrativeArc {
   id: string;
   title: string;
@@ -357,278 +253,56 @@ export interface NarrativeArc {
   characters: string[];
   themes: Theme[];
   conflicts: Conflict[];
-  emotionalProgression: EmotionalProgression[];
-  characterArcs: Record<string, CharacterArc>;
-  dialoguePatterns: SpeechPattern[];
-  characterInteractions: Array<{
-    characters: string[];
-    intensity: number;
-  }>;
-  plotStructure?: PlotStructure;
+  emotionalProgression: EmotionalProgressionPoint[];
   subplots: SubplotReference[];
 }
 
-export enum PlotPointType {
-  Setup = 'setup',
-  Conflict = 'conflict',
-  RisingAction = 'rising_action',
-  Climax = 'climax',
-  FallingAction = 'falling_action',
-  Resolution = 'resolution',
+export type ArcType = 'main_plot' | 'subplot' | 'character_arc' | 'theme_arc';
+
+export interface EmotionalProgressionPoint {
+  storyPointId: string;
+  emotion: EmotionalTone;
+  characters: Map<string, EmotionalTone>;
 }
 
-export interface PlotPoint {
-  index: number;
-  text: string;
-  type?: PlotPointType;
-  causalConnection: boolean;
-  emotionalIntensity: number;
-  entities: Array<{
-    text: string;
-    label: string;
-  }>;
+export interface SubplotReference {
+  arcId: string;
+  type: 'parallel' | 'intersecting' | 'nested';
+  connectionPoints: string[];
 }
 
-export interface StoryGraphNode extends PlotPoint {
-  id: number;
+// Analysis Update Types
+export interface AnalysisUpdate {
+  type: 'add' | 'update' | 'delete';
+  target: 'arc' | 'theme' | 'conflict' | 'story_point';
+  id: string;
+  data: Record<string, unknown>;
+  timestamp: number;
 }
 
-export interface StoryGraphEdge {
-  source: number;
-  target: number;
-  weight: number;
-  type: 'causal' | 'character_continuity';
-  sharedEntities?: string[];
+// Pattern Analysis Types
+export interface PatternImpact {
+  id: string;
+  strength: number;
+  type: string;
+  description: string;
 }
 
-export interface StoryGraph {
-  nodes: StoryGraphNode[];
-  edges: StoryGraphEdge[];
+export interface ThroughlinePattern {
+  id: string;
+  type: string;
+  elements: string[];
+  strength: number;
 }
 
-export interface Foreshadowing {
-  setupIndex: number;
-  payoffIndex: number;
-  setupText: string;
-  payoffText: string;
-  similarity: number;
-  sharedEntities: string[];
-  emotionalContrast: number;
-  confidence: number;
-}
-
-export interface Act {
-  index: number;
-  startIndex: number;
-  endIndex: number;
-  type: PlotPointType | 'undefined';
-  plotPoints: number[];
-  emotionalIntensity: number;
-}
-
-export interface TurningPoint {
-  index: number;
-  text: string;
-  type?: PlotPointType;
-  emotionalShift: number;
-  significance: number;
-}
-
-export interface Subplot {
-  id: number;
-  characters: string[];
-  plotPoints: number[];
-  mainCharacter: string;
-}
-
-export interface Pacing {
-  overallPace: number;
-  variance: number;
-  peaks: number[];
-  lulls: number[];
-  rhythm: {
-    regularity: number;
-    acceleration: number;
-    patternLength: number;
-  };
-}
-
-export interface PlotStructure {
-  acts: Act[];
-  turningPoints: TurningPoint[];
-  subplots: Subplot[];
-  pacing: Pacing;
-}
-
-export interface PlotAnalysis {
-  plotPoints: PlotPoint[];
-  storyGraph: StoryGraph;
-  foreshadowing: Foreshadowing[];
-  structure: PlotStructure;
-}
-
-export enum SymbolCategory {
-  Nature = 'nature',
-  Color = 'color',
-  Animals = 'animals',
-  Objects = 'objects',
-  Weather = 'weather',
-  Time = 'time',
-}
-
-export interface Symbol {
-  symbol: string;
-  category: SymbolCategory;
-  occurrences: Array<{
-    text: string;
+export interface PatternProgression {
+  points: Array<{
+    position: number;
+    strength: number;
     context: string;
-    similarWords: Array<{
-      word: string;
-      similarity: number;
-    }>;
-    sentiment: number;
-    entities: Array<{
-      text: string;
-      label: string;
-    }>;
   }>;
-  frequency: number;
-  avgSentiment: number;
+  trend: 'increasing' | 'decreasing' | 'stable' | 'fluctuating';
 }
 
-export interface Motif {
-  symbols: string[];
-  category: SymbolCategory;
-  occurrences: Array<{
-    text: string;
-    context: string;
-    sentiment: number;
-    entities: Array<{
-      text: string;
-      label: string;
-    }>;
-  }>;
-  frequency: number;
-  patternType:
-    | 'ascending'
-    | 'descending'
-    | 'climactic'
-    | 'constant'
-    | 'complex'
-    | 'undefined';
-  thematicSignificance: number;
-}
-
-export interface SymbolNetwork {
-  nodes: Array<{
-    id: string;
-    category: SymbolCategory;
-    frequency: number;
-  }>;
-  edges: Array<{
-    source: string;
-    target: string;
-    weight: number;
-    type: 'cooccurrence' | 'sentiment';
-  }>;
-}
-
-export interface ThematicConnection {
-  symbol: string;
-  category: SymbolCategory;
-  themeConnections: Array<{
-    theme: string;
-    overlapCount: number;
-    sentimentCorrelation: number;
-    sharedContexts: Array<{
-      symbolContext: string;
-      themeContext: string;
-    }>;
-  }>;
-}
-
-export interface SymbolismAnalysis {
-  symbols: Symbol[];
-  motifs: Motif[];
-  symbolNetworks: SymbolNetwork;
-  thematicConnections: ThematicConnection[];
-}
-
-export enum NarrativeVoiceType {
-  FirstPerson = 'first_person',
-  SecondPerson = 'second_person',
-  ThirdPerson = 'third_person',
-  Omniscient = 'omniscient',
-  Limited = 'limited',
-  Undefined = 'undefined',
-}
-
-export interface VoiceTypeAnalysis {
-  primary: NarrativeVoiceType;
-  confidence: number;
-  markers: Record<NarrativeVoiceType, number>;
-  proportions: Record<NarrativeVoiceType, number>;
-}
-
-export interface PerspectiveShift {
-  fromVoice: NarrativeVoiceType;
-  toVoice: NarrativeVoiceType;
-  position: number;
-  context: string;
-  previousContext: string;
-  confidence: number;
-}
-
-export interface StyleMetrics {
-  frequency: number;
-  markers: Record<string, number>;
-  examples: string[];
-}
-
-export interface NarrativeDistance {
-  averageDistance: number;
-  variance: number;
-  closestSegments: Array<{
-    text: string;
-    distanceScore: number;
-    factors: {
-      temporalMarkers: boolean;
-      spatialMarkers: boolean;
-      emotionalLanguage: boolean;
-      directAddress: boolean;
-      internalThoughts: boolean;
-    };
-  }>;
-  mostDistantSegments: Array<{
-    text: string;
-    distanceScore: number;
-    factors: {
-      temporalMarkers: boolean;
-      spatialMarkers: boolean;
-      emotionalLanguage: boolean;
-      directAddress: boolean;
-      internalThoughts: boolean;
-    };
-  }>;
-}
-
-export interface NarrativeReliability {
-  markers: {
-    contradictions: Array<{
-      first: string;
-      second: string;
-    }>;
-    uncertainty: string[];
-    subjectivity: string[];
-    bias: string[];
-  };
-  overallScore: number;
-}
-
-export interface NarrativeVoiceAnalysis {
-  voiceType: VoiceTypeAnalysis;
-  perspectiveShifts: PerspectiveShift[];
-  stylisticFeatures: Record<string, StyleMetrics>;
-  narrativeDistance: NarrativeDistance;
-  reliability: NarrativeReliability;
-}
+// Import from dramatica types
+import type { DramaticaElement, Quad } from '@/types/dramatica';

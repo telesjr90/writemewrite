@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
-import { useError } from './useError';
-import { useWebSocket } from '../providers/WebSocketProvider';
-import { AppError, ErrorContext } from '../errors/AppError';
-import { ERROR_CODES } from '../constants/errors';
+import { useError } from '@/hooks/useError';
+import { useWebSocket } from '@/hooks/providers/WebSocketProvider';
+import { AppError, ErrorContext } from '@/hooks/errors/AppError';
+import { ERROR_CODES } from '@/hooks/constants/errors';
 
 interface WebSocketErrorHandler {
   handleConnectionError: (error: Error) => void;

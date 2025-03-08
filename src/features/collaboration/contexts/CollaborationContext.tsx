@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useReducer } from 'react';
-import { useAuth } from '../../auth/contexts/AuthContext';
-import { useWebSocket } from '../hooks/useWebSocket';
-import { CollaborationState, Comment } from '../types';
+import { useAuth } from '@/features/collaboration/contexts/auth/contexts/AuthContext';
+import { useWebSocket } from '@/features/collaboration/contexts/hooks/useWebSocket';
+import { CollaborationState, Comment } from '@/features/collaboration/contexts/types';
 
 const initialState: CollaborationState = {
   users: [],

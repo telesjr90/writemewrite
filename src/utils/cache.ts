@@ -1,101 +1,99 @@
-interface CacheOptions {
-    maxAge?: number;
-    maxSize?: number;
-}
+type CacheOptions = {
+    maxAge?: number; // in milliseconds
+};
 
-interface CacheEntry<T> {
+type CacheEntry<T> = {
     value: T;
     timestamp: number;
-    size: number;
-}
+};
 
-export class Cache<T> {
-    private cache: Map<string, CacheEntry<T>>;
-    private maxAge: number;
-    private maxSize: number;
-    private currentSize: number;
+class Cache {
+    private static instance: Cache;
+    private cache: Map<string, CacheEntry<any>>;
 
-    constructor(options: CacheOptions = {}) {
+    private constructor() {
         this.cache = new Map();
-        this.maxAge = options.maxAge || 5 * 60 * 1000; // 5 minutes default
-        this.maxSize = options.maxSize || 100; // 100 entries default
-        this.currentSize = 0;
     }
 
-    set(key: string, value: T): void {
+    static getInstance(): Cache {
+        if (!Cache.instance) {
+            Cache.instance = new Cache();
+        }
+        return Cache.instance;
+    }
+
+    set<T>(key: string, value: T, options: CacheOptions = {}): void {
         const entry: CacheEntry<T> = {
             value,
             timestamp: Date.now(),
-            size: this.calculateSize(value)
         };
-
-        // Remove oldest entries if we exceed maxSize
-        while (this.currentSize + entry.size > this.maxSize) {
-            const oldestKey = this.findOldestEntry();
-            if (!oldestKey) break;
-            this.delete(oldestKey);
-        }
-
         this.cache.set(key, entry);
-        this.currentSize += entry.size;
     }
 
-    get<R = T>(key: string): R | null {
-        const entry = this.cache.get(key);
-        
-        if (!entry) return null;
+    get<T>(key: string, options: CacheOptions = {}): T | null {
+        const entry = this.cache.get(key) as CacheEntry<T>;
 
-        // Check if entry has expired
-        if (Date.now() - entry.timestamp > this.maxAge) {
-            this.delete(key);
+        if (!entry) {return null;}
+
+        if (options.maxAge && Date.now() - entry.timestamp > options.maxAge) {
+            this.cache.delete(key);
             return null;
         }
 
-        // Safe type assertion since R defaults to T
-        return entry.value as unknown as R;
+        return entry.value;
     }
 
-    private delete(key: string): void {
-        const entry = this.cache.get(key);
-        if (entry) {
-            this.currentSize -= entry.size;
-            this.cache.delete(key);
-        }
+    has(key: string): boolean {
+        return this.cache.has(key);
     }
 
-    private calculateSize(value: T): number {
-        return JSON.stringify(value).length;
-    }
-
-    private findOldestEntry(): string | null {
-        let oldestKey: string | null = null;
-        let oldestTime = Infinity;
-
-        for (const [key, entry] of this.cache.entries()) {
-            if (entry.timestamp < oldestTime) {
-                oldestTime = entry.timestamp;
-                oldestKey = key;
-            }
-        }
-
-        return oldestKey;
+    delete(key: string): void {
+        this.cache.delete(key);
     }
 
     clear(): void {
         this.cache.clear();
-        this.currentSize = 0;
     }
+}
+
+export const cache = Cache.getInstance();
+
+// Memoization decorator
+export function memoize(maxAge?: number) {
+    return function (
+        target: any,
+        propertyKey: string,
+        descriptor: PropertyDescriptor
+    ) {
+        const originalMethod = descriptor.value;
+        const cacheKey = `${target.constructor.name}.${propertyKey}`;
+
+        descriptor.value = function (...args: any[]) {
+            const key = `${cacheKey}:${JSON.stringify(args)}`;
+            const cached = cache.get(key, { maxAge });
+
+            if (cached !== null) {
+                return cached;
+            }
+
+            const result = originalMethod.apply(this, args);
+            cache.set(key, result, { maxAge });
+            return result;
+        };
+
+        return descriptor;
+    };
 }
 
 // Create default caches for different purposes
 export const narrativeCache = new Cache<any>({ maxSize: 50, maxAge: 30 * 60 * 1000 }); // 30 minutes
-export const userCache = new Cache<any>({ maxSize: 100, maxAge: 60 * 60 * 1000 }); // 1 hour 
+export const userCache = new Cache<any>({ maxSize: 100, maxAge: 60 * 60 * 1000 }); // 1 hour
 
 export const cacheService = {
     get: async <T>(key: string): Promise<T | null> => {
         try {
             const value = localStorage.getItem(key);
-            if (!value) return null;
+            if (!value) {return null;}
             return JSON.parse(value) as T;
         } catch (error) {
             console.error('Cache read error:', error);

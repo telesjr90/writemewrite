@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import React from 'react';
-import { ProgressBarProps } from '../types';
-import styles from './ProgressBar.module.scss';
+import { ProgressBarProps } from '@/components/panels/components/types';
+import styles from 'ProgressBar.module.scss';
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   value,

@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/cache/types/belief';
 
 interface CacheEntry<T> {
   data: T;

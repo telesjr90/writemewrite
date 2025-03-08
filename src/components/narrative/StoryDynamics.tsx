@@ -1,7 +1,7 @@
 import React from 'react';
-import { ThematicElementsBreakdown } from './ThematicElementsBreakdown';
-import type { CharacterNode } from '../../types/character';
-import type { Theme } from '../../types/narrative';
+import { ThematicElementsBreakdown } from '@/components/narrative/ThematicElementsBreakdown';
+import type { CharacterNode } from '@/components/narrative/types/character';
+import type { Theme } from '@/components/narrative/types/narrative';
 
 interface StoryDynamicsProps {
   characters: CharacterNode[];

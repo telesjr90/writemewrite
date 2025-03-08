@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useDramatica } from '../contexts/DramaticaContext';
+import { useDramatica } from '@/features/ai/hooks/contexts/DramaticaContext';
 import {
   AnalysisRequest,
   DramaticaAnalysis,
   DramaticaCharacter,
   StoryStructure,
   StoryTheme,
-} from '../types';
+} from '@/features/ai/hooks/types';
 
 type AnalysisOptions = {
   autoAnalyze?: boolean;

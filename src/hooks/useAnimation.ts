@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react';
-import { AnimationManager, AnimationConfig, AnimationMetrics } from '../animation/AnimationManager';
+import { AnimationManager, AnimationConfig, AnimationMetrics } from '@/hooks/animation/AnimationManager';
 
 export interface UseAnimationOptions extends AnimationConfig {
   elementId: string;

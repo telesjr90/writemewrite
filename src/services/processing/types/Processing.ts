@@ -1,4 +1,4 @@
-import { Entity } from './Entity';
+import { Entity } from '@/services/processing/types/Entity';
 
 export interface ProcessedChunk {
   wordCount: number;

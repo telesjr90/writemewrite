@@ -1,4 +1,4 @@
-import { CognitivePattern } from '../../types/cognitive';
+import { CognitivePattern } from '@/utils/analysis/types/cognitive';
 
 export class BiasLevelCalculator {
   calculateBiasLevel(pattern: CognitivePattern): number {

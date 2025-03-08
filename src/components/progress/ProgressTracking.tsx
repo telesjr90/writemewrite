@@ -6,8 +6,8 @@ import {
   ProgressFilter,
   ProgressSort,
   ProgressUpdate
-} from '../../services/progressTrackingService';
-import './ProgressTracking.css';
+} from '@/components/progress/services/progressTrackingService';
+import '@/components/progress/ProgressTracking.css';
 
 interface ProgressTrackingProps {
   onItemUpdate?: (item: ProgressItem) => void;

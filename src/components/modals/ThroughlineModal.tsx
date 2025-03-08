@@ -1,6 +1,6 @@
 import React from 'react';
-import { Throughline } from '../../types/throughline';
-import { ThroughlineEditor } from '../editors/ThroughlineEditor';
+import { Throughline } from '@/components/modals/types/throughline';
+import { ThroughlineEditor } from '@/components/modals/editors/ThroughlineEditor';
 
 interface ThroughlineModalProps {
   isOpen: boolean;
@@ -15,7 +15,7 @@ export const ThroughlineModal: React.FC<ThroughlineModalProps> = ({
   onClose,
   onSave,
 }) => {
-  if (!isOpen) return null;
+  if (!isOpen) {return null;}
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">

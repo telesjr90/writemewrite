@@ -1,5 +1,5 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
+import { logger } from '@/utils/logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
 
 interface ErrorContext {
     component: string;
@@ -194,7 +194,7 @@ export class ErrorHandler {
 
     private calculateErrorFrequency(component: string): number {
         const status = this.componentHealthStatus.get(component);
-        if (!status) return 0;
+        if (!status) {return 0;}
 
         const timeWindow = 60 * 1000; // 1 minute
         const relevantErrors = this.errorHistory.filter(record => 
@@ -207,7 +207,7 @@ export class ErrorHandler {
 
     private isErrorThresholdExceeded(errorType: string): boolean {
         const threshold = this.errorThresholds.get(errorType);
-        if (!threshold) return false;
+        if (!threshold) {return false;}
 
         const recentErrors = this.errorHistory.filter(record => 
             record.error.name === errorType &&
@@ -269,7 +269,7 @@ export class ErrorHandler {
         const errorsByType = new Map<string, number>();
         const errorsByComponent = new Map<string, number>();
         let recoveredErrors = 0;
-        let totalErrors = this.errorHistory.length;
+        const totalErrors = this.errorHistory.length;
 
         // Calculate error distributions
         this.errorHistory.forEach(record => {
@@ -282,7 +282,7 @@ export class ErrorHandler {
             errorsByComponent.set(record.context.component, componentCount + 1);
 
             // Count recovered errors
-            if (record.handled) recoveredErrors++;
+            if (record.handled) {recoveredErrors++;}
         });
 
         // Calculate mean time between errors

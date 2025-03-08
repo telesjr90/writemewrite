@@ -1,4 +1,4 @@
-import { Permission, Role } from '../types';
+import { Permission, Role } from '@/features/auth/services/types';
 
 export class RBACService {
   private currentRoles: Role[] = [];

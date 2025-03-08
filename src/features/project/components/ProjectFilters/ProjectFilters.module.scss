@@ -1,6 +1,7 @@
 .project-filters {
   &__container {
     padding: 1.5rem;
+    background-color: var(--mui-palette-background-paper);
   }
 
   &__header {
@@ -8,6 +9,14 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 1.5rem;
+
+    .MuiSvgIcon-root {
+      color: var(--mui-palette-text-primary);
+    }
+
+    .MuiTypography-h6 {
+      color: var(--mui-palette-text-primary);
+    }
   }
 
   &__title {
@@ -29,21 +38,65 @@
       background-color: var(--mui-palette-warning-main);
       color: var(--mui-palette-warning-contrastText);
     }
+
+    &:hover {
+      background-color: var(--mui-palette-warning-dark);
+      color: var(--mui-palette-warning-contrastText);
+    }
   }
 
   &__clear-button {
     color: var(--mui-palette-error-main);
+
+    &:hover {
+      background-color: var(--mui-palette-error-light);
+    }
   }
 
   &__search {
     width: 100%;
     margin-bottom: 1.5rem;
+
+    :global {
+      .MuiInputBase-root {
+        color: var(--mui-palette-text-primary);
+        background-color: var(--mui-palette-background-default);
+      }
+
+      .MuiInputAdornment-root {
+        .MuiSvgIcon-root {
+          color: var(--mui-palette-text-secondary);
+        }
+      }
+
+      .MuiOutlinedInput-notchedOutline {
+        border-color: var(--mui-palette-divider);
+      }
+    }
   }
 
   &__filters {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+
+    :global {
+      .MuiInputLabel-root {
+        color: var(--mui-palette-text-secondary);
+      }
+
+      .MuiSelect-select {
+        color: var(--mui-palette-text-primary);
+      }
+
+      .MuiOutlinedInput-root {
+        background-color: var(--mui-palette-background-default);
+      }
+
+      .MuiSvgIcon-root {
+        color: var(--mui-palette-text-secondary);
+      }
+    }
   }
 
   &__filter {
@@ -62,7 +115,16 @@
   }
 
   &__chip {
-    background-color: var(--mui-palette-primary-light);
-    color: var(--mui-palette-primary-main);
+    background-color: var(--mui-palette-primary-dark);
+    color: var(--mui-palette-primary-contrastText);
+
+    .MuiChip-deleteIcon {
+      color: var(--mui-palette-primary-contrastText);
+      opacity: 0.8;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { Character, NetworkData, Relationship } from '../types';
+import { Character, NetworkData, Relationship } from '@/utils/types';
 
 export const createTestCharacter = (overrides: Partial<Character> = {}): Character => ({
   id: 'test-id',

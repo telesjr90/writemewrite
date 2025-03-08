@@ -5,7 +5,7 @@ import {
     CascadingEffects,
     SystemicEffects,
     ImpactPredictions
-} from '../types/impactAssessment';
+} from '@/utils/types/impactAssessment';
 
 export class ImpactAnalyzer {
     private directAnalyzer: DirectImpactAnalyzer;

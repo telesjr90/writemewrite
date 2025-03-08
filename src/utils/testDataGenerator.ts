@@ -1,4 +1,4 @@
-import { DomainNode, ProcessNode, ProcessEdge, BeliefNode, BeliefEdge } from '../types/domain';
+import { DomainNode, ProcessNode, ProcessEdge, BeliefNode, BeliefEdge } from '@/utils/types/domain';
 
 export class TestDataGenerator {
   private static domainTypes = ['core', 'security', 'feature', 'infrastructure', 'integration'];

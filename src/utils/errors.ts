@@ -1,43 +1,57 @@
-export class CustomError extends Error {
-    constructor(message: string) {
+export class DramaticaError extends Error {
+    constructor(
+        message: string,
+        public readonly code: string,
+        public readonly context?: Record<string, unknown>
+    ) {
         super(message);
-        this.name = this.constructor.name;
-        Error.captureStackTrace(this, this.constructor);
+        this.name = 'DramaticaError';
     }
 }
 
-export class ValidationError extends CustomError {
-    constructor(message: string) {
-        super(`Validation Error: ${message}`);
+export class ValidationError extends DramaticaError {
+    constructor(message: string, context?: Record<string, unknown>) {
+        super(message, 'VALIDATION_ERROR', context);
+        this.name = 'ValidationError';
     }
 }
 
-export class SecurityError extends CustomError {
-    constructor(message: string) {
-        super(`Security Error: ${message}`);
+export class FileProcessingError extends DramaticaError {
+    constructor(message: string, context?: Record<string, unknown>) {
+        super(message, 'FILE_PROCESSING_ERROR', context);
+        this.name = 'FileProcessingError';
     }
 }
 
-export class RateLimitError extends CustomError {
-    constructor(message: string) {
-        super(`Rate Limit Error: ${message}`);
+export class AnalysisError extends DramaticaError {
+    constructor(message: string, context?: Record<string, unknown>) {
+        super(message, 'ANALYSIS_ERROR', context);
+        this.name = 'AnalysisError';
     }
 }
 
-export class APIError extends CustomError {
-    constructor(message: string, public originalError?: unknown) {
-        super(`API Error: ${message}`);
+export class WorkerError extends DramaticaError {
+    constructor(message: string, context?: Record<string, unknown>) {
+        super(message, 'WORKER_ERROR', context);
+        this.name = 'WorkerError';
     }
 }
 
-export class DialogflowError extends CustomError {
-    constructor(message: string) {
-        super(`Dialogflow Error: ${message}`);
-    }
+export function isErrorType<T extends Error>(
+    error: Error,
+    errorType: new (...args: any[]) => T
+): error is T {
+    return error instanceof errorType;
 }
 
-export class FeedbackAnalysisError extends CustomError {
-    constructor(message: string) {
-        super(`Feedback Analysis Error: ${message}`);
+export function handleError(error: Error): never {
+    if (error instanceof DramaticaError) {
+        throw error;
     }
-} 
+
+    throw new DramaticaError(
+        error.message,
+        'UNKNOWN_ERROR',
+        { originalError: error }
+    );
+}

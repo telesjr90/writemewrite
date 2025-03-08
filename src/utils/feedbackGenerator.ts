@@ -1,5 +1,5 @@
-import { CharacterAnalysis } from '../types/characters';
-import { CharacterSuggestion } from '../types/characterFeedback';
+import { CharacterAnalysis } from '@/utils/types/characters';
+import { CharacterSuggestion } from '@/utils/types/characterFeedback';
 
 export class CharacterFeedbackGenerator {
     private static readonly ARC_TEMPLATES = {

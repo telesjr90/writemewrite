@@ -70,7 +70,7 @@ export const WritingReminders: React.FC = () => {
   });
 
   const handleTimeChange = (reminderId: string, newTime: Date | null) => {
-    if (!newTime) return;
+    if (!newTime) {return;}
 
     if (reminderId === 'new') {
       setNewReminder(prev => ({ ...prev, time: newTime }));

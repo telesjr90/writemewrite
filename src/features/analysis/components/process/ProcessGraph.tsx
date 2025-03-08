@@ -1,7 +1,7 @@
 import { ProcessGraphProps } from '@/features/analysis/types/props';
 import * as d3 from 'd3';
 import { useEffect, useRef } from 'react';
-import styles from './ProcessGraph.module.css';
+import styles from '@/features/analysis/components/process/ProcessGraph.module.css';
 
 export const ProcessGraph = ({
   processes,
@@ -29,7 +29,7 @@ export const ProcessGraph = ({
   }
 
   useEffect(() => {
-    if (!svgRef.current || processes.length === 0) return;
+    if (!svgRef.current || processes.length === 0) {return;}
 
     const width = 600;
     const height = 400;

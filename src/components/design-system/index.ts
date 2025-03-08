@@ -1,46 +1,62 @@
-export { Button } from './Button';
-export type { ButtonProps } from './Button';
+/**
+ * Design System Architecture
+ *
+ * This design system follows atomic design principles to organize components
+ * in a hierarchical structure from simple to complex.
+ */
 
-export { Card } from './Card';
-export type { CardProps } from './Card';
+// Atoms: Basic building blocks (buttons, inputs, icons, etc.)
+export * from './atoms';
 
-export { TextField } from './TextField';
-export type { TextFieldProps, ValidationRule } from './TextField';
+// Molecules: Simple combinations of atoms (form fields, search bars, etc.)
+// export * from './molecules';
 
-export { Dialog } from './Dialog';
-export type { DialogProps } from './Dialog';
+// Organisms: Complex UI components (navigation bars, forms, etc.)
+// export * from './organisms';
 
-export { Tabs } from './Tabs';
-export type { TabsProps, TabItem } from './Tabs';
+// Templates: Page-level layouts and structures
+// export * from './templates';
 
-export { Menu } from './Menu';
-export type { MenuProps, MenuItem } from './Menu';
+// Theme: Design tokens and theme configuration
+export { theme } from '../../styles/theme';
+export type { Theme } from '../../styles/theme';
 
-export { Tooltip } from './Tooltip';
-export type { TooltipProps, TooltipContent } from './Tooltip';
+/**
+ * Component Organization Guidelines
+ *
+ * 1. Atoms
+ *    - Basic UI elements
+ *    - Single responsibility
+ *    - Highly reusable
+ *    - Stateless when possible
+ *    - Direct use of design tokens
+ *
+ * 2. Molecules
+ *    - Combinations of atoms
+ *    - Simple composite components
+ *    - Limited business logic
+ *    - Reusable across features
+ *
+ * 3. Organisms
+ *    - Complex components
+ *    - May contain business logic
+ *    - Feature-specific functionality
+ *    - Composed of molecules and atoms
+ *
+ * 4. Templates
+ *    - Page layouts
+ *    - Content structure
+ *    - Placeholder components
+ *    - Responsive behavior
+ *
+ * Guidelines:
+ * - Each component should have its own directory
+ * - Include README.md with documentation
+ * - Export via index.ts files
+ * - Use TypeScript for type safety
+ * - Follow accessibility guidelines
+ * - Include proper test coverage
+ */
 
-export { Modal } from './Modal';
-export type { ModalProps, ModalSize } from './Modal';
-
-export { Drawer, DrawerManager } from './Drawer';
-export type { DrawerProps, DrawerConfig } from './Drawer';
-
-export { Skeleton } from './Skeleton';
-export type { SkeletonProps, SkeletonVariant } from './Skeleton';
-
-export { Chip } from './Chip';
-export type { ChipProps, ChipStatus, ChipSize } from './Chip';
-
-export { Badge, StatusBadge, NotificationBadge, PulseBadge, RippleBadge } from './Badge';
-export type { BadgeProps, BadgeStatus, BadgeSize, BadgeVariant } from './Badge';
-
-export { Progress } from './Progress';
-export type {
-  ProgressProps,
-  ProgressVariant,
-  ProgressSize,
-  ProgressStatus,
-} from './Progress';
-
-export { createCustomTheme, lightTheme, darkTheme } from './theme';
-export type { CustomThemeOptions } from './theme'; 
+// Re-export common types
+export type { ButtonProps } from './atoms/Button';

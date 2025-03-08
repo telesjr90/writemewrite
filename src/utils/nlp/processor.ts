@@ -1,4 +1,4 @@
-import { LanguageServiceClient } from '../../mocks/language';
+import { LanguageServiceClient } from '@/utils/nlp/mocks/language';
 
 export class NLPProcessor {
   private client: LanguageServiceClient;

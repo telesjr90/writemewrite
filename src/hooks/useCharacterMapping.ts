@@ -1,6 +1,6 @@
+import { Character, Relationship } from '@/features/characters/types/character';
+import { characterService } from '@/services/core/character';
 import { useCallback, useEffect, useState } from 'react';
-import { characterService } from '../services/characterService';
-import { Character, Relationship } from '../types/character';
 
 interface CharacterMappingState {
   characters: Character[];
@@ -13,7 +13,25 @@ interface CharacterMappingState {
   } | null;
 }
 
-export function useCharacterMapping() {
+export function useCharacterMapping(): {
+  characters: Character[];
+  loading: boolean;
+  error: string | null;
+  selectedCharacterId: string | null;
+  networkData: CharacterMappingState['networkData'];
+  createCharacter: (character: Omit<Character, 'id' | 'createdAt' | 'updatedAt'>) => Promise<void>;
+  updateCharacter: (id: string, updates: Partial<Character>) => Promise<void>;
+  deleteCharacter: (id: string) => Promise<void>;
+  createRelationship: (sourceId: string, relationship: Relationship) => Promise<void>;
+  updateRelationship: (
+    sourceId: string,
+    targetId: string,
+    updates: Partial<Relationship>
+  ) => Promise<void>;
+  deleteRelationship: (sourceId: string, targetId: string) => Promise<void>;
+  selectCharacter: (id: string | null) => void;
+  refreshData: () => Promise<void>;
+} {
   const [state, setState] = useState<CharacterMappingState>({
     characters: [],
     loading: true,
@@ -122,11 +140,7 @@ export function useCharacterMapping() {
 
   // Update an existing relationship
   const updateRelationship = useCallback(
-    async (
-      sourceId: string,
-      targetId: string,
-      updates: Partial<Relationship>
-    ) => {
+    async (sourceId: string, targetId: string, updates: Partial<Relationship>) => {
       try {
         setState(prev => ({ ...prev, loading: true, error: null }));
         await characterService.updateRelationship(sourceId, targetId, updates);

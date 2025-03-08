@@ -1,5 +1,5 @@
-import { ProcessingTask, TaskStatus } from '../core/ProcessingQueue';
-import { WorkerPool } from '../core/WorkerPool';
+import { ProcessingTask, TaskStatus } from '@/services/processing/metrics/core/ProcessingQueue';
+import { WorkerPool } from '@/services/processing/metrics/core/WorkerPool';
 
 export interface ProgressStats {
   totalTasks: number;
@@ -74,11 +74,11 @@ export class ProgressTracker {
     error?: Error
   ): void {
     const taskProgress = this.taskHistory.get(taskId);
-    if (!taskProgress) return;
+    if (!taskProgress) {return;}
 
     taskProgress.task.status = status;
-    if (workerId) taskProgress.workerId = workerId;
-    if (error) taskProgress.error = error;
+    if (workerId) {taskProgress.workerId = workerId;}
+    if (error) {taskProgress.error = error;}
 
     if (status === TaskStatus.COMPLETED || status === TaskStatus.FAILED) {
       taskProgress.endTime = Date.now();
@@ -168,10 +168,10 @@ export class ProgressTracker {
   }
 
   private updateWorkerStats(taskProgress: TaskProgress): void {
-    if (!taskProgress.workerId) return;
+    if (!taskProgress.workerId) {return;}
 
     const stats = this.workerStats.get(taskProgress.workerId);
-    if (!stats) return;
+    if (!stats) {return;}
 
     const processingTime = taskProgress.endTime! - taskProgress.startTime;
 

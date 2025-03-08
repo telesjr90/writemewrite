@@ -1,6 +1,6 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 import * as tf from '@tensorflow/tfjs';
-import { BeliefEmbedding } from './types';
+import { BeliefEmbedding } from '@/utils/analysis/types';
 
 interface PredictionConfig {
   timeSteps: number;
@@ -242,7 +242,7 @@ export class PredictiveAnalysisEngine {
   }
 
   private calculateVolatility(history: BeliefNode[]): number {
-    if (history.length < 2) return 0;
+    if (history.length < 2) {return 0;}
     
     const strengths = history.map(b => b.strength);
     const changes = strengths.slice(1).map((s, i) => Math.abs(s - strengths[i]));

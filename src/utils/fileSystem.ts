@@ -99,7 +99,7 @@ export class FileSystemService {
     const metadata: FileMetadata[] = [];
 
     for (const file of files) {
-      if (file.endsWith('.meta')) continue;
+      if (file.endsWith('.meta')) {continue;}
       const stats = await fs.stat(join(this.basePath, file));
       const metaPath = join(this.basePath, `${file}.meta`);
       

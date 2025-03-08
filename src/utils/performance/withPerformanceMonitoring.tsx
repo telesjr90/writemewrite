@@ -1,6 +1,6 @@
 import React from 'react';
-import { usePerformanceMonitoring } from '../hooks/usePerformanceMonitoring';
-import { RenderAnalyzer } from './renderAnalyzer';
+import { usePerformanceMonitoring } from '@/utils/performance/hooks/usePerformanceMonitoring';
+import { RenderAnalyzer } from '@/utils/performance/renderAnalyzer';
 
 export interface WithPerformanceMonitoringProps {
     __performanceMetrics?: ReturnType<typeof usePerformanceMonitoring>;

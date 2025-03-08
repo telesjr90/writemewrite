@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { AuthContext } from '../contexts/AuthContext';
+import { AuthContext } from '@/hooks/contexts/AuthContext';
 
 export interface User {
   id: string;

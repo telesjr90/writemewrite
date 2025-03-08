@@ -2,7 +2,7 @@ import type {
     TextAnalysis, 
     AnalysisChunk, 
     DetectionResult 
-} from '../types/analysis';
+} from '@/utils/types/analysis';
 
 export const splitTextIntoChunks = (
     text: string,
@@ -81,7 +81,7 @@ export const mergeAnalysisResults = (
 export const calculateConfidence = (
     results: DetectionResult[]
 ): number => {
-    if (!results.length) return 0;
+    if (!results.length) {return 0;}
 
     const weights = results.map((result, index) => {
         // More recent mentions have higher weight
@@ -105,9 +105,9 @@ const calculateContextQuality = (context: string): number => {
     const hasProperSentence = /[A-Z].*[.!?]/.test(context);
 
     let quality = 0.5;
-    if (hasQuotes) quality += 0.2;
-    if (hasActionVerbs) quality += 0.2;
-    if (hasProperSentence) quality += 0.1;
+    if (hasQuotes) {quality += 0.2;}
+    if (hasActionVerbs) {quality += 0.2;}
+    if (hasProperSentence) {quality += 0.1;}
 
     return Math.min(1, quality);
 }; 

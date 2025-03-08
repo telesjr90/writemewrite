@@ -1,5 +1,5 @@
-import { Character, CharacterArc } from './character';
-import { TextMetricsResult } from './text-analysis';
+import { Character, CharacterArc } from '@/features/analysis/types/character';
+import { TextMetricsResult } from '@/features/analysis/types/text-analysis';
 
 export interface AnalysisRequest {
   text: string;

@@ -1,7 +1,7 @@
 import { Redis } from 'ioredis';
 import speakeasy from 'speakeasy';
 import QRCode from 'qrcode';
-import { performanceMonitor } from '../performance/monitor';
+import { performanceMonitor } from '@/utils/security/performance/monitor';
 
 export interface MFADevice {
   id: string;
@@ -84,7 +84,7 @@ export class MFAService {
     performanceMonitor.mark('mfa-verify-start');
     try {
       const secret = await this.redis.get(`mfa:${userId}`);
-      if (!secret) return false;
+      if (!secret) {return false;}
 
       return speakeasy.totp.verify({
         secret,
@@ -106,7 +106,7 @@ export class MFAService {
     performanceMonitor.mark('mfa-enable-start');
     try {
       const setupSecret = await this.redis.get(`mfa:setup:${userId}`);
-      if (!setupSecret) return false;
+      if (!setupSecret) {return false;}
 
       const isValid = speakeasy.totp.verify({
         secret: setupSecret,
@@ -164,12 +164,12 @@ export class MFAService {
     performanceMonitor.mark('backup-code-verify-start');
     try {
       const codesData = await this.redis.get(`mfa:backup:${userId}`);
-      if (!codesData) return false;
+      if (!codesData) {return false;}
 
       const codes: BackupCode[] = JSON.parse(codesData);
       const codeIndex = codes.findIndex(c => c.code === code && !c.used);
 
-      if (codeIndex === -1) return false;
+      if (codeIndex === -1) {return false;}
 
       // Mark code as used
       codes[codeIndex].used = true;

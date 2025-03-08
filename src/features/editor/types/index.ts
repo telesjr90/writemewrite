@@ -1,106 +1,80 @@
-import { editor } from 'monaco-editor';
-
-export type EditorTheme = 'vs' | 'vs-dark' | 'hc-black';
-
 export interface EditorState {
+  // Document content
   content: string;
-  selection?: editor.ISelection;
-  scrollPosition?: editor.IScrollPosition;
-  viewState?: editor.ICodeEditorViewState;
-}
+  isDirty: boolean;
+  isSaving: boolean;
+  lastSaved: string | null;
 
-export interface EditorChangeEvent {
-  content: string;
-  event: editor.IModelContentChangedEvent;
-}
+  // Editor state
+  selection: [number, number];
+  language: string;
+  path: string | null;
 
-export interface EditorInstance {
-  editor: editor.IStandaloneCodeEditor;
-  model: editor.ITextModel;
+  // Monaco instance
+  monaco: editor.IStandaloneCodeEditor | null;
+
+  // Collaboration
+  collaborators: string[];
+
+  // History
+  history: string[];
+  canUndo: boolean;
+  canRedo: boolean;
 }
 
 export interface EditorProps {
-  content: string;
+  initialContent?: string;
   onChange?: (content: string) => void;
-  onSave?: () => void;
+  onSave?: (content: string) => void;
   readOnly?: boolean;
-  language?: string;
-  theme?: EditorTheme;
-  options?: Partial<editor.IStandaloneEditorConstructionOptions>;
+  collaborationEnabled?: boolean;
 }
 
-export interface TextEditorProps {
+export interface EditorPresenterProps extends EditorProps {
   content: string;
+  selection: [number, number];
+  isLoading: boolean;
+  onContentChange: (content: string) => void;
+  onSelectionChange: (selection: [number, number]) => void;
+}
+
+export interface EditorToolbarProps {
+  selection: [number, number];
+  onFormatClick: (format: string) => void;
+  onUndoClick: () => void;
+  onRedoClick: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
+}
+
+export interface ContentAreaProps {
+  content: string;
+  selection: [number, number];
   onChange: (content: string) => void;
-  onAnalyze?: () => void;
-  wordCount?: number;
-  readingTime?: number;
-  isAnalyzing?: boolean;
+  onSelectionChange: (selection: [number, number]) => void;
+  readOnly?: boolean;
 }
 
-export interface EditorStatusBarProps {
-  wordCount: number;
-  readingTime: number;
-  isAnalyzing: boolean;
+export interface StatusBarProps {
+  isLoading: boolean;
+  isSaved: boolean;
+  lastSaved?: Date;
+  collaborators: string[];
 }
 
-export interface EditorCommand {
-  id: string;
-  keybinding: number;
-  handler: () => void;
+export interface EditorAction {
+  type: string;
+  payload?: any;
 }
 
-export interface EditorConfig {
-  theme: 'light' | 'dark';
-  fontSize: number;
-  lineNumbers: boolean;
-  wordWrap: 'on' | 'off';
-  formatOnType: boolean;
-  suggestOnTriggerCharacters: boolean;
-  minimap: {
-    enabled: boolean;
-  };
-}
-
-export interface TextAnalysis {
-  readability: {
-    score: number;
-    level: string;
-    suggestions: string[];
-  };
-  style: {
-    passiveVoice: number;
-    sentenceLengthVariation: number;
-    suggestions: string[];
-  };
-  structure: {
-    paragraphCount: number;
-    sentenceCount: number;
-    suggestions: string[];
-  };
-  emotions: {
-    dominant: string;
-    intensity: number;
-    suggestions: string[];
-  };
-}
-
-export interface AnalysisFeedback {
-  type: 'info' | 'success' | 'warning' | 'error';
-  message: string;
-  details?: string;
-}
-
-export interface EditorMetrics {
-  performance: {
-    loadTime: number;
-    renderTime: number;
-    scrollFPS: number;
-    memoryUsage: number;
-  };
-  features: {
-    charactersDetected: number;
-    chaptersIdentified: number;
-    activeDecorations: number;
-  };
+export interface EditorSelectors {
+  selectContent: (state: RootState) => string;
+  selectIsDirty: (state: RootState) => boolean;
+  selectIsSaving: (state: RootState) => boolean;
+  selectLastSaved: (state: RootState) => string | null;
+  selectLanguage: (state: RootState) => string;
+  selectPath: (state: RootState) => string | null;
+  selectCollaborators: (state: RootState) => string[];
+  selectCanUndo: (state: RootState) => boolean;
+  selectCanRedo: (state: RootState) => boolean;
 }

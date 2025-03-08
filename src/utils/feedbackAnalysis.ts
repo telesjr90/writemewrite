@@ -1,5 +1,5 @@
 import { LanguageServiceClient } from '@google-cloud/language';
-import { FeedbackAnalysisError } from './errors';
+import { FeedbackAnalysisError } from '@/utils/errors';
 
 export interface FeedbackResponse {
     sentimentScore: number;

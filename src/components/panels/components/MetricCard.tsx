@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import React from 'react';
-import { MetricCardProps } from '../types';
-import styles from './MetricCard.module.scss';
+import { MetricCardProps } from '@/components/panels/components/types';
+import styles from 'MetricCard.module.scss';
 
 export const MetricCard: React.FC<MetricCardProps> = ({
   value,

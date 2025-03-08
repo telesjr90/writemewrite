@@ -122,7 +122,7 @@ export class MemoryManager {
 
   getCacheItem<T>(key: string): T | null {
     const item = this.cache.get(key);
-    if (!item) return null;
+    if (!item) {return null;}
 
     if (item.expires < Date.now()) {
       this.cache.delete(key);

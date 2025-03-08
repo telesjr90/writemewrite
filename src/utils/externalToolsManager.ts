@@ -1,7 +1,7 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
-import { ErrorHandler } from './errorHandler';
-import { UserExperienceManager } from './userExperienceManager';
+import { logger } from '@/utils/logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
+import { ErrorHandler } from '@/utils/errorHandler';
+import { UserExperienceManager } from '@/utils/userExperienceManager';
 
 interface ExternalToolConfig {
     id: string;

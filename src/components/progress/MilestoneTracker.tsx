@@ -43,25 +43,25 @@ export const MilestoneTracker: React.FC<MilestoneTrackerProps> = ({
   }, [milestones]);
 
   const getStatusColor = useCallback((milestone: Milestone): string => {
-    if (milestone.completedDate) return '#2ecc71';
-    if (milestone.progress >= 75) return '#3498db';
-    if (milestone.progress >= 50) return '#f1c40f';
-    if (milestone.progress >= 25) return '#e67e22';
+    if (milestone.completedDate) {return '#2ecc71';}
+    if (milestone.progress >= 75) {return '#3498db';}
+    if (milestone.progress >= 50) {return '#f1c40f';}
+    if (milestone.progress >= 25) {return '#e67e22';}
     return '#e74c3c';
   }, []);
 
   const getTimeStatus = useCallback((milestone: Milestone): string => {
-    if (milestone.completedDate) return 'Completed';
+    if (milestone.completedDate) {return 'Completed';}
     const now = new Date();
     const target = new Date(milestone.targetDate);
     const daysRemaining = Math.ceil(
       (target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
     );
 
-    if (daysRemaining < 0) return 'Overdue';
-    if (daysRemaining === 0) return 'Due today';
-    if (daysRemaining === 1) return 'Due tomorrow';
-    if (daysRemaining <= 7) return `Due in ${daysRemaining} days`;
+    if (daysRemaining < 0) {return 'Overdue';}
+    if (daysRemaining === 0) {return 'Due today';}
+    if (daysRemaining === 1) {return 'Due tomorrow';}
+    if (daysRemaining <= 7) {return `Due in ${daysRemaining} days`;}
     return `Due ${target.toLocaleDateString()}`;
   }, []);
 

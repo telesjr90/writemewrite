@@ -47,7 +47,7 @@ export class RealTimeMetrics extends EventEmitter {
   }
 
   public startCollection(): void {
-    if (this.isCollecting) return;
+    if (this.isCollecting) {return;}
 
     this.isCollecting = true;
     this.intervalId = setInterval(() => {
@@ -58,7 +58,7 @@ export class RealTimeMetrics extends EventEmitter {
   }
 
   public stopCollection(): void {
-    if (!this.isCollecting) return;
+    if (!this.isCollecting) {return;}
 
     if (this.intervalId) {
       clearInterval(this.intervalId);
@@ -121,13 +121,13 @@ export class RealTimeMetrics extends EventEmitter {
   }
 
   private calculateAverageProcessingTime(snapshots: MetricsSnapshot[]): number {
-    if (snapshots.length < 2) return 0;
+    if (snapshots.length < 2) {return 0;}
     const times = snapshots.map(s => s.performance.processingTime);
     return times.reduce((a, b) => a + b, 0) / times.length;
   }
 
   private calculateThroughput(snapshots: MetricsSnapshot[]): number {
-    if (snapshots.length < 2) return 0;
+    if (snapshots.length < 2) {return 0;}
     const timeSpan =
       snapshots[snapshots.length - 1].timestamp - snapshots[0].timestamp;
     const tasksCompleted =
@@ -137,7 +137,7 @@ export class RealTimeMetrics extends EventEmitter {
   }
 
   private calculateLatency(snapshots: MetricsSnapshot[]): number {
-    if (snapshots.length < 2) return 0;
+    if (snapshots.length < 2) {return 0;}
     const latencies = snapshots.map(s => s.performance.latency);
     return latencies.reduce((a, b) => a + b, 0) / latencies.length;
   }
@@ -179,7 +179,7 @@ export class RealTimeMetrics extends EventEmitter {
 
   public setUpdateInterval(interval: number): void {
     if (interval < 100)
-      throw new Error('Update interval cannot be less than 100ms');
+      {throw new Error('Update interval cannot be less than 100ms');}
     this.updateInterval = interval;
     if (this.isCollecting) {
       this.stopCollection();
@@ -188,7 +188,7 @@ export class RealTimeMetrics extends EventEmitter {
   }
 
   public setMaxSnapshots(count: number): void {
-    if (count < 1) throw new Error('Max snapshots must be at least 1');
+    if (count < 1) {throw new Error('Max snapshots must be at least 1');}
     this.maxSnapshots = count;
     while (this.snapshots.length > this.maxSnapshots) {
       this.snapshots.shift();

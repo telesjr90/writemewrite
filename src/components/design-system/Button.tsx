@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button as MuiButton, ButtonProps as MuiButtonProps, styled } from '@mui/material';
-import { useMonitoring } from '../../providers/MonitoringProvider';
+import { useMonitoring } from '@/components/design-system/providers/MonitoringProvider';
 
 export interface ButtonProps extends Omit<MuiButtonProps, 'color'> {
   color?: 'primary' | 'secondary' | 'success' | 'error' | 'info' | 'warning';

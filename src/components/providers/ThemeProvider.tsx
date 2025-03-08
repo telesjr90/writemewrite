@@ -1,8 +1,8 @@
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider as MuiThemeProvider } from '@mui/material/styles';
 import { ReactNode } from 'react';
-import { useUI } from '../../store/hooks/useUI';
-import { getTheme } from '../../styles/theme';
+import { useUI } from '@/components/providers/store/hooks/useUI';
+import { getTheme } from '@/components/providers/styles/theme';
 
 interface ThemeProviderProps {
   children: ReactNode;

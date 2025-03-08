@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
-import { analyzeWithAI } from '../services/aiService';
-import { AISuggestion, AIAnalysisOptions } from '../types/ai';
+import { analyzeWithAI } from '@/hooks/services/aiService';
+import { AISuggestion, AIAnalysisOptions } from '@/hooks/types/ai';
 
 export const useAISuggestions = () => {
   const [suggestions, setSuggestions] = useState<AISuggestion[]>([]);

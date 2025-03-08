@@ -84,12 +84,7 @@ Preview of the first chapter...`;
 
   const handleExport = () => {
     // This would be replaced with actual export logic
-    console.log(
-      'Exporting with format:',
-      selectedFormat,
-      'and options:',
-      options
-    );
+    console.log('Exporting with format:', selectedFormat, 'and options:', options);
   };
 
   return (
@@ -114,9 +109,7 @@ Preview of the first chapter...`;
                 <span className={styles.formatIcon}>{format.icon}</span>
                 <div className={styles.formatInfo}>
                   <div className={styles.formatTitle}>{format.title}</div>
-                  <div className={styles.formatDescription}>
-                    {format.description}
-                  </div>
+                  <div className={styles.formatDescription}>{format.description}</div>
                 </div>
               </label>
             ))}
@@ -128,9 +121,7 @@ Preview of the first chapter...`;
               <label>Chapter Numbering</label>
               <select
                 value={options.chapterNumbering}
-                onChange={e =>
-                  handleOptionChange('chapterNumbering', e.target.value)
-                }
+                onChange={e => handleOptionChange('chapterNumbering', e.target.value)}
               >
                 <option value="numeric">Numeric (1, 2, 3)</option>
                 <option value="roman">Roman (I, II, III)</option>
@@ -142,9 +133,7 @@ Preview of the first chapter...`;
               <label>Line Spacing</label>
               <select
                 value={options.lineSpacing}
-                onChange={e =>
-                  handleOptionChange('lineSpacing', e.target.value)
-                }
+                onChange={e => handleOptionChange('lineSpacing', e.target.value)}
               >
                 <option value="1.0">Single</option>
                 <option value="1.5">1.5 Lines</option>
@@ -169,9 +158,7 @@ Preview of the first chapter...`;
                 <input
                   type="checkbox"
                   checked={options.includeMetadata}
-                  onChange={e =>
-                    handleOptionChange('includeMetadata', e.target.checked)
-                  }
+                  onChange={e => handleOptionChange('includeMetadata', e.target.checked)}
                 />
                 Include metadata (title, author, etc.)
               </label>
@@ -180,9 +167,7 @@ Preview of the first chapter...`;
                 <input
                   type="checkbox"
                   checked={options.includePlanning}
-                  onChange={e =>
-                    handleOptionChange('includePlanning', e.target.checked)
-                  }
+                  onChange={e => handleOptionChange('includePlanning', e.target.checked)}
                 />
                 Include planning materials
               </label>
@@ -191,9 +176,7 @@ Preview of the first chapter...`;
                 <input
                   type="checkbox"
                   checked={options.includeNotes}
-                  onChange={e =>
-                    handleOptionChange('includeNotes', e.target.checked)
-                  }
+                  onChange={e => handleOptionChange('includeNotes', e.target.checked)}
                 />
                 Include chapter notes
               </label>

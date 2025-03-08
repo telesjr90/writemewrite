@@ -8,9 +8,9 @@ import {
   Typography,
 } from '@mui/material';
 import React from 'react';
-import { NarrativeAnalysisResult, PlotPoint } from '../../types/narrative';
-import PlotChart from './components/PlotChart';
-import { transformPlotPoints } from './utils/chartUtils';
+import { NarrativeAnalysisResult, PlotPoint } from '@/features/analysis/components/narrative/types/narrative';
+import PlotChart from '@/features/analysis/components/narrative/components/PlotChart';
+import { transformPlotPoints } from '@/features/analysis/components/narrative/utils/chartUtils';
 
 /**
  * Props for the StructureAnalysis component

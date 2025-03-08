@@ -28,7 +28,7 @@ export const CountdownProgress: React.FC<CountdownProgressProps> = ({
   const [isRunning, setIsRunning] = useState(autoStart);
 
   useEffect(() => {
-    if (!isRunning) return;
+    if (!isRunning) {return;}
 
     const interval = setInterval(() => {
       setTimeLeft((prevTime) => {

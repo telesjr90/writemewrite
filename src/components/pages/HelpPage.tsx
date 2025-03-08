@@ -83,11 +83,7 @@ The interface is divided into three main sections:
   Your work is automatically saved as you write, so you never have to worry about losing progress.
 </div>
       `,
-      relatedTopics: [
-        'interface-overview',
-        'keyboard-shortcuts',
-        'editor-basics',
-      ],
+      relatedTopics: ['interface-overview', 'keyboard-shortcuts', 'editor-basics'],
     },
     'interface-overview': {
       id: 'interface-overview',
@@ -223,9 +219,7 @@ Master the keyboard shortcuts to boost your productivity.
                       const topic = topics[topicId];
                       return topic ? (
                         <li key={topic.id}>
-                          <a onClick={() => setSelectedTopic(topic.id)}>
-                            {topic.title}
-                          </a>
+                          <a onClick={() => setSelectedTopic(topic.id)}>{topic.title}</a>
                         </li>
                       ) : null;
                     })}

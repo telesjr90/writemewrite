@@ -5,8 +5,8 @@ import {
   CharacterMetric,
   VisualizationDimensions,
   VisualizationTheme
-} from '../types/visualization';
-import { Character, Relationship } from '../types/analysis';
+} from '@/utils/types/visualization';
+import { Character, Relationship } from '@/utils/types/analysis';
 
 // Network Helpers
 export function createNetworkData(
@@ -115,7 +115,7 @@ export function mergeThemes(
   base: VisualizationTheme,
   override?: Partial<VisualizationTheme>
 ): VisualizationTheme {
-  if (!override) return base;
+  if (!override) {return base;}
 
   return {
     colors: {

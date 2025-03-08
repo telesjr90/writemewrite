@@ -1,6 +1,6 @@
 import React from 'react';
-import { CharacterNode } from '../../types/character';
-import './ConflictResolutionAnalysis.css'; // Import the CSS file
+import { CharacterNode } from '@/components/narrative/types/character';
+import '@/components/narrative/ConflictResolutionAnalysis.css'; // Import the CSS file
 
 interface Conflict {
   characterId: string;

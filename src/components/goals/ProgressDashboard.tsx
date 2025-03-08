@@ -1,13 +1,13 @@
 import { Box, Container, Grid } from '@mui/material';
 import React from 'react';
-import { Achievements } from './Achievements';
-import { MetricsDisplay } from './MetricsDisplay';
-import { MetricsHistory } from './MetricsHistory';
-import { MetricsSettings } from './MetricsSettings';
-import { ProgressTracker } from './ProgressTracker';
-import { WeeklyGoals } from './WeeklyGoals';
-import { WritingReminders } from './WritingReminders';
-import { WritingSession } from './WritingSession';
+import { Achievements } from '@/components/goals/Achievements';
+import { MetricsDisplay } from '@/components/goals/MetricsDisplay';
+import { MetricsHistory } from '@/components/goals/MetricsHistory';
+import { MetricsSettings } from '@/components/goals/MetricsSettings';
+import { ProgressTracker } from '@/components/goals/ProgressTracker';
+import { WeeklyGoals } from '@/components/goals/WeeklyGoals';
+import { WritingReminders } from '@/components/goals/WritingReminders';
+import { WritingSession } from '@/components/goals/WritingSession';
 
 export const ProgressDashboard: React.FC = () => {
   return (

@@ -1,4 +1,4 @@
-import { RateLimitError } from './errors';
+import { RateLimitError } from '@/utils/errors';
 
 interface RateLimitConfig {
     maxRequests: number;

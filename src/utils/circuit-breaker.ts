@@ -1,4 +1,4 @@
-import { logger } from '../logging/config';
+import { logger } from '@/utils/logging/config';
 
 export enum CircuitState {
   CLOSED = 'CLOSED',

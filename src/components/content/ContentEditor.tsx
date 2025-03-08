@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Editor } from '../editor/Editor';
-import styles from './ContentEditor.module.scss';
-import { FileUploader } from './FileUploader';
+import { Editor } from '@/components/content/editor/Editor';
+import styles from 'ContentEditor.module.scss';
+import { FileUploader } from '@/components/content/FileUploader';
 
 interface ContentEditorProps {
   initialContent?: string;

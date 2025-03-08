@@ -1,6 +1,6 @@
-import { DramaticaAnalyticsEvent, AnalyticsMetrics } from '../analytics';
-import { DramaticaMetrics, DramaticaPerformanceMetrics } from '../monitoring';
-import { DramaticaNarrativeAnalysis } from '../narrative';
+import { DramaticaAnalyticsEvent, AnalyticsMetrics } from '@/types/integration/analytics';
+import { DramaticaMetrics, DramaticaPerformanceMetrics } from '@/types/integration/monitoring';
+import { DramaticaNarrativeAnalysis } from '@/types/integration/narrative';
 
 export interface AnalyticsMonitoringIntegration {
     trackAnalysis(analysis: DramaticaNarrativeAnalysis): void;

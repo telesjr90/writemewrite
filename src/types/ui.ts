@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
-import { Character } from './character';
-import { GoalMetrics } from './progress';
-import { TextMetrics, Theme } from './text-analysis';
+import { Character } from '@/types/character';
+import { GoalMetrics } from '@/types/progress';
+import { TextMetrics, Theme } from '@/types/text-analysis';
 
 export interface MainLayoutProps {
   leftPanelWidth?: number;

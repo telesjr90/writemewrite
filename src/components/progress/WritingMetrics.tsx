@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
-import { WritingSession } from './PredictiveAnalytics';
+import { WritingSession } from '@/components/progress/PredictiveAnalytics';
 
 interface SessionStats {
   peakHours: string[];
@@ -20,18 +20,18 @@ interface WritingMetricsProps {
 }
 
 const calculateGrade = (score: number): string => {
-  if (score >= 97) return 'A+';
-  if (score >= 93) return 'A';
-  if (score >= 90) return 'A-';
-  if (score >= 87) return 'B+';
-  if (score >= 83) return 'B';
-  if (score >= 80) return 'B-';
-  if (score >= 77) return 'C+';
-  if (score >= 73) return 'C';
-  if (score >= 70) return 'C-';
-  if (score >= 67) return 'D+';
-  if (score >= 63) return 'D';
-  if (score >= 60) return 'D-';
+  if (score >= 97) {return 'A+';}
+  if (score >= 93) {return 'A';}
+  if (score >= 90) {return 'A-';}
+  if (score >= 87) {return 'B+';}
+  if (score >= 83) {return 'B';}
+  if (score >= 80) {return 'B-';}
+  if (score >= 77) {return 'C+';}
+  if (score >= 73) {return 'C';}
+  if (score >= 70) {return 'C-';}
+  if (score >= 67) {return 'D+';}
+  if (score >= 63) {return 'D';}
+  if (score >= 60) {return 'D-';}
   return 'F';
 };
 

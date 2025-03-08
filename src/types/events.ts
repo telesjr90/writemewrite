@@ -2,7 +2,7 @@ import type {
   MouseEvent as ReactMouseEvent,
   WheelEvent as ReactWheelEvent,
 } from 'react';
-import { AnalysisStage } from './analysis';
+import { AnalysisStage } from '@/types/analysis';
 
 export type ChartWheelEvent = ReactWheelEvent<HTMLDivElement>;
 export type ChartMouseEvent = ReactMouseEvent<HTMLDivElement>;

@@ -1,6 +1,10 @@
-import { Schema as JoiSchema, ValidationError as JoiValidationError } from 'joi';
+import { Schema as JoiSchema } from 'joi';
+import type { ValidationError, ValidationErrorDetail, ValidationResult } from './validation-core';
 
-export interface JoiValidationDetail {
+// Joi-specific types
+export type Schema = JoiSchema;
+
+export interface JoiErrorDetail extends ValidationErrorDetail {
   message: string;
   path: Array<string | number>;
   type: string;
@@ -12,10 +16,12 @@ export interface JoiValidationDetail {
   };
 }
 
-export interface JoiValidationResult<T = unknown> {
+export interface JoiValidationError extends ValidationError {
+  details?: JoiErrorDetail[];
+}
+
+export interface JoiValidationResult extends ValidationResult {
   error?: JoiValidationError;
-  value: T;
-  warning?: JoiValidationError;
 }
 
 export interface JoiValidationOptions {
@@ -28,14 +34,12 @@ export interface JoiValidationOptions {
   messages?: Record<string, string>;
 }
 
-export type { JoiSchema, JoiValidationError };
-
 // Helper type for extracting inferred type from Joi schema
 export type InferType<T extends JoiSchema> = T extends JoiSchema<infer U> ? U : never;
 
 // Helper type for validation function parameters
 export interface ValidationFunction<T> {
-  (value: unknown, options?: JoiValidationOptions): JoiValidationResult<T>;
+  (value: unknown, options?: JoiValidationOptions): JoiValidationResult;
 }
 
 // Helper type for schema description
@@ -49,4 +53,4 @@ export interface SchemaDescription {
   allow?: unknown[];
   invalid?: unknown[];
   valid?: unknown[];
-} 
+}

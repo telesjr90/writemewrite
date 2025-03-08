@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
-import { MetricsAnalysis } from '../../services/processing/metrics/MetricsProcessor';
-import { MetricsSnapshot } from '../../services/processing/metrics/RealTimeMetrics';
+import { MetricsAnalysis } from '@/components/metrics/services/processing/metrics/MetricsProcessor';
+import { MetricsSnapshot } from '@/components/metrics/services/processing/metrics/RealTimeMetrics';
 
 interface RealTimeMetricsViewProps {
   currentMetrics: MetricsSnapshot;
@@ -31,7 +31,7 @@ export const RealTimeMetricsView: React.FC<RealTimeMetricsViewProps> = ({
   }, []);
 
   const formatDuration = useCallback((ms: number): string => {
-    if (ms === Infinity) return 'Unknown';
+    if (ms === Infinity) {return 'Unknown';}
     const seconds = Math.floor(ms / 1000);
     const minutes = Math.floor(seconds / 60);
     const hours = Math.floor(minutes / 60);

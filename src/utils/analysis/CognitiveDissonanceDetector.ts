@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 
 interface DissonanceResult {
   severity: number;
@@ -65,7 +65,7 @@ export class CognitiveDissonanceDetector {
         const sourceNode = beliefs.find(b => b.id === r.sourceId);
         const targetNode = beliefs.find(b => b.id === r.targetId);
         
-        if (!sourceNode || !targetNode) return null;
+        if (!sourceNode || !targetNode) {return null;}
 
         const severity = r.strength * Math.min(
           sourceNode.strength,

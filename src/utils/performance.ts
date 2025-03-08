@@ -3,147 +3,128 @@ import React from 'react';
 /**
  * Performance monitoring utility for tracking component and operation performance.
  */
+export interface PerformanceMetric {
+  name: string;
+  value: number;
+  timestamp: number;
+  metadata?: Record<string, unknown>;
+}
+
+interface PerformanceMetrics {
+  FCP: number | null;
+  LCP: number | null;
+  FID: number | null;
+  CLS: number | null;
+  TTFB: number | null;
+}
+
+interface PerformanceData {
+  metrics: PerformanceMetrics;
+  metadata: Record<string, unknown>;
+}
+
+const initialMetrics: PerformanceMetrics = {
+  FCP: null,
+  LCP: null,
+  FID: null,
+  CLS: null,
+  TTFB: null,
+};
+
 export class PerformanceMonitor {
-  private static instance: PerformanceMonitor;
-  private metrics: Map<string, PerformanceMetric>;
-  private observer: PerformanceObserver | null = null;
+  private metrics: PerformanceMetrics;
+  private observers: ((data: PerformanceData) => void)[];
 
-  private constructor() {
-    this.metrics = new Map();
-    this.setupObserver();
+  constructor() {
+    this.metrics = { ...initialMetrics };
+    this.observers = [];
+    this.setupObservers();
   }
 
-  /**
-   * Get the singleton instance of the performance monitor.
-   */
-  public static getInstance(): PerformanceMonitor {
-    if (!PerformanceMonitor.instance) {
-      PerformanceMonitor.instance = new PerformanceMonitor();
-    }
-    return PerformanceMonitor.instance;
-  }
-
-  /**
-   * Start measuring a performance metric.
-   * @param id - Unique identifier for the metric
-   * @param category - Category of the metric (e.g., 'render', 'operation')
-   */
-  public startMeasure(id: string, category: string): void {
-    performance.mark(`${id}-start`);
-    this.metrics.set(id, {
-      id,
-      category,
-      startTime: performance.now(),
-      duration: 0,
-      completed: false
+  private setupObservers(): void {
+    // First Contentful Paint
+    const fcpObserver = new PerformanceObserver(entryList => {
+      const entry = entryList.getEntries()[0];
+      this.recordMetric('FCP', entry.startTime);
     });
-  }
+    fcpObserver.observe({ entryTypes: ['paint'] });
 
-  /**
-   * End measuring a performance metric.
-   * @param id - Unique identifier for the metric
-   */
-  public endMeasure(id: string): void {
-    const metric = this.metrics.get(id);
-    if (!metric) return;
+    // Largest Contentful Paint
+    const lcpObserver = new PerformanceObserver(entryList => {
+      const entries = entryList.getEntries();
+      const lastEntry = entries[entries.length - 1];
+      this.recordMetric('LCP', lastEntry.startTime);
+    });
+    lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
 
-    performance.mark(`${id}-end`);
-    performance.measure(id, `${id}-start`, `${id}-end`);
+    // First Input Delay
+    const fidObserver = new PerformanceObserver(entryList => {
+      const entry = entryList.getEntries()[0];
+      if ('processingStart' in entry) {
+        const fid = (entry as PerformanceEventTiming).processingStart - entry.startTime;
+        this.recordMetric('FID', fid);
+      }
+    });
+    fidObserver.observe({ entryTypes: ['first-input'] });
 
-    metric.duration = performance.now() - metric.startTime;
-    metric.completed = true;
-
-    this.checkThresholds(metric);
-  }
-
-  /**
-   * Get all metrics matching a category.
-   * @param category - Category to filter by
-   */
-  public getMetricsByCategory(category: string): PerformanceMetric[] {
-    return Array.from(this.metrics.values())
-      .filter(metric => metric.category === category);
-  }
-
-  /**
-   * Clear all metrics.
-   */
-  public clearMetrics(): void {
-    this.metrics.clear();
-    performance.clearMarks();
-    performance.clearMeasures();
-  }
-
-  private setupObserver(): void {
-    if (typeof window === 'undefined') return;
-
-    this.observer = new PerformanceObserver((list) => {
-      list.getEntries().forEach(entry => {
-        if (entry.entryType === 'measure') {
-          console.debug(`Performance Measure - ${entry.name}: ${entry.duration}ms`);
+    // Cumulative Layout Shift
+    const clsObserver = new PerformanceObserver(entryList => {
+      let clsValue = 0;
+      for (const entry of entryList.getEntries()) {
+        if (!entry.hadRecentInput) {
+          clsValue += (entry as any).value;
         }
-      });
+      }
+      this.recordMetric('CLS', clsValue);
     });
+    clsObserver.observe({ entryTypes: ['layout-shift'] });
 
-    this.observer.observe({ entryTypes: ['measure'] });
+    // Time to First Byte
+    const navigationObserver = new PerformanceObserver(entryList => {
+      const navigationEntry = entryList.getEntries()[0];
+      this.recordMetric('TTFB', navigationEntry.responseStart - navigationEntry.requestStart);
+    });
+    navigationObserver.observe({ entryTypes: ['navigation'] });
   }
 
-  private checkThresholds(metric: PerformanceMetric): void {
-    const thresholds = {
-      render: 100, // 100ms for render operations
-      operation: 1000, // 1000ms for general operations
-      analysis: 2000 // 2000ms for analysis operations
+  private recordMetric(
+    name: keyof PerformanceMetrics,
+    value: number,
+    metadata: Record<string, unknown> = {}
+  ): void {
+    this.metrics[name] = value;
+    this.notifyObservers(metadata);
+  }
+
+  private notifyObservers(metadata: Record<string, unknown>): void {
+    const data: PerformanceData = {
+      metrics: { ...this.metrics },
+      metadata,
     };
-
-    const threshold = thresholds[metric.category as keyof typeof thresholds] || 1000;
-    if (metric.duration > threshold) {
-      console.warn(
-        `Performance threshold exceeded for ${metric.id} (${metric.category}): ` +
-        `${metric.duration}ms (threshold: ${threshold}ms)`
-      );
-    }
+    this.observers.forEach(observer => observer(data));
   }
 
-  /**
-   * Clean up resources.
-   */
-  public destroy(): void {
-    this.observer?.disconnect();
-    this.metrics.clear();
-  }
-}
-
-/**
- * Performance metric data structure.
- */
-interface PerformanceMetric {
-  /** Unique identifier for the metric */
-  id: string;
-  /** Category of the metric */
-  category: string;
-  /** Start time of the measurement */
-  startTime: number;
-  /** Duration of the operation in milliseconds */
-  duration: number;
-  /** Whether the measurement is complete */
-  completed: boolean;
-}
-
-/**
- * React hook for measuring component performance.
- * @param componentName - Name of the component to measure
- */
-export function usePerformanceMonitor(componentName: string) {
-  const monitor = PerformanceMonitor.getInstance();
-
-  React.useEffect(() => {
-    const id = `${componentName}-${Date.now()}`;
-    monitor.startMeasure(id, 'render');
-
+  public subscribe(callback: (data: PerformanceData) => void): () => void {
+    this.observers.push(callback);
     return () => {
-      monitor.endMeasure(id);
+      this.observers = this.observers.filter(observer => observer !== callback);
     };
-  }, [componentName]);
+  }
+}
 
-  return monitor;
+interface WithPerformanceProps {
+  onMetricsUpdate?: (data: PerformanceData) => void;
+}
+
+export function withPerformance<P extends WithPerformanceProps>(
+  WrappedComponent: React.ComponentType<P>
+): React.FC<P> {
+  const WithPerformanceComponent = (props: P): JSX.Element => {
+    return React.createElement(WrappedComponent, props);
+  };
+
+  WithPerformanceComponent.displayName = `WithPerformance(${
+    WrappedComponent.displayName || WrappedComponent.name
+  })`;
+  return WithPerformanceComponent;
 }

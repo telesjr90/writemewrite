@@ -1,5 +1,5 @@
-import { ProcessedText } from '../types/Processing';
-import { AnalysisCache, CachePriority, CacheStats } from './AnalysisCache';
+import { ProcessedText } from '@/services/processing/cache/types/Processing';
+import { AnalysisCache, CachePriority, CacheStats } from '@/services/processing/cache/AnalysisCache';
 
 export interface CacheConfig {
   maxMemoryMB: number;

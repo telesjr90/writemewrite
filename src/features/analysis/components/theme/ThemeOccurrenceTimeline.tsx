@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ThemeOccurrence } from '../../types';
+import { ThemeOccurrence } from '@/features/analysis/components/theme/types';
 
 interface ThemeOccurrenceTimelineProps {
   occurrences: ThemeOccurrence[];
@@ -44,7 +44,7 @@ const ThemeOccurrenceTimeline = ({
     payload?: any[];
     label?: string;
   }) => {
-    if (!active || !payload?.length) return null;
+    if (!active || !payload?.length) {return null;}
 
     return (
       <Box

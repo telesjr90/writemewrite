@@ -1,6 +1,6 @@
-import { SecurityError } from './errors';
+import { SecurityError } from '@/utils/errors';
 import { createHash } from 'crypto';
-import type { ValidationResult } from '../types/security';
+import type { ValidationResult } from '@/utils/types/security';
 
 export function hashData(data: string): string {
     return createHash('sha256').update(data).digest('hex');

@@ -4,7 +4,7 @@ import {
     RelationshipPattern,
     RelationshipDynamics,
     SystemicImpact
-} from '../types/domainRelationships';
+} from '@/utils/types/domainRelationships';
 
 export class DomainRelationshipAnalyzer {
     private patternDetector: RelationshipPatternDetector;

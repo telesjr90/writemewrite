@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import styles from './NewProjectModal.module.scss';
+import styles from '@/components/modals/NewProjectModal.module.scss';
 
 export interface ProjectData {
   id: string;
@@ -24,7 +24,7 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim()) return;
+    if (!title.trim()) {return;}
 
     const projectData: ProjectData = {
       id: crypto.randomUUID(),
@@ -38,7 +38,7 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({
     setDescription('');
   };
 
-  if (!isOpen) return null;
+  if (!isOpen) {return null;}
 
   return (
     <div className={styles.modalOverlay} role="dialog" aria-modal="true" aria-labelledby="modal-title">

@@ -1,5 +1,5 @@
-import { User } from '../types';
-import { AuthUtils } from '../utils/AuthUtils';
+import { User } from '@/features/auth/services/types';
+import { AuthUtils } from '@/features/auth/services/utils/AuthUtils';
 
 export class SecurityService {
   private currentUser: User | null = null;

@@ -1,5 +1,5 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
-import styles from './AnalysisErrorBoundary.module.css';
+import styles from '@/features/analysis/components/shared/AnalysisErrorBoundary.module.css';
 
 interface Props {
   children: ReactNode;

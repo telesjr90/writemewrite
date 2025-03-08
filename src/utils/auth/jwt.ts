@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import { BeliefAuthenticationError } from '../../errors/types';
+import { BeliefAuthenticationError } from '@/utils/auth/errors/types';
 
 export interface JWTConfig {
   secret: string;

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { TraitAnalysis } from '../types/analysis';
-import { traitAnalyzer } from '../services/traitAnalyzer';
+import { TraitAnalysis } from '@/hooks/types/analysis';
+import { traitAnalyzer } from '@/hooks/services/traitAnalyzer';
 
 interface TraitAnalysisState {
   analysis: TraitAnalysis | null;

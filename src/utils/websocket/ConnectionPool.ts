@@ -1,7 +1,7 @@
 import { WebSocket } from 'ws';
 import { EventEmitter } from 'events';
-import { logger } from '../../logging/logger';
-import { performanceMonitor } from '../../performance/monitor';
+import { logger } from '@/utils/websocket/logging/logger';
+import { performanceMonitor } from '@/utils/websocket/performance/monitor';
 
 interface PooledConnection {
   ws: WebSocket;
@@ -113,7 +113,7 @@ export class ConnectionPool extends EventEmitter {
 
   private async processBatchedMessages(connectionId: string): Promise<void> {
     const connection = this.connections.get(connectionId);
-    if (!connection) return;
+    if (!connection) {return;}
 
     // Process messages in batches
     if (connection.messageQueue.length > 0) {
@@ -197,7 +197,7 @@ export class ConnectionPool extends EventEmitter {
 
   private handleConnectionClose(id: string): void {
     const connection = this.connections.get(id);
-    if (!connection) return;
+    if (!connection) {return;}
 
     this.connections.delete(id);
 

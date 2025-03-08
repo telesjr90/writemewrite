@@ -1,5 +1,5 @@
-import { ValidationError, ValidationErrorOptions } from '../../types/validation/errors';
-import { ValidationDetail } from '../../types/validation/joi';
+import { ValidationError, ValidationErrorOptions } from '@/utils/validation/types/validation/errors';
+import { ValidationDetail } from '@/utils/validation/types/validation/joi';
 
 export class ValidationErrorFactory {
   static create(message: string, options: ValidationErrorOptions = {}): ValidationError {

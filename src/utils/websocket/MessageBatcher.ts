@@ -1,5 +1,5 @@
-import { logger } from '../../logging/logger';
-import { performanceMonitor } from '../../performance/monitor';
+import { logger } from '@/utils/websocket/logging/logger';
+import { performanceMonitor } from '@/utils/websocket/performance/monitor';
 
 interface BatchedMessage {
   type: string;
@@ -81,7 +81,7 @@ export class MessageBatcher {
         this.batchTimeout = null;
       }
 
-      if (this.messageQueue.length === 0) return;
+      if (this.messageQueue.length === 0) {return;}
 
       // Group similar messages
       const groupedMessages = this.groupMessages(this.messageQueue);
@@ -146,7 +146,7 @@ export class MessageBatcher {
   }
 
   private combineEdits(messages: BatchedMessage[]): BatchedMessage[] {
-    if (messages.length <= 1) return messages;
+    if (messages.length <= 1) {return messages;}
 
     const result: BatchedMessage[] = [];
     let current = messages[0];

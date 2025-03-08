@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import useCharacterStore from '../../store/characterStore';
-import { Character, Relationship } from '../../types/character';
-import { AnalysisProgress } from '../analysis/AnalysisProgress';
-import { RelationshipSuggestions } from '../analysis/RelationshipSuggestions';
-import { TraitSuggestions } from '../analysis/TraitSuggestions';
-import { RelationshipInput } from './RelationshipInput';
-import { TraitInput } from './TraitInput';
+import useCharacterStore from '@/components/forms/store/characterStore';
+import { Character, Relationship } from '@/components/forms/types/character';
+import { AnalysisProgress } from '@/components/forms/analysis/AnalysisProgress';
+import { RelationshipSuggestions } from '@/components/forms/analysis/RelationshipSuggestions';
+import { TraitSuggestions } from '@/components/forms/analysis/TraitSuggestions';
+import { RelationshipInput } from '@/components/forms/RelationshipInput';
+import { TraitInput } from '@/components/forms/TraitInput';
 
 interface CharacterFormProps {
   character?: Partial<Character>;
@@ -60,7 +60,7 @@ export const CharacterForm: React.FC<CharacterFormProps> = ({
   };
 
   const handleAnalyze = async () => {
-    if (!formData.name) return;
+    if (!formData.name) {return;}
 
     const result = await analyzeCharacter(formData.name, ''); // TODO: Add context
     if (result) {

@@ -1,6 +1,6 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
-import { ErrorHandler } from './errorHandler';
+import { logger } from '@/utils/logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
+import { ErrorHandler } from '@/utils/errorHandler';
 
 interface ErrorPattern {
     component: string;
@@ -281,7 +281,7 @@ export class PreventiveErrorHandler {
         }> = [];
 
         const thresholds = this.componentThresholds.get(component);
-        if (!thresholds) return anomalies;
+        if (!thresholds) {return anomalies;}
 
         // Check each metric against its threshold
         for (const [metric, threshold] of Object.entries(thresholds)) {

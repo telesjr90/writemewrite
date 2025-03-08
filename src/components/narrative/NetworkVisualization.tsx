@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { ForceGraph2D } from 'react-force-graph';
 import { motion, AnimatePresence } from 'framer-motion';
-import { DramaticaPattern } from '../../types/narrative';
+import { DramaticaPattern } from '@/components/narrative/types/narrative';
 import { ErrorBoundary } from 'react-error-boundary';
 import { LoaderIcon } from 'lucide-react';
 

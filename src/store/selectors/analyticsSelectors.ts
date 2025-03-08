@@ -1,6 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { RootState } from '../store';
-import { UserInteraction, FeedbackData } from '../../types/navigation';
+import { RootState } from '@/store/selectors/store';
+import { UserInteraction, FeedbackData } from '@/store/selectors/types/navigation';
 
 export const selectInteractions = (state: RootState) => state.analytics.interactions;
 export const selectFeedback = (state: RootState) => state.analytics.feedback;

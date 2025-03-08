@@ -2,7 +2,7 @@ import { Box, Card, Grid, LinearProgress, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import React from 'react';
 import { Line } from 'react-chartjs-2';
-import { GoalMetrics } from '../../types/progress';
+import { GoalMetrics } from '@/components/goals/types/progress';
 
 interface ProgressTrackerProps {
   metrics: GoalMetrics;

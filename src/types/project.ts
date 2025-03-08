@@ -1,5 +1,5 @@
-import { Character } from './character';
-import { TextMetrics, Theme } from './text-analysis';
+import { Character } from '@/types/character';
+import { TextMetrics, Theme } from '@/types/text-analysis';
 
 // Base project interfaces
 export interface ProjectMetadata {
@@ -11,6 +11,11 @@ export interface ProjectMetadata {
     includeNotes: boolean;
     includeMeta: boolean;
   };
+  wordCount: number;
+  characterCount: number;
+  lastSavedAt?: number;
+  lastEditedAt?: number;
+  version: number;
 }
 
 export interface Document {
@@ -27,17 +32,36 @@ export interface Project {
   name: string;
   description?: string;
   synopsis: string;
-  metadata: ProjectMetadata;
   createdAt: number;
   updatedAt: number;
   documents: Document[];
   wordCount: number;
   progress: number;
+  content: string;
+  settings: ProjectSettings;
+  metadata: ProjectMetadata;
+}
+
+export interface ProjectSettings {
+  autoSave: boolean;
+  autoSaveInterval: number;
+  theme: 'light' | 'dark';
+  fontSize: number;
+  lineNumbers: boolean;
+  wordWrap: boolean;
 }
 
 export type ProjectData = Omit<
   Project,
-  'id' | 'createdAt' | 'updatedAt' | 'documents' | 'wordCount' | 'progress'
+  | 'id'
+  | 'createdAt'
+  | 'updatedAt'
+  | 'documents'
+  | 'wordCount'
+  | 'progress'
+  | 'content'
+  | 'settings'
+  | 'metadata'
 >;
 
 export interface ProjectFile {
@@ -54,3 +78,20 @@ export interface AnalysisResult {
   suggestions: string[];
   timestamp: Date;
 }
+
+export interface ProjectContextState {
+  projects: Project[];
+  currentProject: Project | null;
+  isLoading: boolean;
+  error: Error | null;
+}
+
+export interface ProjectContextActions {
+  createProject: (name: string, description?: string) => Promise<Project>;
+  updateProject: (id: string, updates: Partial<Project>) => Promise<void>;
+  deleteProject: (id: string) => Promise<void>;
+  setCurrentProject: (id: string) => Promise<void>;
+  saveProject: (id: string) => Promise<void>;
+}
+
+export type ProjectContextValue = ProjectContextState & ProjectContextActions;

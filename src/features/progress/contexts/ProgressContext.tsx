@@ -1,12 +1,12 @@
 import React, { createContext, useCallback, useReducer } from 'react';
-import { ProgressTracker } from '../services/ProgressTracker';
+import { ProgressTracker } from '@/features/progress/contexts/services/ProgressTracker';
 import {
   ProgressContextType,
   ProgressFilter,
   ProgressItem,
   ProgressSort,
   ProgressState,
-} from '../types';
+} from '@/features/progress/contexts/types';
 
 const initialState: ProgressState = {
   items: [],

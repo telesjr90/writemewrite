@@ -1,7 +1,7 @@
 import { BiasPattern } from '@/features/analysis/types/domain';
 import { BiasPatternListProps } from '@/features/analysis/types/props';
 import { useEffect, useState } from 'react';
-import styles from './BiasPatternList.module.css';
+import styles from '@/features/analysis/components/patterns/BiasPatternList.module.css';
 
 export const BiasPatternList = ({
   domains,

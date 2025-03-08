@@ -1,4 +1,4 @@
-import { EmotionDetector, EmotionMap } from './SentimentAnalysis';
+import { EmotionDetector, EmotionMap } from '@/services/analysis/nlp/SentimentAnalysis';
 
 interface EmotionPattern {
   emotion: keyof EmotionMap;

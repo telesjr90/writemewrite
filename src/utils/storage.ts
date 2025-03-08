@@ -1,5 +1,5 @@
-import { ipcRenderer } from 'electron';
 import { createHash } from 'crypto';
+import { ipcRenderer } from 'electron';
 
 export interface StorageOptions {
   maxVersions?: number;
@@ -34,14 +34,14 @@ export class Storage {
         projectId,
         fileName,
         content,
-        compressed: this.compressionEnabled
+        compressed: this.compressionEnabled,
       });
 
       // Update latest version pointer
       await ipcRenderer.invoke('file:write', {
         projectId,
         fileName: 'latest.txt',
-        content: fileName
+        content: fileName,
       });
 
       // Clean up old versions
@@ -60,14 +60,14 @@ export class Storage {
       // Read latest version pointer
       const latestVersion = await ipcRenderer.invoke('file:read', {
         projectId,
-        fileName: 'latest.txt'
+        fileName: 'latest.txt',
       });
 
       // Read content
       return await ipcRenderer.invoke('file:read', {
         projectId,
         fileName: latestVersion,
-        compressed: this.compressionEnabled
+        compressed: this.compressionEnabled,
       });
     } catch (error) {
       console.error('Failed to load project:', error);
@@ -89,14 +89,12 @@ export class Storage {
     try {
       const versions = await this.listVersions(projectId);
       if (versions.length > this.maxVersions) {
-        const versionsToDelete = versions
-          .sort()
-          .slice(0, versions.length - this.maxVersions);
+        const versionsToDelete = versions.sort().slice(0, versions.length - this.maxVersions);
 
         for (const version of versionsToDelete) {
           await ipcRenderer.invoke('file:delete', {
             projectId,
-            fileName: version
+            fileName: version,
           });
         }
       }
@@ -121,16 +119,13 @@ export class Storage {
     }
   }
 
-  async restoreVersion(
-    projectId: number,
-    versionFileName: string
-  ): Promise<void> {
+  async restoreVersion(projectId: number, versionFileName: string): Promise<void> {
     try {
       // Read version content
       const content = await ipcRenderer.invoke('file:read', {
         projectId,
         fileName: versionFileName,
-        compressed: this.compressionEnabled
+        compressed: this.compressionEnabled,
       });
 
       // Save as new version
@@ -150,4 +145,4 @@ export class Storage {
       throw error;
     }
   }
-} 
+}

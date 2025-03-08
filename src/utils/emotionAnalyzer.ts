@@ -1,4 +1,4 @@
-import { NLPProcessor } from './nlp/processor';
+import { NLPProcessor } from '@/utils/nlp/processor';
 
 export class EmotionAnalyzer {
   private nlp: NLPProcessor;
@@ -79,14 +79,14 @@ export class EmotionAnalyzer {
   }
 
   private calculateDominantEmotion(emotionMatches: any[]): string {
-    if (emotionMatches.length === 0) return 'neutral';
+    if (emotionMatches.length === 0) {return 'neutral';}
     return emotionMatches.reduce((prev, current) =>
       current.matches.length > prev.matches.length ? current : prev
     ).emotion;
   }
 
   private calculateEmotionalStability(emotionMatches: any[]): number {
-    if (emotionMatches.length <= 1) return 1.0;
+    if (emotionMatches.length <= 1) {return 1.0;}
     const uniqueEmotions = new Set(emotionMatches.map(m => m.emotion)).size;
     return 1 - uniqueEmotions / emotionMatches.length;
   }

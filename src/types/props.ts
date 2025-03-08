@@ -4,8 +4,8 @@ import {
   CognitiveMetrics, 
   ThoughtProcess,
   CognitiveAnalysis
-} from './cognitive';
-import { PerformanceMetric, PerformanceSnapshot } from './performance';
+} from '@/types/cognitive';
+import { PerformanceMetric, PerformanceSnapshot } from '@/types/performance';
 
 export interface BiasPatternListProps {
   patterns: CognitivePattern[];

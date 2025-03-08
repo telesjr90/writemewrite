@@ -1,4 +1,4 @@
-import { CharacterRelationshipAnalysis } from '../types/characterRelationships';
+import { CharacterRelationshipAnalysis } from '@/utils/types/characterRelationships';
 
 export const analyzeRelationships = (analysis: CharacterRelationshipAnalysis) => {
   const feedback: string[] = [];

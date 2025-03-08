@@ -39,47 +39,47 @@ export const useFeatureDetection = (options: FeatureDetectionOptions = {}) => {
 
       // WebP Support
       const webp = await testWebP();
-      if (!webp) unsupportedFeatures.push('webp');
+      if (!webp) {unsupportedFeatures.push('webp');}
 
       // WebGL Support
       const webgl = testWebGL();
-      if (!webgl) unsupportedFeatures.push('webgl');
+      if (!webgl) {unsupportedFeatures.push('webgl');}
 
       // Web Workers
       const webWorkers = 'Worker' in window;
-      if (!webWorkers) unsupportedFeatures.push('webWorkers');
+      if (!webWorkers) {unsupportedFeatures.push('webWorkers');}
 
       // Service Worker
       const serviceWorker = 'serviceWorker' in navigator;
-      if (!serviceWorker) unsupportedFeatures.push('serviceWorker');
+      if (!serviceWorker) {unsupportedFeatures.push('serviceWorker');}
 
       // WebSocket
       const webSocket = 'WebSocket' in window;
-      if (!webSocket) unsupportedFeatures.push('webSocket');
+      if (!webSocket) {unsupportedFeatures.push('webSocket');}
 
       // LocalStorage
       const localStorage = testLocalStorage();
-      if (!localStorage) unsupportedFeatures.push('localStorage');
+      if (!localStorage) {unsupportedFeatures.push('localStorage');}
 
       // IndexedDB
       const indexedDB = 'indexedDB' in window;
-      if (!indexedDB) unsupportedFeatures.push('indexedDB');
+      if (!indexedDB) {unsupportedFeatures.push('indexedDB');}
 
       // Web Share API
       const webShare = 'share' in navigator;
-      if (!webShare) unsupportedFeatures.push('webShare');
+      if (!webShare) {unsupportedFeatures.push('webShare');}
 
       // Web Push API
       const webPush = 'PushManager' in window;
-      if (!webPush) unsupportedFeatures.push('webPush');
+      if (!webPush) {unsupportedFeatures.push('webPush');}
 
       // Touch Events
       const touchEvents = 'ontouchstart' in window;
-      if (!touchEvents) unsupportedFeatures.push('touchEvents');
+      if (!touchEvents) {unsupportedFeatures.push('touchEvents');}
 
       // Geolocation
       const geolocation = 'geolocation' in navigator;
-      if (!geolocation) unsupportedFeatures.push('geolocation');
+      if (!geolocation) {unsupportedFeatures.push('geolocation');}
 
       setFeatures({
         webp,

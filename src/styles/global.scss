@@ -1,4 +1,5 @@
-@import 'variables';
+@use 'sass:color';
+@use 'abstracts/variables' as v;
 
 // Reset
 *,
@@ -16,9 +17,9 @@ html {
 }
 
 body {
-  font-family: $font-family-base;
-  font-size: $font-size-base;
-  line-height: $line-height-base;
+  font-family: v.$font-family-base;
+  font-size: v.$font-size-base;
+  line-height: v.$line-height-base;
   color: var(--text-color);
   background-color: var(--bg-color);
   height: 100%;
@@ -28,15 +29,15 @@ body {
 // Theme variables
 :root {
   // Light theme (default)
-  --bg-color: #{$theme-light-bg};
-  --text-color: #{$theme-light-text};
-  --border-color: #{$border-color};
+  --bg-color: #{v.$theme-light-bg};
+  --text-color: #{v.$theme-light-text};
+  --border-color: #{v.$border-color};
 
   // Dark theme
   &[data-theme='dark'] {
-    --bg-color: #{$theme-dark-bg};
-    --text-color: #{$theme-dark-text};
-    --border-color: #{darken($border-color, 50%)};
+    --bg-color: #{v.$theme-dark-bg};
+    --text-color: #{v.$theme-dark-text};
+    --border-color: #{color.adjust(v.$border-color, $lightness: -50%)};
   }
 }
 
@@ -61,19 +62,19 @@ h3,
 h4,
 h5,
 h6 {
-  margin-bottom: $spacing-md;
+  margin-bottom: v.$spacing-md;
   font-weight: 500;
   line-height: 1.2;
 }
 
 // Links
 a {
-  color: $primary-color;
+  color: v.$primary-color;
   text-decoration: none;
-  transition: $transition-base;
+  transition: v.$transition-base;
 
   &:hover {
-    color: darken($primary-color, 15%);
+    color: color.adjust(v.$primary-color, $lightness: -15%);
     text-decoration: underline;
   }
 }

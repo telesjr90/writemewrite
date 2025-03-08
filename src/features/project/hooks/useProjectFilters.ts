@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Project, ProjectFilters } from '../types';
+import { Project, ProjectFilters } from '@/features/project/hooks/types';
 
 export const useProjectFilters = (
   projects: Project[],

@@ -1,4 +1,4 @@
-import { ThroughlineType } from './dramatica';
+import { ThroughlineType } from '@/types/dramatica';
 
 export type CharacterType = 
     | 'Protagonist' 

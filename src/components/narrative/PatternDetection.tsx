@@ -1,4 +1,4 @@
-import { EnhancedConflict, ConflictPattern, DramaticaPattern } from '../../types/narrative';
+import { EnhancedConflict, ConflictPattern, DramaticaPattern } from '@/components/narrative/types/narrative';
 
 interface PatternMetrics {
   frequency: number;

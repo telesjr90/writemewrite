@@ -1,9 +1,9 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
-import { ErrorHandler } from './errorHandler';
-import { UserExperienceManager } from './userExperienceManager';
-import { ExternalToolsManager } from './externalToolsManager';
-import { WritingStyleAnalyzer } from './writingStyleAnalyzer';
+import { logger } from '@/utils/logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
+import { ErrorHandler } from '@/utils/errorHandler';
+import { UserExperienceManager } from '@/utils/userExperienceManager';
+import { ExternalToolsManager } from '@/utils/externalToolsManager';
+import { WritingStyleAnalyzer } from '@/utils/writingStyleAnalyzer';
 
 interface GrammarRule {
     id: string;
@@ -318,7 +318,7 @@ export class EnhancedGrammarChecker {
     private convertContextToStyleTarget(
         context?: ContextualInfo
     ): Parameters<typeof WritingStyleAnalyzer.prototype.analyzeDocument>[2] {
-        if (!context) return undefined;
+        if (!context) {return undefined;}
 
         return {
             formality: context.formality === 'formal' ? 0.9 :

@@ -29,8 +29,8 @@ export const getMetricLevel = (
   thresholds: MetricThresholds
 ): 'low' | 'medium' | 'high' => {
   const { low, medium, high } = thresholds;
-  if (value < low) return 'low';
-  if (value < medium) return 'medium';
+  if (value < low) {return 'low';}
+  if (value < medium) {return 'medium';}
   return 'high';
 };
 

@@ -8,7 +8,7 @@ export function useResizeObserver(
 
     useEffect(() => {
         const element = elementRef.current;
-        if (!element) return;
+        if (!element) {return;}
 
         observer.current = new ResizeObserver((entries) => {
             if (entries[0]) {

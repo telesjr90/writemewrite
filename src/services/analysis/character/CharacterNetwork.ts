@@ -1,4 +1,4 @@
-import { TextContext } from '../core/TextContext';
+import { TextContext } from '@/services/analysis/character/core/TextContext';
 
 export interface Character {
   id: string;
@@ -161,7 +161,7 @@ export class LiteraryCharacterAnalyzer implements CharacterNetworkAnalyzer {
       relationships.set(char1.id, charRelations);
 
       for (const char2 of characters) {
-        if (char1.id === char2.id) continue;
+        if (char1.id === char2.id) {continue;}
         const relationship = this.relationshipDetector.analyzeRelationship(
           char1,
           char2
@@ -389,7 +389,7 @@ class RelationshipDetector {
   }
 
   private calculateStrength(interactions: Interaction[]): number {
-    if (interactions.length === 0) return 0;
+    if (interactions.length === 0) {return 0;}
     return (
       interactions.reduce((sum, i) => sum + i.intensity, 0) /
       interactions.length
@@ -397,7 +397,7 @@ class RelationshipDetector {
   }
 
   private calculateSentiment(interactions: Interaction[]): number {
-    if (interactions.length === 0) return 0;
+    if (interactions.length === 0) {return 0;}
     return (
       interactions.reduce((sum, i) => sum + i.sentiment, 0) /
       interactions.length
@@ -430,7 +430,7 @@ class RelationshipDetector {
   }
 
   private calculateDynamicScore(timeline: TimelinePoint[]): number {
-    if (timeline.length < 2) return 0;
+    if (timeline.length < 2) {return 0;}
     let changes = 0;
     for (let i = 1; i < timeline.length; i++) {
       if (timeline[i].type !== timeline[i - 1].type) {
@@ -519,7 +519,7 @@ class CharacterArcTracker {
     stages: ArcStage[],
     currentStage: number
   ): number {
-    if (stages.length === 0) return 0;
+    if (stages.length === 0) {return 0;}
     return currentStage / stages.length;
   }
 
@@ -538,18 +538,18 @@ class CharacterArcTracker {
     const sentiment = interaction.sentiment;
     const intensity = interaction.intensity;
 
-    if (sentiment > 0.7) return 'confident';
-    if (sentiment > 0.3) return 'hopeful';
-    if (sentiment > 0) return 'neutral';
-    if (sentiment > -0.3) return 'uncertain';
-    if (sentiment > -0.7) return 'nervous';
+    if (sentiment > 0.7) {return 'confident';}
+    if (sentiment > 0.3) {return 'hopeful';}
+    if (sentiment > 0) {return 'neutral';}
+    if (sentiment > -0.3) {return 'uncertain';}
+    if (sentiment > -0.7) {return 'nervous';}
     return 'fearful';
   }
 
   private determineCompletionStatus(progression: number): ArcStatus {
-    if (progression === 0) return ArcStatus.NOT_STARTED;
-    if (progression === 1) return ArcStatus.COMPLETED;
-    if (progression > 0.8) return ArcStatus.IN_PROGRESS;
+    if (progression === 0) {return ArcStatus.NOT_STARTED;}
+    if (progression === 1) {return ArcStatus.COMPLETED;}
+    if (progression > 0.8) {return ArcStatus.IN_PROGRESS;}
     return ArcStatus.STALLED;
   }
 
@@ -718,11 +718,11 @@ class InteractionAnalyzer {
     let sentiment = 0;
 
     positiveWords.forEach(word => {
-      if (lowerSentence.includes(word)) sentiment += 0.2;
+      if (lowerSentence.includes(word)) {sentiment += 0.2;}
     });
 
     negativeWords.forEach(word => {
-      if (lowerSentence.includes(word)) sentiment -= 0.2;
+      if (lowerSentence.includes(word)) {sentiment -= 0.2;}
     });
 
     return Math.max(-1, Math.min(1, sentiment));
@@ -754,15 +754,15 @@ class InteractionAnalyzer {
     let intensity = type === InteractionType.DIALOGUE ? 0.5 : 0.3;
 
     intensifiers.forEach(word => {
-      if (lowerSentence.includes(word)) intensity += 0.1;
+      if (lowerSentence.includes(word)) {intensity += 0.1;}
     });
 
     emotionalWords.forEach(word => {
-      if (lowerSentence.includes(word)) intensity += 0.2;
+      if (lowerSentence.includes(word)) {intensity += 0.2;}
     });
 
-    if (sentence.includes('!')) intensity += 0.2;
-    if (sentence.includes('?')) intensity += 0.1;
+    if (sentence.includes('!')) {intensity += 0.2;}
+    if (sentence.includes('?')) {intensity += 0.1;}
 
     return Math.min(1, intensity);
   }
@@ -796,7 +796,7 @@ class NetworkBuilder {
     characterCount: number,
     relationships: Map<string, Map<string, Relationship>>
   ): number {
-    if (characterCount <= 1) return 0;
+    if (characterCount <= 1) {return 0;}
 
     const maxPossibleRelationships =
       (characterCount * (characterCount - 1)) / 2;
@@ -866,7 +866,7 @@ class NetworkBuilder {
 
     while (queue.length > 0) {
       const currentId = queue.shift()!;
-      if (visited.has(currentId)) continue;
+      if (visited.has(currentId)) {continue;}
 
       visited.add(currentId);
       community.add(currentId);

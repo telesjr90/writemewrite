@@ -1,5 +1,5 @@
 import * as React from 'react';
-import '../styles/error.css';
+import '@/components/styles/error.css';
 
 interface ErrorToastProps {
   message: string;

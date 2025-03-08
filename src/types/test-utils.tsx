@@ -1,7 +1,7 @@
 import { ReactElement } from 'react';
 import { render, RenderOptions } from '@testing-library/react';
-import { CharacterProvider } from '../contexts/CharacterContext';
-import { PlotProvider } from '../contexts/PlotContext';
+import { CharacterProvider } from '@/types/contexts/CharacterContext';
+import { PlotProvider } from '@/types/contexts/PlotContext';
 import '@testing-library/jest-dom';
 
 interface TestWrapperProps {

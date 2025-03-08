@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useAnalytics } from './useAnalytics';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 interface AchievementOptions {
   achievements: Achievement[];
@@ -158,21 +158,21 @@ export function useAchievements({
   // Update achievement progress
   const updateProgress = useCallback(
     (achievementId: string, requirementType: string, value: number | string) => {
-      if (!enabled) return;
+      if (!enabled) {return;}
 
       setState((prev) => {
         const achievement = achievements.find((a) => a.id === achievementId);
-        if (!achievement) return prev;
+        if (!achievement) {return prev;}
 
         const progressIndex = prev.progress.findIndex((p) => p.id === achievementId);
-        if (progressIndex === -1) return prev;
+        if (progressIndex === -1) {return prev;}
 
         const currentProgress = { ...prev.progress[progressIndex] };
         const requirementIndex = currentProgress.requirements.findIndex(
           (r) => r.type === requirementType
         );
 
-        if (requirementIndex === -1) return prev;
+        if (requirementIndex === -1) {return prev;}
 
         const requirement = currentProgress.requirements[requirementIndex];
         const newCurrent =
@@ -308,11 +308,11 @@ export function useAchievements({
       unlocked?: boolean;
     }) => {
       return achievements.filter((achievement) => {
-        if (filter?.category && achievement.category !== filter.category) return false;
-        if (filter?.rarity && achievement.rarity !== filter.rarity) return false;
-        if (filter?.hidden !== undefined && achievement.hidden !== filter.hidden) return false;
+        if (filter?.category && achievement.category !== filter.category) {return false;}
+        if (filter?.rarity && achievement.rarity !== filter.rarity) {return false;}
+        if (filter?.hidden !== undefined && achievement.hidden !== filter.hidden) {return false;}
         if (filter?.unlocked !== undefined && isUnlocked(achievement.id) !== filter.unlocked)
-          return false;
+          {return false;}
         return true;
       });
     },

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import type { Character, Relationship } from '../../types/character';
-import type { Theme } from '../../types/dramatica';
+import type { Character, Relationship } from '@/store/hooks/types/character';
+import type { Theme } from '@/store/hooks/types/dramatica';
 import {
   addCharacter,
   addProject,
@@ -18,8 +18,8 @@ import {
   updateProject,
   updateRelationship,
   updateTheme,
-} from '../slices/projectSlice';
-import { useAppDispatch, useAppSelector } from '../store';
+} from '@/store/hooks/slices/projectSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks/store';
 
 export const useProject = () => {
   const dispatch = useAppDispatch();

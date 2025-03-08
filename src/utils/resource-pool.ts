@@ -1,5 +1,5 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
+import { logger } from '@/utils/logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
 
 export interface ResourcePoolOptions<T> {
   minSize: number;

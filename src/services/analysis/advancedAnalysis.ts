@@ -1,4 +1,4 @@
-import { Character } from './contentAnalysis';
+import { Character } from '@/services/analysis/contentAnalysis';
 
 export interface EmotionalPoint {
   index: number;  // paragraph index
@@ -171,12 +171,12 @@ function analyzeSentiment(text: string): number {
 
   positiveWords.forEach(word => {
     const matches = textLower.match(new RegExp(word, 'g'));
-    if (matches) sentiment += matches.length;
+    if (matches) {sentiment += matches.length;}
   });
 
   negativeWords.forEach(word => {
     const matches = textLower.match(new RegExp(word, 'g'));
-    if (matches) sentiment -= matches.length;
+    if (matches) {sentiment -= matches.length;}
   });
 
   // Normalize to -1 to 1 range
@@ -192,7 +192,7 @@ function calculateThemeStrength(text: string, theme: string): number {
 
   themeWords.forEach(word => {
     const wordMatches = textLower.match(new RegExp(word, 'g'));
-    if (wordMatches) matches += wordMatches.length;
+    if (wordMatches) {matches += wordMatches.length;}
   });
 
   return matches / text.split(/\s+/).length;
@@ -214,7 +214,7 @@ function getThemeRelatedWords(theme: string): string[] {
 function determineThemeArc(
   progression: Array<{ strength: number }>
 ): 'rising' | 'falling' | 'fluctuating' | 'steady' {
-  if (progression.length < 2) return 'steady';
+  if (progression.length < 2) {return 'steady';}
 
   const changes = progression.slice(1).map((point, i) =>
     point.strength - progression[i].strength
@@ -224,8 +224,8 @@ function determineThemeArc(
   const falling = changes.filter(c => c < 0).length;
   const total = changes.length;
 
-  if (rising / total > 0.6) return 'rising';
-  if (falling / total > 0.6) return 'falling';
-  if (Math.abs(rising - falling) / total < 0.2) return 'fluctuating';
+  if (rising / total > 0.6) {return 'rising';}
+  if (falling / total > 0.6) {return 'falling';}
+  if (Math.abs(rising - falling) / total < 0.2) {return 'fluctuating';}
   return 'steady';
 }

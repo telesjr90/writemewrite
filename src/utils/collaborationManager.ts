@@ -1,7 +1,7 @@
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
-import { UserExperienceManager } from './userExperienceManager';
-import { ErrorHandler } from './errorHandler';
+import { logger } from '@/utils/logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
+import { UserExperienceManager } from '@/utils/userExperienceManager';
+import { ErrorHandler } from '@/utils/errorHandler';
 
 interface Collaborator {
     userId: string;
@@ -169,7 +169,7 @@ export class CollaborationManager {
 
         try {
             const session = this.activeSessions.get(documentId);
-            if (!session) throw new Error('Session not found');
+            if (!session) {throw new Error('Session not found');}
 
             const commentId = `comment_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
             const newComment: Comment = {
@@ -236,7 +236,7 @@ export class CollaborationManager {
 
         try {
             const session = this.activeSessions.get(documentId);
-            if (!session) throw new Error('Session not found');
+            if (!session) {throw new Error('Session not found');}
 
             // Check for lock
             const lock = this.documentLocks.get(documentId);
@@ -346,10 +346,10 @@ export class CollaborationManager {
 
         try {
             const session = this.activeSessions.get(documentId);
-            if (!session) throw new Error('Session not found');
+            if (!session) {throw new Error('Session not found');}
 
             const comment = session.comments.get(commentId);
-            if (!comment) throw new Error('Comment not found');
+            if (!comment) {throw new Error('Comment not found');}
 
             comment.status = resolution;
             session.lastModified = Date.now();
@@ -399,10 +399,10 @@ export class CollaborationManager {
         status: Collaborator['status']
     ): void {
         const session = this.activeSessions.get(documentId);
-        if (!session) return;
+        if (!session) {return;}
 
         const collaborator = session.activeCollaborators.get(userId);
-        if (!collaborator) return;
+        if (!collaborator) {return;}
 
         collaborator.status = status;
         collaborator.lastActive = Date.now();
@@ -427,7 +427,7 @@ export class CollaborationManager {
         duration: number = 30000 // 30 seconds default
     ): void {
         const session = this.activeSessions.get(documentId);
-        if (!session) throw new Error('Session not found');
+        if (!session) {throw new Error('Session not found');}
 
         this.documentLocks.set(documentId, {
             userId,
@@ -473,21 +473,21 @@ export class CollaborationManager {
 
     getCollaborators(documentId: string): Collaborator[] {
         const session = this.activeSessions.get(documentId);
-        if (!session) return [];
+        if (!session) {return [];}
 
         return Array.from(session.activeCollaborators.values());
     }
 
     getComments(documentId: string): Comment[] {
         const session = this.activeSessions.get(documentId);
-        if (!session) return [];
+        if (!session) {return [];}
 
         return Array.from(session.comments.values());
     }
 
     getVersionHistory(documentId: string): DocumentVersion[] {
         const session = this.activeSessions.get(documentId);
-        if (!session) return [];
+        if (!session) {return [];}
 
         return [...session.versionHistory];
     }
@@ -498,7 +498,7 @@ export class CollaborationManager {
 
         try {
             const session = this.activeSessions.get(documentId);
-            if (!session) return;
+            if (!session) {return;}
 
             // Flush any pending changes
             this.flushChangeBuffer(documentId);

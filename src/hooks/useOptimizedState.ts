@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { performanceMonitor } from '../performance/monitor';
-import { logger } from '../logging/config';
+import { performanceMonitor } from '@/hooks/performance/monitor';
+import { logger } from '@/hooks/logging/config';
 
 interface BatchUpdate<T> {
   type: 'update';
@@ -44,12 +44,12 @@ export function useOptimizedState<T>(
     const startTime = performance.now();
     const updates = batchedUpdates.current;
 
-    if (updates.length === 0) return;
+    if (updates.length === 0) {return;}
 
     // Sort updates by priority and timestamp
     updates.sort((a: BatchUpdate<T>, b: BatchUpdate<T>) => {
-      if (a.priority === 'high' && b.priority !== 'high') return -1;
-      if (a.priority !== 'high' && b.priority === 'high') return 1;
+      if (a.priority === 'high' && b.priority !== 'high') {return -1;}
+      if (a.priority !== 'high' && b.priority === 'high') {return 1;}
       return a.timestamp - b.timestamp;
     });
 
@@ -139,7 +139,7 @@ export function useOptimizedState<T>(
 
   // Clean up memoized values periodically
   useEffect(() => {
-    if (!memoize) return;
+    if (!memoize) {return;}
 
     const cleanupInterval = setInterval(() => {
       if (memoizedValues.current.size > 1000) {

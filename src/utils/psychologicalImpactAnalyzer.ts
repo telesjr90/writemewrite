@@ -5,7 +5,7 @@ import {
     BehavioralImpactMetrics,
     SocialImpactMetrics,
     AudienceImpactMetrics
-} from '../types/psychologicalImpact';
+} from '@/utils/types/psychologicalImpact';
 
 export class PsychologicalImpactAnalyzer {
     private emotionTracker: EmotionTracker;

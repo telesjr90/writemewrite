@@ -1,4 +1,4 @@
-import { Phase, Task, Progress, TaskStatus } from '../types/progress';
+import { Phase, Task, Progress, TaskStatus } from '@/utils/types/progress';
 
 export class ProgressTracker {
   private phases: Map<string, Phase> = new Map();

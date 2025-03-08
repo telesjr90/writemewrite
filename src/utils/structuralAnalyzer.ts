@@ -4,7 +4,7 @@ import {
     BeatAnalysis,
     ArcAnalysis,
     TensionAnalysis
-} from '../types/structuralAnalysis';
+} from '@/utils/types/structuralAnalysis';
 
 export class StructuralAnalyzer {
     private patternAnalyzer: StructuralPatternAnalyzer;

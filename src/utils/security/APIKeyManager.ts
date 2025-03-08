@@ -1,7 +1,7 @@
 import { Redis } from 'ioredis';
 import { v4 as uuidv4 } from 'uuid';
 import { z } from 'zod';
-import { performanceMonitor } from '../performance/monitor';
+import { performanceMonitor } from '@/utils/security/performance/monitor';
 
 // Types
 export interface APIKey {

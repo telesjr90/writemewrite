@@ -1,7 +1,7 @@
 import { useMetricsCalculation } from '@/features/analysis/hooks/useMetricsCalculation';
 import { MetricsDisplayProps } from '@/features/analysis/types/props';
-import { AnalysisErrorBoundary } from '../shared/AnalysisErrorBoundary';
-import styles from './MetricsDisplay.module.css';
+import { AnalysisErrorBoundary } from '@/features/analysis/components/metrics/shared/AnalysisErrorBoundary';
+import styles from '@/features/analysis/components/metrics/MetricsDisplay.module.css';
 
 const MetricsContent = ({
   domains,

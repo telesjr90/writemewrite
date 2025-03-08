@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ThemeContext, Theme, defaultTheme } from '../../styles/theme';
+import { ThemeContext, Theme, defaultTheme } from '@/components/theme/styles/theme';
 
 interface ThemeProviderProps {
   children: React.ReactNode;

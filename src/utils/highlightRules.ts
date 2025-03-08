@@ -1,4 +1,4 @@
-import { HighlightRule } from '../types/highlightRules';
+import { HighlightRule } from '@/utils/types/highlightRules';
 
 const passiveVoiceRules: HighlightRule[] = [
   {

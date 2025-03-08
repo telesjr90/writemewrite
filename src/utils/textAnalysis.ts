@@ -1,5 +1,5 @@
-import { HighlightInfo, Suggestion, WritingMetrics } from '../types/writing';
-import { HighlightRule } from '../types/highlightRules';
+import { HighlightInfo, Suggestion, WritingMetrics } from '@/utils/types/writing';
+import { HighlightRule } from '@/utils/types/highlightRules';
 
 export const calculateReadabilityMetrics = (text: string): WritingMetrics => {
   if (!text.trim()) {
@@ -89,7 +89,7 @@ export const analyzeText = (
     const matches = Array.from(text.matchAll(rule.pattern));
     
     matches.forEach((match, index) => {
-      if (match.index === undefined) return;
+      if (match.index === undefined) {return;}
 
       const start = match.index;
       const end = start + match[0].length;

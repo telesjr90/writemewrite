@@ -75,7 +75,7 @@ export function usePerformanceMonitor({
 
   // First Contentful Paint
   useEffect(() => {
-    if (Math.random() > sampleRate) return;
+    if (Math.random() > sampleRate) {return;}
 
     const paintObserver = new PerformanceObserver((entries) => {
       entries.getEntries().forEach((entry) => {
@@ -93,7 +93,7 @@ export function usePerformanceMonitor({
 
   // Largest Contentful Paint
   useEffect(() => {
-    if (Math.random() > sampleRate) return;
+    if (Math.random() > sampleRate) {return;}
 
     const lcpObserver = new PerformanceObserver((entries) => {
       const lastEntry = entries.getEntries().pop();
@@ -110,7 +110,7 @@ export function usePerformanceMonitor({
 
   // First Input Delay
   useEffect(() => {
-    if (Math.random() > sampleRate) return;
+    if (Math.random() > sampleRate) {return;}
 
     const fidObserver = new PerformanceObserver((entries) => {
       entries.getEntries().forEach((entry) => {
@@ -128,7 +128,7 @@ export function usePerformanceMonitor({
 
   // Cumulative Layout Shift
   useEffect(() => {
-    if (Math.random() > sampleRate) return;
+    if (Math.random() > sampleRate) {return;}
 
     let cumulativeLayoutShift = 0;
 
@@ -149,7 +149,7 @@ export function usePerformanceMonitor({
 
   // Time to First Byte
   useEffect(() => {
-    if (Math.random() > sampleRate) return;
+    if (Math.random() > sampleRate) {return;}
 
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
     if (navigation) {
@@ -168,7 +168,7 @@ export function usePerformanceMonitor({
 
   // Resource Timing
   useEffect(() => {
-    if (!enableResourceTiming || Math.random() > sampleRate) return;
+    if (!enableResourceTiming || Math.random() > sampleRate) {return;}
 
     const resourceObserver = new PerformanceObserver((entries) => {
       const resources = entries.getEntries().map((entry) => ({
@@ -189,7 +189,7 @@ export function usePerformanceMonitor({
 
   // Memory Usage
   useEffect(() => {
-    if (!enableMemoryMonitoring || Math.random() > sampleRate) return;
+    if (!enableMemoryMonitoring || Math.random() > sampleRate) {return;}
 
     const measureMemory = () => {
       const memory = (performance as any).memory;

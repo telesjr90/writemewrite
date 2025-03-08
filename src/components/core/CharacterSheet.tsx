@@ -1,9 +1,9 @@
 import React from 'react';
-import { Character } from '../../types/characters';
-import { MetricCard } from '../common/MetricCard';
-import { Tab } from '../common/Tab';
-import { TabPanel } from '../common/TabPanel';
-import styles from './CharacterSheet.module.scss';
+import { Character } from '@/components/core/types/characters';
+import { MetricCard } from '@/components/core/common/MetricCard';
+import { Tab } from '@/components/core/common/Tab';
+import { TabPanel } from '@/components/core/common/TabPanel';
+import styles from 'CharacterSheet.module.scss';
 
 export interface CharacterSheetProps {
   character: Character;

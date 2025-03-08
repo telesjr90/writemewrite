@@ -1,5 +1,5 @@
 import Joi from 'joi';
-import { JoiSchema, JoiValidationOptions } from '../../types/validation/joiTypes';
+import { JoiSchema, JoiValidationOptions } from '@/utils/validation/types/validation/joiTypes';
 
 export class SchemaBuilder<T = any> {
   private schema: JoiSchema;

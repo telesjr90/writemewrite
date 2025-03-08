@@ -1,5 +1,5 @@
 import React from 'react';
-import { ErrorInfo } from '../../types';
+import { ErrorInfo } from '@/components/error/types';
 
 interface ErrorDisplayProps {
   error: Error | AnalysisError;

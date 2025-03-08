@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNarrativeAnalysis } from '../providers/NarrativeAnalysisProvider';
-import { NarrativeElement, NarrativeAnalysis } from '../features/narrativeAnalysisSlice';
+import { useNarrativeAnalysis } from '@/hooks/providers/NarrativeAnalysisProvider';
+import { NarrativeElement, NarrativeAnalysis } from '@/hooks/features/narrativeAnalysisSlice';
 
 interface UseNarrativeAnalysisOptions {
   onAnalysisComplete?: (result: NarrativeAnalysis) => void;
@@ -136,7 +136,7 @@ export const useNarrativeAnalysis = ({
 
   // Auto-refresh active analyses
   useEffect(() => {
-    if (!autoRefreshInterval) return;
+    if (!autoRefreshInterval) {return;}
 
     const interval = setInterval(() => {
       const activeAnalyses = getActiveAnalyses();

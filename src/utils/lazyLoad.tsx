@@ -1,6 +1,6 @@
 import { lazy, Suspense, ComponentType } from 'react';
-import { performanceMonitor } from '../performance/monitor';
-import { logger } from '../logging/config';
+import { performanceMonitor } from '@/utils/performance/monitor';
+import { logger } from '@/utils/logging/config';
 
 const DefaultLoading = () => (
   <div className="flex items-center justify-center p-4">

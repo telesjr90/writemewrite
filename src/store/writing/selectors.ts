@@ -1,4 +1,4 @@
-import { WritingState } from '../../types/writing';
+import { WritingState } from '@/store/writing/types/writing';
 
 export const selectMode = (state: { writing: WritingState }) => state.writing.mode;
 

@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/performance/types/belief';
 
 interface OptimizationConfig {
   targetFPS: number;

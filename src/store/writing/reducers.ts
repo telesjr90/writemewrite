@@ -1,4 +1,4 @@
-import { WritingState, WritingAction } from '../../types/writing';
+import { WritingState, WritingAction } from '@/store/writing/types/writing';
 
 const initialState: WritingState = {
   mode: 'write',
@@ -88,7 +88,7 @@ export const writingReducer = (
 
     case 'APPLY_SUGGESTION': {
       const suggestion = state.analysis.suggestions.find(s => s.id === action.payload);
-      if (!suggestion) return state;
+      if (!suggestion) {return state;}
 
       const currentContent = state.document.current;
       const { start, end } = suggestion.position;

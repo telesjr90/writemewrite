@@ -1,4 +1,4 @@
-import { WritingStats, WritingMetrics } from '../types/writing';
+import { WritingStats, WritingMetrics } from '@/utils/types/writing';
 
 export const calculateWritingStats = (
   text: string,
@@ -17,9 +17,9 @@ export const calculateWritingStats = (
 
   sentences.forEach(sentence => {
     const wordCount = sentence.split(/\s+/).length;
-    if (wordCount <= 10) complexityCounts.simple++;
-    else if (wordCount <= 20) complexityCounts.moderate++;
-    else complexityCounts.complex++;
+    if (wordCount <= 10) {complexityCounts.simple++;}
+    else if (wordCount <= 20) {complexityCounts.moderate++;}
+    else {complexityCounts.complex++;}
   });
 
   // Calculate word usage statistics
@@ -105,7 +105,7 @@ const calculateEngagement = (text: string, metrics: WritingMetrics): number => {
 const calculateFlow = (sentences: string[], metrics: WritingMetrics): number => {
   // Calculate transition smoothness
   const transitionScore = sentences.reduce((score, sentence, index) => {
-    if (index === 0) return score;
+    if (index === 0) {return score;}
     const prevWords = new Set(sentences[index - 1].toLowerCase().split(/\s+/));
     const currentWords = new Set(sentence.toLowerCase().split(/\s+/));
     const commonWords = new Set(
@@ -117,7 +117,7 @@ const calculateFlow = (sentences: string[], metrics: WritingMetrics): number => 
   // Calculate rhythm score based on sentence length patterns
   const lengthPattern = sentences.map(s => s.split(/\s+/).length);
   const rhythmScore = lengthPattern.reduce((score, len, index) => {
-    if (index === 0) return score;
+    if (index === 0) {return score;}
     const diff = Math.abs(len - lengthPattern[index - 1]);
     return score + (diff < 5 ? 1 : diff < 10 ? 0.5 : 0);
   }, 0) / (sentences.length - 1);

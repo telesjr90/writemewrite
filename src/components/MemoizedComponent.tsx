@@ -1,6 +1,6 @@
 import React, { memo, useCallback, useRef } from 'react';
-import { performanceMonitor } from '../performance/monitor';
-import { logger } from '../logging/config';
+import { performanceMonitor } from '@/components/performance/monitor';
+import { logger } from '@/components/logging/config';
 import isEqual from 'lodash/isEqual';
 
 interface MemoOptions {

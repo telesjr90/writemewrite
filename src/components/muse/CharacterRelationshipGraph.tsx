@@ -8,7 +8,7 @@ import {
   InteractionState,
   RelationType,
   VisualizationOptions,
-} from '../../types/characterRelationships';
+} from '@/components/muse/types/characterRelationships';
 
 interface CharacterRelationshipGraphProps {
   analysis: CharacterRelationshipAnalysis;
@@ -160,7 +160,7 @@ export const CharacterRelationshipGraph: React.FC<
 
   // Initialize network
   useEffect(() => {
-    if (!graphRef.current) return;
+    if (!graphRef.current) {return;}
 
     const { nodes, edges } = getNetworkData();
     const options = getNetworkOptions();
@@ -211,7 +211,7 @@ export const CharacterRelationshipGraph: React.FC<
 
   // Update network on theme/options change
   useEffect(() => {
-    if (!networkRef.current) return;
+    if (!networkRef.current) {return;}
 
     const options = getNetworkOptions();
     networkRef.current.setOptions(options);

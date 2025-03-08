@@ -5,7 +5,7 @@ import type {
     DetectedCharacter,
     CharacterTrait,
     Relationship
-} from '../../types/character';
+} from '@/components/confirmation/types/character';
 
 interface AnalysisConfirmationProps {
     detectedEntities: {

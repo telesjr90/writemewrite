@@ -1,14 +1,14 @@
 import React, { useState, useCallback, useMemo } from 'react';
-import { analyze_narrative } from '../../utils/narrativeAnalysis';
-import { analyzeCustomFramework } from '../../utils/customNarrativeAnalysis';
-import { analyzeFeedback } from '../../utils/feedbackAnalysis';
-import { getContentSuggestions } from '../../utils/contentSuggestion';
-import { detectIntentTexts } from '../../utils/dialogflowInteraction';
-import { sendEventToGoogleAnalytics } from '../../utils/analyticsTracking';
-import { exportToPDF, exportToWord, exportToPlainText } from '../../utils/export';
-import { Plotline, Theme, CharacterArc, AnalysisResult } from '../../types/narrative';
-import { usePerformanceMonitoring } from '../../hooks/usePerformanceMonitoring';
-import { measureAPICall } from '../../utils/api';
+import { analyze_narrative } from '@/components/muse/utils/narrativeAnalysis';
+import { analyzeCustomFramework } from '@/components/muse/utils/customNarrativeAnalysis';
+import { analyzeFeedback } from '@/components/muse/utils/feedbackAnalysis';
+import { getContentSuggestions } from '@/components/muse/utils/contentSuggestion';
+import { detectIntentTexts } from '@/components/muse/utils/dialogflowInteraction';
+import { sendEventToGoogleAnalytics } from '@/components/muse/utils/analyticsTracking';
+import { exportToPDF, exportToWord, exportToPlainText } from '@/components/muse/utils/export';
+import { Plotline, Theme, CharacterArc, AnalysisResult } from '@/components/muse/types/narrative';
+import { usePerformanceMonitoring } from '@/components/muse/hooks/usePerformanceMonitoring';
+import { measureAPICall } from '@/components/muse/utils/api';
 
 /**
  * Interface defining the state structure for the LayeredNarrativeBuilder component.
@@ -43,7 +43,7 @@ interface LayeredNarrativeState {
  * @param {AnalysisResult | null} props.results - The analysis results to display
  */
 const AnalysisResults = React.memo(({ results }: { results: AnalysisResult | null }) => {
-    if (!results) return null;
+    if (!results) {return null;}
     return (
         <div>
             <h3>Analysis Results</h3>
@@ -55,7 +55,7 @@ const AnalysisResults = React.memo(({ results }: { results: AnalysisResult | nul
 });
 
 const FeedbackDisplay = React.memo(({ feedback }: { feedback: LayeredNarrativeState['feedback'] }) => {
-    if (!feedback) return null;
+    if (!feedback) {return null;}
     return (
         <div>
             <h3>Feedback</h3>
@@ -72,7 +72,7 @@ const FeedbackDisplay = React.memo(({ feedback }: { feedback: LayeredNarrativeSt
 });
 
 const SuggestionsList = React.memo(({ suggestions }: { suggestions: string[] }) => {
-    if (!suggestions.length) return null;
+    if (!suggestions.length) {return null;}
     return (
         <div>
             <h3>Content Suggestions</h3>

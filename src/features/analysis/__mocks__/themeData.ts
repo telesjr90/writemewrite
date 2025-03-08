@@ -1,4 +1,4 @@
-import { AnalysisStatus, AnalysisType, ThemeAnalysisResult } from '../types';
+import { AnalysisStatus, AnalysisType, ThemeAnalysisResult } from '@/features/analysis/__mocks__/types';
 
 export const mockThemeData: ThemeAnalysisResult = {
   id: 'analysis-2',

@@ -1,117 +1,140 @@
-import { Box, Grid, Paper, Typography } from '@mui/material';
-import { useThemeAnalysis } from '../../hooks/useThemeAnalysis';
-import { ThemeAnalysisResult } from '../../types';
-import { MotifAnalysis } from './MotifAnalysis';
-import { SymbolismAnalysis } from './SymbolismAnalysis';
-import { ThemeDetail } from './ThemeDetail';
-import { ThemeDistribution } from './ThemeDistribution';
-import { ThemeList } from './ThemeList';
-import { ThemeOccurrenceTimeline } from './ThemeOccurrenceTimeline';
+import { Box, Card, CardContent, Grid, Typography } from '@mui/material';
+import { useThemeAnalysis } from '@/features/analysis/components/theme/hooks/useThemeAnalysis';
+import { ThemeAnalysisResult } from '@/features/analysis/components/theme/types';
+import { MotifList } from '@/features/analysis/components/theme/MotifList';
+import { SymbolList } from '@/features/analysis/components/theme/SymbolList';
+import { ThemeDetails } from '@/features/analysis/components/theme/ThemeDetails';
+import { ThemeDistribution } from '@/features/analysis/components/theme/ThemeDistribution';
+import { ThemeList } from '@/features/analysis/components/theme/ThemeList';
+import { ThemeNetwork } from '@/features/analysis/components/theme/ThemeNetwork';
 
 interface ThemeAnalysisProps {
   data: ThemeAnalysisResult;
 }
 
-const ThemeAnalysis = ({ data }: ThemeAnalysisProps) => {
+export const ThemeAnalysis = ({ data }: ThemeAnalysisProps) => {
   const {
+    themes,
+    motifs,
+    symbols,
     selectedTheme,
     setSelectedTheme,
-    selectedMotif,
-    setSelectedMotif,
-    selectedSymbol,
-    setSelectedSymbol,
-    themeOccurrences,
-    themeDistribution,
-    motifFrequency,
-    symbolContexts,
-  } = useThemeAnalysis(data);
+    relatedThemes,
+    isLoading,
+    error,
+    updateThemeAttribute,
+  } = useThemeAnalysis({
+    initialData: data,
+  });
+
+  if (isLoading) {
+    return (
+      <Box display="flex" justifyContent="center" alignItems="center" p={4}>
+        <Typography>Loading theme analysis...</Typography>
+      </Box>
+    );
+  }
+
+  if (error) {
+    return (
+      <Box display="flex" justifyContent="center" alignItems="center" p={4}>
+        <Typography color="error">{error.message}</Typography>
+      </Box>
+    );
+  }
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom>
-        Theme Analysis
-      </Typography>
-
       <Grid container spacing={3}>
         {/* Theme List */}
         <Grid item xs={12} md={3}>
-          <Paper sx={{ p: 2, height: '100%' }}>
-            <ThemeList
-              themes={data.themes}
-              selectedId={selectedTheme?.id}
-              onSelect={setSelectedTheme}
-            />
-          </Paper>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" gutterBottom>
+                Themes
+              </Typography>
+              <ThemeList
+                themes={themes}
+                selectedTheme={selectedTheme}
+                onSelect={setSelectedTheme}
+              />
+            </CardContent>
+          </Card>
         </Grid>
 
-        {/* Theme Details and Visualizations */}
-        <Grid item xs={12} md={9}>
+        {/* Theme Details */}
+        <Grid item xs={12} md={5}>
+          <Card>
+            <CardContent>
+              {selectedTheme ? (
+                <ThemeDetails
+                  theme={selectedTheme}
+                  onAttributeUpdate={updateThemeAttribute}
+                />
+              ) : (
+                <Typography>Select a theme to view details</Typography>
+              )}
+            </CardContent>
+          </Card>
+        </Grid>
+
+        {/* Theme Network */}
+        <Grid item xs={12} md={4}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" gutterBottom>
+                Theme Network
+              </Typography>
+              <ThemeNetwork
+                themes={themes}
+                selectedTheme={selectedTheme}
+                relatedThemes={relatedThemes}
+                onSelect={setSelectedTheme}
+              />
+            </CardContent>
+          </Card>
+        </Grid>
+
+        {/* Theme Distribution */}
+        <Grid item xs={12} md={8}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" gutterBottom>
+                Theme Distribution
+              </Typography>
+              <ThemeDistribution
+                themes={themes}
+                selectedTheme={selectedTheme}
+              />
+            </CardContent>
+          </Card>
+        </Grid>
+
+        {/* Motifs and Symbols */}
+        <Grid item xs={12} md={4}>
           <Grid container spacing={3}>
-            {/* Theme Details */}
+            {/* Motifs */}
             <Grid item xs={12}>
-              <Paper sx={{ p: 2 }}>
-                {selectedTheme ? (
-                  <ThemeDetail
-                    theme={selectedTheme}
-                    occurrences={themeOccurrences}
-                  />
-                ) : (
-                  <Typography>Select a theme to view details</Typography>
-                )}
-              </Paper>
+              <Card>
+                <CardContent>
+                  <Typography variant="h6" gutterBottom>
+                    Motifs
+                  </Typography>
+                  <MotifList motifs={motifs} />
+                </CardContent>
+              </Card>
             </Grid>
 
-            {/* Theme Distribution */}
-            <Grid item xs={12} md={6}>
-              <Paper sx={{ p: 2 }}>
-                <Typography variant="h6" gutterBottom>
-                  Theme Distribution
-                </Typography>
-                <ThemeDistribution data={themeDistribution} />
-              </Paper>
-            </Grid>
-
-            {/* Theme Timeline */}
-            <Grid item xs={12} md={6}>
-              <Paper sx={{ p: 2 }}>
-                <Typography variant="h6" gutterBottom>
-                  Theme Occurrences
-                </Typography>
-                <ThemeOccurrenceTimeline
-                  occurrences={themeOccurrences}
-                  selectedThemeId={selectedTheme?.id}
-                />
-              </Paper>
-            </Grid>
-
-            {/* Motif Analysis */}
-            <Grid item xs={12} md={6}>
-              <Paper sx={{ p: 2 }}>
-                <Typography variant="h6" gutterBottom>
-                  Motifs
-                </Typography>
-                <MotifAnalysis
-                  motifs={data.motifs}
-                  frequency={motifFrequency}
-                  selectedMotif={selectedMotif}
-                  onSelectMotif={setSelectedMotif}
-                />
-              </Paper>
-            </Grid>
-
-            {/* Symbolism Analysis */}
-            <Grid item xs={12} md={6}>
-              <Paper sx={{ p: 2 }}>
-                <Typography variant="h6" gutterBottom>
-                  Symbolism
-                </Typography>
-                <SymbolismAnalysis
-                  symbols={data.symbolism}
-                  contexts={symbolContexts}
-                  selectedSymbol={selectedSymbol}
-                  onSelectSymbol={setSelectedSymbol}
-                />
-              </Paper>
+            {/* Symbols */}
+            <Grid item xs={12}>
+              <Card>
+                <CardContent>
+                  <Typography variant="h6" gutterBottom>
+                    Symbols
+                  </Typography>
+                  <SymbolList symbols={symbols} />
+                </CardContent>
+              </Card>
             </Grid>
           </Grid>
         </Grid>
@@ -119,5 +142,3 @@ const ThemeAnalysis = ({ data }: ThemeAnalysisProps) => {
     </Box>
   );
 };
-
-export default ThemeAnalysis;

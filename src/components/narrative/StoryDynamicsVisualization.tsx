@@ -1,7 +1,7 @@
 import React from 'react';
 import { Line } from 'react-chartjs-2';
 import { Bar } from 'react-chartjs-2';
-import { CharacterNode } from '../../types/character';
+import { CharacterNode } from '@/components/narrative/types/character';
 
 interface StoryDynamicsProps {
   characters: CharacterNode[];

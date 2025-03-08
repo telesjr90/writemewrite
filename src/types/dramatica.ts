@@ -163,7 +163,7 @@ export enum RelationshipType {
   FAMILY = 'family',
   PROFESSIONAL = 'professional',
   RIVAL = 'rival',
-  NEUTRAL = 'neutral'
+  NEUTRAL = 'neutral',
 }
 
 export interface Theme {
@@ -376,13 +376,7 @@ export interface ThematicElement {
 }
 
 export interface DramaticElement {
-  type:
-    | 'goal'
-    | 'requirement'
-    | 'consequence'
-    | 'cost'
-    | 'dividend'
-    | 'prerequisite';
+  type: 'goal' | 'requirement' | 'consequence' | 'cost' | 'dividend' | 'prerequisite';
   description: string;
   confidence: ConfidenceLevel;
   context: string[];
@@ -400,43 +394,43 @@ export interface Throughline {
 export interface CentralityMetrics {
   // Degree Centrality - measures the number of direct connections
   degree: {
-    in: number;    // Number of incoming connections
-    out: number;   // Number of outgoing connections
+    in: number; // Number of incoming connections
+    out: number; // Number of outgoing connections
     total: number; // Total connections
   };
 
   // Betweenness Centrality - measures bridge/intermediary role
   betweenness: {
-    value: number;        // Raw betweenness value
-    normalized: number;   // Normalized (0-1) value
-    percentile: number;   // Percentile rank
+    value: number; // Raw betweenness value
+    normalized: number; // Normalized (0-1) value
+    percentile: number; // Percentile rank
   };
 
   // Closeness Centrality - measures average distance to all other nodes
   closeness: {
-    value: number;        // Raw closeness value
-    normalized: number;   // Normalized (0-1) value
-    percentile: number;   // Percentile rank
+    value: number; // Raw closeness value
+    normalized: number; // Normalized (0-1) value
+    percentile: number; // Percentile rank
   };
 
   // Eigenvector Centrality - measures influence considering connection quality
   eigenvector: {
-    value: number;        // Raw eigenvector value
-    normalized: number;   // Normalized (0-1) value
-    percentile: number;   // Percentile rank
+    value: number; // Raw eigenvector value
+    normalized: number; // Normalized (0-1) value
+    percentile: number; // Percentile rank
   };
 
   // PageRank - measures importance considering connection importance
   pagerank: {
-    value: number;        // Raw PageRank value
-    normalized: number;   // Normalized (0-1) value
-    percentile: number;   // Percentile rank
+    value: number; // Raw PageRank value
+    normalized: number; // Normalized (0-1) value
+    percentile: number; // Percentile rank
   };
 
   // Clustering Coefficient - measures neighborhood connectivity
   clustering: {
-    local: number;       // Local clustering coefficient
-    global: number;      // Global clustering coefficient
+    local: number; // Local clustering coefficient
+    global: number; // Global clustering coefficient
   };
 }
 
@@ -466,4 +460,68 @@ export interface RelationshipDynamics {
   power: number;
   intimacy: number;
   development: number;
+}
+
+// Core Dramatica Types
+export type DramaticaDomain = 'Mind' | 'Universe' | 'Physics' | 'Psychology';
+
+export interface DramaticElement {
+  type: string;
+  value: string;
+}
+
+export interface Quad {
+  type: string;
+  values: string[];
+}
+
+// Character Elements
+export interface CharacterElement extends DramaticElement {
+  type: 'motivation' | 'methodology' | 'evaluation' | 'purpose';
+}
+
+// Plot Elements
+export interface PlotElement extends DramaticElement {
+  type: 'goal' | 'requirement' | 'consequence' | 'cost';
+}
+
+// Theme Elements
+export interface ThemeElement extends DramaticElement {
+  type: 'issue' | 'counterpoint' | 'problem' | 'solution';
+}
+
+// Domain Elements
+export interface DomainElement extends DramaticElement {
+  type: DramaticaDomain;
+  context: string;
+}
+
+// Pattern Types
+export interface DramaticaPattern {
+  type: string;
+  elements: DramaticElement[];
+  strength: number;
+  context: string;
+}
+
+// Analysis Types
+export interface DramaticaContext {
+  domain: DramaticaDomain;
+  throughline: string;
+  character?: string;
+  relationship?: string;
+}
+
+export interface DramaticaEvidence {
+  text: string;
+  element: DramaticElement;
+  context: string;
+  confidence: number;
+}
+
+export interface DramaticaAnalysisResult {
+  elements: DramaticElement[];
+  patterns: DramaticaPattern[];
+  evidence: DramaticaEvidence[];
+  confidence: number;
 }

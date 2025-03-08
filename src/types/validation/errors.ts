@@ -1,21 +1,21 @@
-import { ValidationDetail } from './joi';
+import { ValidationErrorDetail } from './validation-core';
 
 export interface ValidationErrorResponse {
   error: string;
   code: string;
-  details: ValidationDetail[];
+  details: ValidationErrorDetail[];
   requestId?: string;
 }
 
 export interface ValidationErrorOptions {
   code?: string;
-  details?: ValidationDetail[];
+  details?: ValidationErrorDetail[];
   requestId?: string;
 }
 
 export class ValidationError extends Error {
   public readonly code: string;
-  public readonly details: ValidationDetail[];
+  public readonly details: ValidationErrorDetail[];
   public readonly requestId?: string;
 
   constructor(message: string, options: ValidationErrorOptions = {}) {
@@ -35,13 +35,13 @@ export class ValidationError extends Error {
     };
   }
 
-  static fromJoi(error: Error & { details?: ValidationDetail[] }): ValidationError {
+  static fromJoi(error: Error & { details?: ValidationErrorDetail[] }): ValidationError {
     return new ValidationError('Validation failed', {
       details: error.details || []
     });
   }
 
-  static fromSchema(message: string, details: ValidationDetail[]): ValidationError {
+  static fromSchema(message: string, details: ValidationErrorDetail[]): ValidationError {
     return new ValidationError(message, { details });
   }
 
@@ -54,4 +54,4 @@ export class ValidationError extends Error {
       }]
     });
   }
-} 
+}

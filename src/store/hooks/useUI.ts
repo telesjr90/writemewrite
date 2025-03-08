@@ -11,8 +11,8 @@ import {
   setSelectedThemeId,
   toggleSidebar,
   toggleTheme,
-} from '../slices/uiSlice';
-import { useAppDispatch, useAppSelector } from '../store';
+} from '@/store/hooks/slices/uiSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks/store';
 
 export const useUI = () => {
   const dispatch = useAppDispatch();

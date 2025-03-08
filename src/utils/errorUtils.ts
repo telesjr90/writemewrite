@@ -1,4 +1,4 @@
-import { AppError, ErrorContext } from '../errors/AppError';
+import { AppError, ErrorContext } from '@/utils/errors/AppError';
 
 export const isNetworkError = (error: unknown): boolean => {
   if (error instanceof TypeError) {

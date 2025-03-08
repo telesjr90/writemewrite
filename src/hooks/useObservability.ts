@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import {
   metrics,
   monitoring,
-} from '../infrastructure/observability/monitoring';
+} from '@/hooks/infrastructure/observability/monitoring';
 
 interface UseObservabilityOptions {
   component?: string;

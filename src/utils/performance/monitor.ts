@@ -96,7 +96,7 @@ export class PerformanceMonitor {
 
   public getAverageMetric(name: string): number | null {
     const metrics = this.getMetrics(name);
-    if (metrics.length === 0) return null;
+    if (metrics.length === 0) {return null;}
 
     const sum = metrics.reduce((acc, metric) => acc + metric.value, 0);
     return sum / metrics.length;
@@ -104,7 +104,7 @@ export class PerformanceMonitor {
 
   public getAverageMeasurement(name: string): number | null {
     const measurements = this.getMeasurements(name);
-    if (measurements.length === 0) return null;
+    if (measurements.length === 0) {return null;}
 
     const sum = measurements.reduce((acc, measurement) => acc + measurement.duration, 0);
     return sum / measurements.length;
@@ -112,7 +112,7 @@ export class PerformanceMonitor {
 
   public getPercentile(name: string, percentile: number): number | null {
     const measurements = this.getMeasurements(name);
-    if (measurements.length === 0) return null;
+    if (measurements.length === 0) {return null;}
 
     const sorted = measurements.map(m => m.duration).sort((a, b) => a - b);
     const index = Math.ceil((percentile / 100) * sorted.length) - 1;

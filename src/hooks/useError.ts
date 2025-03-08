@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
-import { useMonitoring } from '../providers/MonitoringProvider';
-import { AppError, ErrorContext } from '../errors/AppError';
-import { ERROR_CODES, ERROR_MESSAGES, ERROR_SEVERITIES } from '../constants/errors';
-import { formatErrorForLogging, getErrorCode, getErrorMessage } from '../utils/errorUtils';
+import { useMonitoring } from '@/hooks/providers/MonitoringProvider';
+import { AppError, ErrorContext } from '@/hooks/errors/AppError';
+import { ERROR_CODES, ERROR_MESSAGES, ERROR_SEVERITIES } from '@/hooks/constants/errors';
+import { formatErrorForLogging, getErrorCode, getErrorMessage } from '@/hooks/utils/errorUtils';
 
 interface UseErrorOptions {
   component?: string;

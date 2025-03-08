@@ -7,7 +7,7 @@ import {
   Metric,
   PerformanceMetric,
   TrendMetric,
-} from '../types';
+} from '@/features/analytics/services/types';
 
 export class AnalyticsService {
   private static instance: AnalyticsService;
@@ -154,9 +154,9 @@ export class AnalyticsService {
   }
 
   private getMetricType(metric: Metric): string {
-    if (this.isTrendMetric(metric)) return 'trend';
-    if (this.isImpactMetric(metric)) return 'impact';
-    if (this.isPerformanceMetric(metric)) return 'performance';
+    if (this.isTrendMetric(metric)) {return 'trend';}
+    if (this.isImpactMetric(metric)) {return 'impact';}
+    if (this.isPerformanceMetric(metric)) {return 'performance';}
     return 'basic';
   }
 
@@ -176,7 +176,7 @@ export class AnalyticsService {
     const sessionEvents = this.events.filter(
       event => event.name === 'session_start' || event.name === 'session_end'
     );
-    if (sessionEvents.length < 2) return 0;
+    if (sessionEvents.length < 2) {return 0;}
 
     const starts = sessionEvents
       .filter(event => event.name === 'session_start')

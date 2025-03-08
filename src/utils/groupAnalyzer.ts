@@ -1,6 +1,6 @@
-import { EmotionAnalyzer } from './emotionAnalyzer';
-import { NLPProcessor } from './nlp/processor';
-import { RelationshipAnalyzer } from './relationshipAnalyzer';
+import { EmotionAnalyzer } from '@/utils/emotionAnalyzer';
+import { NLPProcessor } from '@/utils/nlp/processor';
+import { RelationshipAnalyzer } from '@/utils/relationshipAnalyzer';
 
 interface GroupMember {
   id: string;
@@ -170,7 +170,7 @@ export class GroupAnalyzer {
     const processedCharacters = new Set<string>();
 
     characters.forEach(char1 => {
-      if (processedCharacters.has(char1.name)) return;
+      if (processedCharacters.has(char1.name)) {return;}
 
       const groupMembers: GroupMember[] = [
         {
@@ -185,7 +185,7 @@ export class GroupAnalyzer {
         0;
 
       characters.forEach(char2 => {
-        if (char1 === char2 || processedCharacters.has(char2.name)) return;
+        if (char1 === char2 || processedCharacters.has(char2.name)) {return;}
 
         const char2Sentiment =
           entitySentiments.find(s => s.name === char2.name)?.sentiment?.score ||
@@ -218,8 +218,8 @@ export class GroupAnalyzer {
 
   private determineGroupRole(character: Entity): string {
     const prominence = character.salience;
-    if (prominence > 0.5) return 'leader';
-    if (prominence > 0.3) return 'key member';
+    if (prominence > 0.5) {return 'leader';}
+    if (prominence > 0.3) {return 'key member';}
     return 'member';
   }
 
@@ -274,8 +274,8 @@ export class GroupAnalyzer {
     const averageStrength =
       relationships.reduce((sum, rel) => sum + rel.strength, 0) /
       relationships.length;
-    if (averageStrength > 0.7) return 'flat';
-    if (averageStrength > 0.4) return 'balanced';
+    if (averageStrength > 0.7) {return 'flat';}
+    if (averageStrength > 0.4) {return 'balanced';}
     return 'hierarchical';
   }
 
@@ -312,8 +312,8 @@ export class GroupAnalyzer {
   }
 
   private categorizePowerDistribution(variance: number): string {
-    if (variance < 0.1) return 'egalitarian';
-    if (variance < 0.3) return 'balanced';
+    if (variance < 0.1) {return 'egalitarian';}
+    if (variance < 0.3) {return 'balanced';}
     return 'centralized';
   }
 

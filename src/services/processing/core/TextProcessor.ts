@@ -1,6 +1,6 @@
-import { Entity } from '../types/Entity';
-import { ProcessedChunk, ProcessedText } from '../types/Processing';
-import { ThemeContext } from '../types/Theme';
+import { Entity } from '@/services/processing/core/types/Entity';
+import { ProcessedChunk, ProcessedText } from '@/services/processing/core/types/Processing';
+import { ThemeContext } from '@/services/processing/core/types/Theme';
 
 export interface ChunkContext {
   previousEntities: Entity[];

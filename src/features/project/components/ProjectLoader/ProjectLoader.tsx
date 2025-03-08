@@ -1,8 +1,8 @@
 import { CircularProgress } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import { ProjectManager } from '../../../../services/storage/projectManager';
-import { Project } from '../../types';
-import styles from './ProjectLoader.module.scss';
+import { ProjectManager } from '@/features/project/components/ProjectLoader/services/storage/projectManager';
+import { Project } from '@/features/project/components/ProjectLoader/types';
+import styles from '@/features/project/components/ProjectLoader/ProjectLoader.module.scss';
 
 interface ProjectLoaderProps {
   projectId: string;

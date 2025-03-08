@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { execSync } from 'child_process';
-import { ConsolidatedAnalysis } from '../types/consolidated';
+import { ConsolidatedAnalysis } from '@/utils/types/consolidated';
 
 export class MaintenanceUtils {
     /**

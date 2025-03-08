@@ -17,9 +17,9 @@ declare module 'chart.js' {
 }
 
 declare module 'react-chartjs-2' {
+  import type { ChartData, ChartOptions } from '@/types/chart-types';
   import type { ChartType } from 'chart.js';
   import type { ReactElement } from 'react';
-  import type { ChartData, ChartOptions } from './chart-types';
 
   export interface ChartProps<TType extends ChartType = ChartType> {
     data: ChartData<TType>;
@@ -31,8 +31,8 @@ declare module 'react-chartjs-2' {
 }
 
 declare module 'cytoscape' {
-  import type { Core, NodeSingular, EdgeSingular } from 'cytoscape';
-  
+  import type { Core } from 'cytoscape';
+
   export interface CytoscapeOptions {
     container: HTMLElement;
     elements?: any[];
@@ -80,4 +80,31 @@ declare module 'lucide-react' {
   export const Upload: FC<IconProps>;
   export const Download: FC<IconProps>;
   export const KeyRound: FC<IconProps>;
-} 
+}
+
+declare module 'dramatica' {
+  export * from './dramatica';
+}
+
+declare module 'integration' {
+  export * from './integration/analyticsMonitoring';
+  export * from './integration/core';
+  export * from './integration/dramaticaAnalysis';
+}
+
+declare module 'logging' {
+  export * from './logging/config';
+  export * from './logging/core';
+}
+
+declare module 'performance' {
+  export * from './performance/core';
+}
+
+declare module 'validation' {
+  export * from './validation/core';
+}
+
+declare module 'worker' {
+  export * from './worker/core';
+}

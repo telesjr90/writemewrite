@@ -1,12 +1,12 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { HighlightInfo, WritingMetrics } from '../../types/writing';
+import { HighlightInfo, WritingMetrics } from '@/store/writing/types/writing';
 import {
   setContent,
   setMetrics,
   setSuggestions,
   setSelectedHighlights,
   selectMetric,
-} from './actions';
+} from '@/store/writing/actions';
 
 export interface WritingState {
   content: string;

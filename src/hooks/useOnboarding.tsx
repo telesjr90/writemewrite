@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useAnalytics } from './useAnalytics';
-import { useProgress } from './useProgress';
+import { useAnalytics } from '@/hooks/useAnalytics';
+import { useProgress } from '@/hooks/useProgress';
 
 interface OnboardingOptions {
   steps: OnboardingStep[];
@@ -89,7 +89,7 @@ export function useOnboarding({
 
   // Start onboarding
   const start = useCallback(() => {
-    if (!enabled) return;
+    if (!enabled) {return;}
 
     setState((prev) => {
       const newState = {
@@ -161,7 +161,7 @@ export function useOnboarding({
   const completeStep = useCallback(
     (stepId: string) => {
       setState((prev) => {
-        if (prev.completedSteps.includes(stepId)) return prev;
+        if (prev.completedSteps.includes(stepId)) {return prev;}
 
         const newState = {
           ...prev,
@@ -223,7 +223,7 @@ export function useOnboarding({
   // Navigate to next step
   const nextStep = useCallback(() => {
     setState((prev) => {
-      if (prev.currentStepIndex >= steps.length - 1) return prev;
+      if (prev.currentStepIndex >= steps.length - 1) {return prev;}
 
       const newState = {
         ...prev,
@@ -238,7 +238,7 @@ export function useOnboarding({
   // Navigate to previous step
   const previousStep = useCallback(() => {
     setState((prev) => {
-      if (prev.currentStepIndex <= 0) return prev;
+      if (prev.currentStepIndex <= 0) {return prev;}
 
       const newState = {
         ...prev,
@@ -276,20 +276,20 @@ export function useOnboarding({
 
   // Handle required actions
   useEffect(() => {
-    if (!state.active) return;
+    if (!state.active) {return;}
 
     const currentStep = getCurrentStep();
-    if (!currentStep?.requiredAction) return;
+    if (!currentStep?.requiredAction) {return;}
 
     const { type, validator } = currentStep.requiredAction;
     const target = currentStep.target
       ? document.querySelector(currentStep.target)
       : null;
 
-    if (!target) return;
+    if (!target) {return;}
 
     const handleAction = (event: Event) => {
-      if (validator && !validator(event.target as Element)) return;
+      if (validator && !validator(event.target as Element)) {return;}
       completeStep(currentStep.id);
     };
 

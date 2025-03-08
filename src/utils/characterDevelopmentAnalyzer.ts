@@ -1,6 +1,6 @@
-import { ConflictDetector } from './conflictDetector';
-import { EmotionAnalyzer } from './emotionAnalyzer';
-import { NLPProcessor } from './nlp/processor';
+import { ConflictDetector } from '@/utils/conflictDetector';
+import { EmotionAnalyzer } from '@/utils/emotionAnalyzer';
+import { NLPProcessor } from '@/utils/nlp/processor';
 
 interface Character {
   id: string;
@@ -191,9 +191,9 @@ export class CharacterDevelopmentAnalyzer {
     );
     const emotionalChange = Math.abs(character.sentiment.score);
 
-    if (hasInternalConflict && emotionalChange > 0.5) return 'transformation';
-    if (emotionalChange > 0.3) return 'growth';
-    if (conflicts.conflicts.length > 0) return 'challenge';
+    if (hasInternalConflict && emotionalChange > 0.5) {return 'transformation';}
+    if (emotionalChange > 0.3) {return 'growth';}
+    if (conflicts.conflicts.length > 0) {return 'challenge';}
     return 'flat';
   }
 
@@ -292,8 +292,8 @@ export class CharacterDevelopmentAnalyzer {
     const sentiment2 =
       entitySentiments.find(s => s.name === char2.name)?.sentiment?.score || 0;
 
-    if (sentiment1 * sentiment2 > 0) return 'allied';
-    if (sentiment1 * sentiment2 < 0) return 'conflicted';
+    if (sentiment1 * sentiment2 > 0) {return 'allied';}
+    if (sentiment1 * sentiment2 < 0) {return 'conflicted';}
     return 'neutral';
   }
 

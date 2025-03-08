@@ -36,7 +36,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
 
   const handleActionClick = useCallback(
     (action: ContextAction) => {
-      if (action.disabled) return;
+      if (action.disabled) {return;}
 
       action.action();
       onActionExecute?.(action.id);

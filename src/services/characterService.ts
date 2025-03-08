@@ -1,5 +1,5 @@
 import { IDBPDatabase, openDB } from 'idb';
-import { Character, Relationship } from '../types/character';
+import { Character, Relationship } from '@/services/types/character';
 
 const DB_NAME = 'character-mapping-db';
 const DB_VERSION = 1;
@@ -42,7 +42,7 @@ class CharacterService {
   async createCharacter(
     character: Omit<Character, 'id' | 'createdAt' | 'updatedAt'>
   ): Promise<Character> {
-    if (!this.db) await this.initialize();
+    if (!this.db) {await this.initialize();}
 
     const timestamp = Date.now();
     const newCharacter: Character = {
@@ -60,10 +60,10 @@ class CharacterService {
     id: string,
     updates: Partial<Character>
   ): Promise<Character> {
-    if (!this.db) await this.initialize();
+    if (!this.db) {await this.initialize();}
 
     const character = await this.getCharacter(id);
-    if (!character) throw new Error(`Character with id ${id} not found`);
+    if (!character) {throw new Error(`Character with id ${id} not found`);}
 
     const updatedCharacter: Character = {
       ...character,
@@ -77,17 +77,17 @@ class CharacterService {
   }
 
   async getCharacter(id: string): Promise<Character | undefined> {
-    if (!this.db) await this.initialize();
+    if (!this.db) {await this.initialize();}
     return this.db!.get('characters', id);
   }
 
   async getAllCharacters(): Promise<Character[]> {
-    if (!this.db) await this.initialize();
+    if (!this.db) {await this.initialize();}
     return this.db!.getAll('characters');
   }
 
   async deleteCharacter(id: string): Promise<void> {
-    if (!this.db) await this.initialize();
+    if (!this.db) {await this.initialize();}
     await this.db!.delete('characters', id);
   }
 
@@ -95,10 +95,10 @@ class CharacterService {
     sourceId: string,
     relationship: Relationship
   ): Promise<void> {
-    if (!this.db) await this.initialize();
+    if (!this.db) {await this.initialize();}
 
     const character = await this.getCharacter(sourceId);
-    if (!character) throw new Error(`Character with id ${sourceId} not found`);
+    if (!character) {throw new Error(`Character with id ${sourceId} not found`);}
 
     character.relationships = [...character.relationships, relationship];
     await this.updateCharacter(sourceId, character);
@@ -109,10 +109,10 @@ class CharacterService {
     targetId: string,
     updates: Partial<Relationship>
   ): Promise<void> {
-    if (!this.db) await this.initialize();
+    if (!this.db) {await this.initialize();}
 
     const character = await this.getCharacter(sourceId);
-    if (!character) throw new Error(`Character with id ${sourceId} not found`);
+    if (!character) {throw new Error(`Character with id ${sourceId} not found`);}
 
     const relationshipIndex = character.relationships.findIndex(
       r => r.targetId === targetId
@@ -132,10 +132,10 @@ class CharacterService {
   }
 
   async deleteRelationship(sourceId: string, targetId: string): Promise<void> {
-    if (!this.db) await this.initialize();
+    if (!this.db) {await this.initialize();}
 
     const character = await this.getCharacter(sourceId);
-    if (!character) throw new Error(`Character with id ${sourceId} not found`);
+    if (!character) {throw new Error(`Character with id ${sourceId} not found`);}
 
     character.relationships = character.relationships.filter(
       r => r.targetId !== targetId

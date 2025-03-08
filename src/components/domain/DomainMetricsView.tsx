@@ -1,5 +1,5 @@
 import React from 'react';
-import { DomainMetrics } from '../../types/domain';
+import { DomainMetrics } from '@/components/domain/types/domain';
 import { 
   Network, 
   Link2, 
@@ -52,8 +52,8 @@ export const DomainMetricsView: React.FC<DomainMetricsViewProps> = ({ metrics })
   ];
 
   const getMetricColor = (value: number) => {
-    if (value >= 0.7) return 'text-green-500';
-    if (value >= 0.4) return 'text-yellow-500';
+    if (value >= 0.7) {return 'text-green-500';}
+    if (value >= 0.4) {return 'text-yellow-500';}
     return 'text-red-500';
   };
 

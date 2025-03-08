@@ -5,7 +5,7 @@ import {
   DomainPattern,
   ProcessEdge,
   ProcessNode,
-} from './domain';
+} from '@/features/analysis/types/domain';
 
 /**
  * Base props interface for all analysis components

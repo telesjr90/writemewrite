@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { diagnostics } from '../infrastructure/observability/monitoring';
-import { SystemHealth } from '../infrastructure/observability/types';
+import { diagnostics } from '@/hooks/infrastructure/observability/monitoring';
+import { SystemHealth } from '@/hooks/infrastructure/observability/types';
 
 const DEFAULT_HEALTH: SystemHealth = {
   status: 'healthy',

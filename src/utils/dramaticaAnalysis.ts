@@ -1,4 +1,4 @@
-import { validateInputOrThrow } from './validation';
+import { validateInputOrThrow } from '@/utils/validation';
 
 export const analyzeDramaticaFeedback = (narrativeText: string) => {
     validateInputOrThrow(narrativeText, 'narrativeText', 'narrative text');

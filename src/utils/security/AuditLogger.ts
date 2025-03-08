@@ -1,4 +1,4 @@
-import { SecurityContext } from './SecurityContext';
+import { SecurityContext } from '@/utils/security/SecurityContext';
 
 interface AuditLogConfig {
   enableConsole: boolean;
@@ -64,7 +64,7 @@ export class AuditLogger {
     details: Record<string, any>,
     metadata: Partial<AuditLogEntry['metadata']> = {}
   ): Promise<void> {
-    if (!this.shouldLog(level)) return;
+    if (!this.shouldLog(level)) {return;}
 
     const entry: AuditLogEntry = {
       id: this.generateLogId(),
@@ -94,7 +94,7 @@ export class AuditLogger {
   }
 
   private async flushLogs(): Promise<void> {
-    if (this.logBuffer.length === 0) return;
+    if (this.logBuffer.length === 0) {return;}
 
     const logsToFlush = [...this.logBuffer];
     this.logBuffer = [];

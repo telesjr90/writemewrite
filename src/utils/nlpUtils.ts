@@ -1,5 +1,5 @@
 import * as natural from 'natural';
-import { logger } from './logger';
+import { logger } from '@/utils/logger';
 
 interface NamedEntity {
   text: string;
@@ -95,7 +95,7 @@ function extractFeatures(text: string): FeatureVector {
   // Word-based features
   const words = text.toLowerCase().split(/\W+/);
   words.forEach(word => {
-    if (word) features[`word_${word}`] = (features[`word_${word}`] || 0) + 1;
+    if (word) {features[`word_${word}`] = (features[`word_${word}`] || 0) + 1;}
   });
 
   // Emotional words
@@ -481,7 +481,7 @@ export class NLPUtils {
 
   private calculatePositionScore(phrase: string, text: string): number {
     const position = text.indexOf(phrase);
-    if (position === -1) return 0;
+    if (position === -1) {return 0;}
 
     // Higher score for phrases appearing earlier in the text
     return 1 - (position / text.length);
@@ -564,7 +564,7 @@ export class NLPUtils {
       const magnitude1 = Math.sqrt(vector1.reduce((sum, term) => sum + term.tfidf * term.tfidf, 0));
       const magnitude2 = Math.sqrt(vector2.reduce((sum, term) => sum + term.tfidf * term.tfidf, 0));
 
-      if (magnitude1 === 0 || magnitude2 === 0) return 0;
+      if (magnitude1 === 0 || magnitude2 === 0) {return 0;}
       return dotProduct / (magnitude1 * magnitude2);
     } catch (error) {
       logger.error('Error calculating cosine similarity:', error);

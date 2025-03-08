@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 import { levenshtein } from 'fast-levenshtein';
 
 interface FuzzyMatchConfig {
@@ -48,7 +48,7 @@ export class FuzzyMatcher {
     const results: FuzzyMatchResult[] = [];
 
     for (const candidate of candidates) {
-      if (candidate.id === targetBelief.id) continue;
+      if (candidate.id === targetBelief.id) {continue;}
 
       const similarity = await this.calculateBeliefSimilarity(
         targetBelief,
@@ -134,7 +134,7 @@ export class FuzzyMatcher {
     belief1: BeliefNode,
     belief2: BeliefNode
   ): number {
-    if (!belief1.context || !belief2.context) return 0;
+    if (!belief1.context || !belief2.context) {return 0;}
 
     const contextFactors = [
       'domain',
@@ -144,7 +144,7 @@ export class FuzzyMatcher {
     ];
 
     const similarities = contextFactors.map(factor => {
-      if (!belief1.context[factor] || !belief2.context[factor]) return 0;
+      if (!belief1.context[factor] || !belief2.context[factor]) {return 0;}
       
       if (typeof belief1.context[factor] === 'string') {
         return this.calculateStringSimilarity(
@@ -170,7 +170,7 @@ export class FuzzyMatcher {
     const relations2 = this.getRelatedBeliefs(belief2.id, relations);
 
     const maxRelations = Math.max(relations1.length, relations2.length);
-    if (maxRelations === 0) return 1;
+    if (maxRelations === 0) {return 1;}
 
     const commonRelations = relations1.filter(r1 =>
       relations2.some(r2 => this.areRelationsSimilar(r1, r2))

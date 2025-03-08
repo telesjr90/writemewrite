@@ -1,173 +1,132 @@
-import clsx from 'clsx';
-import React, { useEffect, useState } from 'react';
-import { AnalysisResult, AnalysisStatus } from '../../types/analysis';
-import { ProgressBar } from '../common/ProgressBar';
-import { Tab } from '../tabs/Tab';
-import { TabPanel } from '../tabs/TabPanel';
-import styles from './AnalysisPanel.module.scss';
-import { MetricCard } from './components/MetricCard';
+import React, { useCallback, useState } from 'react';
+import { WritingSuggestion } from '@/components/panels/types/muse';
+import { NarrativeAnalysis } from '@/components/panels/types/narrative';
+import { MetricsPanel } from '@/components/panels/metrics/MetricsPanel';
+import styles from 'AnalysisPanel.module.scss';
+import { PanelHeader } from '@/components/panels/PanelHeader';
+import { SuggestionsPanel } from '@/components/panels/SuggestionsPanel';
 
-type TabId = 'overview' | 'story' | 'connections' | 'style';
+interface Tab {
+  id: string;
+  label: string;
+  icon: string;
+}
 
-interface AnalysisPanelProps {
-  isOpen: boolean;
-  onClose: () => void;
-  content: string;
+const tabs: Tab[] = [
+  { id: 'metrics', label: 'Metrics', icon: 'icon-chart-bar' },
+  { id: 'suggestions', label: 'Suggestions', icon: 'icon-lightbulb' },
+  { id: 'structure', label: 'Structure', icon: 'icon-flow-tree' },
+  { id: 'style', label: 'Style', icon: 'icon-brush' }
+];
+
+export interface AnalysisPanelProps {
   metrics?: {
     readability: number;
-    engagement: number;
     clarity: number;
+    engagement: number;
     coherence: number;
   };
-  loading?: boolean;
+  content?: string;
+  analysis?: NarrativeAnalysis;
+  isLoading?: boolean;
+  error?: string;
+  onApplySuggestion?: (suggestion: WritingSuggestion) => Promise<void>;
+  onDismissSuggestion?: (suggestion: WritingSuggestion) => void;
 }
 
 export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
-  isOpen,
-  onClose,
+  metrics,
   content,
-  metrics = {
-    readability: 0,
-    engagement: 0,
-    clarity: 0,
-    coherence: 0
-  },
-  loading = false
+  analysis,
+  isLoading = false,
+  error,
+  onApplySuggestion,
+  onDismissSuggestion
 }) => {
-  const [activeTab, setActiveTab] = useState<TabId>('overview');
-  const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
+  const [activeTab, setActiveTab] = useState<string>('metrics');
 
-  useEffect(() => {
-    if (content && !loading) {
-      // Mock analysis result - replace with actual analysis
-      setAnalysis({
-        status: AnalysisStatus.Complete,
-        metrics: {
-          readability: metrics.readability,
-          engagement: metrics.engagement,
-          clarity: metrics.clarity,
-          coherence: metrics.coherence
-        },
-        story: {
-          structure: [],
-          themes: [],
-          characters: []
-        },
-        connections: {
-          relationships: [],
-          arcs: []
-        },
-        style: {
-          tone: '',
-          voice: '',
-          pacing: 0
-        }
-      });
+  const handleApplySuggestion = useCallback(async (suggestion: WritingSuggestion) => {
+    try {
+      if (onApplySuggestion) {
+        await onApplySuggestion(suggestion);
+      }
+    } catch (err) {
+      console.error('Failed to apply suggestion:', err);
+      throw err; // Let the SuggestionsPanel handle the error
     }
-  }, [content, loading, metrics]);
+  }, [onApplySuggestion]);
+
+  const handleDismissSuggestion = useCallback((suggestion: WritingSuggestion) => {
+    try {
+      if (onDismissSuggestion) {
+        onDismissSuggestion(suggestion);
+      }
+    } catch (err) {
+      console.error('Failed to dismiss suggestion:', err);
+      throw err; // Let the SuggestionsPanel handle the error
+    }
+  }, [onDismissSuggestion]);
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'metrics':
+        return (
+          <MetricsPanel
+            metrics={metrics}
+            isLoading={isLoading}
+            error={error}
+          />
+        );
+      case 'suggestions':
+        return (
+          <SuggestionsPanel
+            isLoading={isLoading}
+            error={error}
+            content={content}
+            analysis={analysis}
+            onApplySuggestion={handleApplySuggestion}
+            onDismissSuggestion={handleDismissSuggestion}
+          />
+        );
+      case 'structure':
+        return <div className={styles.comingSoon}>Structure analysis coming soon</div>;
+      case 'style':
+        return <div className={styles.comingSoon}>Style analysis coming soon</div>;
+      default:
+        return null;
+    }
+  };
 
   return (
-    <div className={clsx(styles.analysisPanel, { [styles.open]: isOpen })}>
-      <div className={styles.header}>
-        <h2>Analysis</h2>
-        <button
-          className={styles.closeButton}
-          onClick={onClose}
-          aria-label="Close analysis panel"
-        >
-          ×
-        </button>
+    <div className={styles.analysisPanel}>
+      <PanelHeader
+        title="Analysis"
+        subtitle="Comprehensive analysis of your writing"
+      />
+
+      <div className={styles.tabList} role="tablist">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            aria-controls={`${tab.id}-panel`}
+            className={`${styles.tabButton} ${activeTab === tab.id ? styles.active : ''}`}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            <i className={`${styles.tabIcon} ${tab.icon}`} aria-hidden="true" />
+            <span>{tab.label}</span>
+          </button>
+        ))}
       </div>
 
-      <div className={styles.content}>
-        <div className={styles.tabs}>
-          <Tab
-            id="overview"
-            label="Overview"
-            selected={activeTab === 'overview'}
-            onClick={() => setActiveTab('overview')}
-          />
-          <Tab
-            id="story"
-            label="Story"
-            selected={activeTab === 'story'}
-            onClick={() => setActiveTab('story')}
-          />
-          <Tab
-            id="connections"
-            label="Connections"
-            selected={activeTab === 'connections'}
-            onClick={() => setActiveTab('connections')}
-          />
-          <Tab
-            id="style"
-            label="Style"
-            selected={activeTab === 'style'}
-            onClick={() => setActiveTab('style')}
-          />
-        </div>
-
-        {loading ? (
-          <div className={styles.loadingState}>
-            <ProgressBar progress={50} />
-            <span>Analyzing content...</span>
-          </div>
-        ) : (
-          <>
-            <TabPanel id="overview" selected={activeTab === 'overview'}>
-              <div className={styles.section}>
-                <h4>Key Metrics</h4>
-                <div className={styles.metricGrid}>
-                  <MetricCard
-                    label="Readability"
-                    value={metrics.readability}
-                    trend={5}
-                    icon="📚"
-                  />
-                  <MetricCard
-                    label="Engagement"
-                    value={metrics.engagement}
-                    trend={2}
-                    icon="🎯"
-                  />
-                  <MetricCard
-                    label="Clarity"
-                    value={metrics.clarity}
-                    trend={-1}
-                    icon="💡"
-                  />
-                  <MetricCard
-                    label="Coherence"
-                    value={metrics.coherence}
-                    trend={3}
-                    icon="🔄"
-                  />
-                </div>
-              </div>
-            </TabPanel>
-
-            <TabPanel id="story" selected={activeTab === 'story'}>
-              <div className={styles.storySection}>
-                <h3>Story Structure</h3>
-                {/* Story analysis content */}
-              </div>
-            </TabPanel>
-
-            <TabPanel id="connections" selected={activeTab === 'connections'}>
-              <div className={styles.connectionsSection}>
-                <h3>Character Relationships</h3>
-                {/* Connections analysis content */}
-              </div>
-            </TabPanel>
-
-            <TabPanel id="style" selected={activeTab === 'style'}>
-              <div className={styles.styleSection}>
-                <h3>Writing Style</h3>
-                {/* Style analysis content */}
-              </div>
-            </TabPanel>
-          </>
-        )}
+      <div
+        className={styles.tabContent}
+        role="tabpanel"
+        id={`${activeTab}-panel`}
+        aria-labelledby={`${activeTab}-tab`}
+      >
+        {renderTabContent()}
       </div>
     </div>
   );

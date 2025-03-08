@@ -1,6 +1,6 @@
-import type { NarrativeResult } from '../types/narrative';
-import type { CharacterNode } from '../types/character';
-import { memoize } from './memoization';
+import type { NarrativeResult } from '@/utils/types/narrative';
+import type { CharacterNode } from '@/utils/types/character';
+import { memoize } from '@/utils/memoization';
 
 interface Theme {
     id: string;
@@ -103,7 +103,7 @@ function extractCharacters(text: string): CharacterNode[] {
         .map(name => characterMap[name] || name)
         .filter(name => {
             // Keep known character names
-            if (Object.values(characterMap).includes(name)) return true;
+            if (Object.values(characterMap).includes(name)) {return true;}
             
             // Additional filtering:
             // 1. Ignore words that are part of longer phrases

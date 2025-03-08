@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
-import type { CharacterNode, CharacterArc } from './character';
-import type { PlotPoint } from './plot';
+import type { CharacterNode, CharacterArc } from '@/types/character';
+import type { PlotPoint } from '@/types/plot';
 
 export interface TestState {
   characters: CharacterNode[];

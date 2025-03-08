@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@import '././styles/variables';
 
 .settingsPage {
   display: flex;
@@ -156,4 +156,15 @@
     transition: $transition-base;
     border-radius: 50%;
   }
+}
+
+.errorMessage {
+  margin: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background-color: rgba($error-color, 0.1);
+  border: 1px solid $error-color;
+  border-radius: $border-radius;
+  color: $error-color;
+  font-size: 0.9em;
+  text-align: center;
 }

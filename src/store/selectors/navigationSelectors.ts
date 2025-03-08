@@ -1,6 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { RootState } from '../store';
-import { Step } from '../../types/navigation';
+import { RootState } from '@/store/selectors/store';
+import { Step } from '@/store/selectors/types/navigation';
 
 export const selectCurrentStepData = (state: RootState): Step | null => {
   const { currentStep, steps } = state.navigation;

@@ -9,7 +9,7 @@ import {
   Typography,
 } from '@mui/material';
 import React from 'react';
-import { PlotPoint } from '../../types/narrative';
+import { PlotPoint } from '@/features/analysis/components/narrative/types/narrative';
 
 interface PlotStructureProps {
   plotStructure: {

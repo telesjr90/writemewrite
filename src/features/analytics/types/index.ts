@@ -1,4 +1,4 @@
-import { BaseEntity } from '../../../types/common';
+import { BaseEntity } from '@/features/analytics/types/types/common';
 
 export interface AnalyticsConfig {
   sampleRate?: number;

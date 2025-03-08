@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useResizeObserver } from '../hooks/useResizeObserver';
-import { logger } from '../logging/config';
-import { performanceMonitor } from '../performance/monitor';
+import { useResizeObserver } from '@/components/hooks/useResizeObserver';
+import { logger } from '@/components/logging/config';
+import { performanceMonitor } from '@/components/performance/monitor';
 
 interface VirtualizedListProps<T> {
     items: T[];
@@ -36,7 +36,7 @@ export function VirtualizedList<T>({
 
     // Calculate visible range based on scroll position
     const calculateRange = useCallback(() => {
-        if (!containerRef.current) return;
+        if (!containerRef.current) {return;}
 
         const { scrollTop } = containerRef.current;
         const viewportHeight = containerHeight;

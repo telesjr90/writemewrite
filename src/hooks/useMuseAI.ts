@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { museService } from '../services/museService';
-import { WritingSuggestion, StyleAnalysis, WritingContext } from '../types/muse';
+import { museService } from '@/hooks/services/museService';
+import { WritingSuggestion, StyleAnalysis, WritingContext } from '@/hooks/types/muse';
 
 export interface MuseAIState {
   suggestions: WritingSuggestion[];
@@ -18,7 +18,7 @@ export const useMuseAI = (context: WritingContext | null) => {
   });
 
   useEffect(() => {
-    if (!context) return;
+    if (!context) {return;}
 
     setState((prev: MuseAIState) => ({ ...prev, isLoading: true }));
 

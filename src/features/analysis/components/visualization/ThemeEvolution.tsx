@@ -5,7 +5,7 @@ import {
 } from 'chart.js';
 import React, { useMemo } from 'react';
 import { Line } from 'react-chartjs-2';
-import { Visualization, VisualizationData } from './Visualization';
+import { Visualization, VisualizationData } from '@/features/analysis/components/visualization/Visualization';
 
 // Register ChartJS components
 ChartJS.register(

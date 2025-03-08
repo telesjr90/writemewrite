@@ -1,4 +1,4 @@
-import { performanceMonitor } from '../../performance/monitor';
+import { performanceMonitor } from '@/utils/performance/performance/monitor';
 
 interface PerformanceMetrics {
   renderTime: number;

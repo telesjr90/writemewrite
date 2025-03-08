@@ -33,7 +33,7 @@ export class GraphAnalyzer {
     const visited = new Set<string>();
 
     const traverse = (prop: string) => {
-      if (visited.has(prop)) return;
+      if (visited.has(prop)) {return;}
       visited.add(prop);
 
       const connected = logicalGraph.get(prop) || new Set<string>();
@@ -56,7 +56,7 @@ export class GraphAnalyzer {
   }
 
   private calculateDensity(nodes: BeliefNode[]): number {
-    if (nodes.length < 2) return 0;
+    if (nodes.length < 2) {return 0;}
     const maxEdges = (nodes.length * (nodes.length - 1)) / 2;
     const actualEdges = nodes.reduce((sum, node) => 
       sum + node.connections.length, 0) / 2;
@@ -64,13 +64,13 @@ export class GraphAnalyzer {
   }
 
   private calculateClusteringCoefficient(nodes: BeliefNode[]): number {
-    if (nodes.length < 3) return 0;
+    if (nodes.length < 3) {return 0;}
 
     let totalCoefficient = 0;
     let validNodes = 0;
 
     nodes.forEach(node => {
-      if (node.connections.length < 2) return;
+      if (node.connections.length < 2) {return;}
 
       const neighbors = node.connections;
       let triangles = 0;
@@ -105,13 +105,13 @@ export class GraphAnalyzer {
   }
 
   private calculateConnectivity(nodes: BeliefNode[]): number {
-    if (nodes.length < 2) return 0;
+    if (nodes.length < 2) {return 0;}
 
     const visited = new Set<string>();
     const components: Set<string>[] = [];
 
     const dfs = (nodeId: string, component: Set<string>) => {
-      if (visited.has(nodeId)) return;
+      if (visited.has(nodeId)) {return;}
       visited.add(nodeId);
       component.add(nodeId);
 

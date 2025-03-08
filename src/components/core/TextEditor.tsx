@@ -1,11 +1,11 @@
 import { Editor } from '@monaco-editor/react';
 import clsx from 'clsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useTheme } from '../../hooks/useTheme';
-import { EditorConfig } from '../../types/editor';
-import { ProgressBar } from '../common/ProgressBar';
-import styles from './TextEditor.module.scss';
-import { Toolbar } from './Toolbar';
+import { useTheme } from '@/components/core/hooks/useTheme';
+import { EditorConfig } from '@/components/core/types/editor';
+import { ProgressBar } from '@/components/core/common/ProgressBar';
+import styles from 'TextEditor.module.scss';
+import { Toolbar } from '@/components/core/Toolbar';
 
 export interface TextEditorProps {
   content: string;

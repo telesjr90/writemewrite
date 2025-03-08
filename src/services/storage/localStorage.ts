@@ -1,11 +1,39 @@
-import { Document, Project } from '../../types/project';
+import { Document, Project } from '@/services/storage/types/project';
 
 export class LocalStorageService {
   private static instance: LocalStorageService;
   private readonly PROJECTS_KEY = 'projects';
   private readonly CURRENT_PROJECT_KEY = 'currentProject';
 
-  private constructor() {}
+  private constructor() {
+    // Initialize with default projects if none exist
+    const projects = this.getProjects();
+    if (projects.length === 0) {
+      const defaultProjects = [
+        {
+          id: 'default_project',
+          name: 'New Project',
+          synopsis: '',
+          metadata: {
+            type: 'novel',
+            genre: '',
+            targetAudience: '',
+            exportPreferences: {
+              format: 'pdf',
+              includeNotes: true,
+              includeMeta: true,
+            },
+          },
+          documents: [],
+          wordCount: 0,
+          progress: 0,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+        },
+      ];
+      localStorage.setItem(this.PROJECTS_KEY, JSON.stringify(defaultProjects));
+    }
+  }
 
   static getInstance(): LocalStorageService {
     if (!LocalStorageService.instance) {
@@ -16,7 +44,9 @@ export class LocalStorageService {
 
   getProjects(): Project[] {
     const projectsJson = localStorage.getItem(this.PROJECTS_KEY);
-    if (!projectsJson) return [];
+    if (!projectsJson) {
+      return [];
+    }
 
     try {
       const projects = JSON.parse(projectsJson);
@@ -28,10 +58,8 @@ export class LocalStorageService {
           targetAudience: project.metadata?.targetAudience || '',
           exportPreferences: {
             format: project.metadata?.exportPreferences?.format || 'pdf',
-            includeNotes:
-              project.metadata?.exportPreferences?.includeNotes ?? true,
-            includeMeta:
-              project.metadata?.exportPreferences?.includeMeta ?? true,
+            includeNotes: project.metadata?.exportPreferences?.includeNotes ?? true,
+            includeMeta: project.metadata?.exportPreferences?.includeMeta ?? true,
           },
         },
         documents: project.documents || [],
@@ -75,9 +103,7 @@ export class LocalStorageService {
       throw new Error('Project not found');
     }
 
-    const documentIndex = project.documents.findIndex(
-      d => d.id === document.id
-    );
+    const documentIndex = project.documents.findIndex(d => d.id === document.id);
     if (documentIndex !== -1) {
       project.documents[documentIndex] = document;
     } else {
@@ -90,9 +116,7 @@ export class LocalStorageService {
 
   deleteDocument(documentId: string): void {
     const projects = this.getProjects();
-    const project = projects.find(p =>
-      p.documents.some(d => d.id === documentId)
-    );
+    const project = projects.find(p => p.documents.some(d => d.id === documentId));
 
     if (project) {
       project.documents = project.documents.filter(d => d.id !== documentId);

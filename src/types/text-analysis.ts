@@ -1,4 +1,4 @@
-import { BaseAnalysisResult } from './analysis/core';
+import { BaseAnalysisResult } from '@/types/analysis/core';
 
 export interface TextAnalysis extends BaseAnalysisResult {
   id: string;

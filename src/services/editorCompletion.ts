@@ -1,6 +1,6 @@
 import type { languages, Position, Range } from 'monaco-editor';
-import { Character } from '../types/character';
-import { Throughline } from '../types/throughline';
+import { Character } from '@/services/types/character';
+import { Throughline } from '@/services/types/throughline';
 
 export interface CompletionContext {
   characters: Character[];

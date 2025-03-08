@@ -1,6 +1,6 @@
 import Redis from 'ioredis';
 import { z } from 'zod';
-import { performanceMonitor } from '../performance/monitor';
+import { performanceMonitor } from '@/utils/cache/performance/monitor';
 
 export interface RedisQueryCacheConfig {
   host: string;

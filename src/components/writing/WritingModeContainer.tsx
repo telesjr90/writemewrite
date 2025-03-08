@@ -2,20 +2,20 @@ import { createSelector } from '@reduxjs/toolkit';
 import debounce from 'lodash/debounce';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '../../store';
+import { RootState } from '@/components/writing/store';
 import {
     setContent,
     setMetrics,
     setSuggestions
-} from '../../store/writing/slice';
-import { Suggestion } from '../../types/writing';
-import { getAllRules } from '../../utils/highlightRules';
-import { analyzeText, calculateReadabilityMetrics } from '../../utils/textAnalysis';
-import { Editor } from '../editor/Editor';
-import { ReadabilityMetricsPanel } from './ReadabilityMetricsPanel';
-import { SuggestionPanel } from './SuggestionPanel';
-import { WritingLevelIndicator } from './WritingLevelIndicator';
-import styles from './WritingModeContainer.module.scss';
+} from '@/components/writing/store/writing/slice';
+import { Suggestion } from '@/components/writing/types/writing';
+import { getAllRules } from '@/components/writing/utils/highlightRules';
+import { analyzeText, calculateReadabilityMetrics } from '@/components/writing/utils/textAnalysis';
+import { Editor } from '@/components/writing/editor/Editor';
+import { ReadabilityMetricsPanel } from '@/components/writing/ReadabilityMetricsPanel';
+import { SuggestionPanel } from '@/components/writing/SuggestionPanel';
+import { WritingLevelIndicator } from '@/components/writing/WritingLevelIndicator';
+import styles from 'WritingModeContainer.module.scss';
 
 type Mode = 'write' | 'edit' | 'notes';
 
@@ -86,7 +86,7 @@ export const WritingModeContainer = (): JSX.Element => {
   }, [dispatch]);
 
   const handleSuggestionApply = useCallback((suggestion: Suggestion) => {
-    if (!content) return;
+    if (!content) {return;}
 
     const before = content.slice(0, suggestion.start);
     const after = content.slice(suggestion.end);

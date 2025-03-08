@@ -1,6 +1,6 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 import * as tf from '@tensorflow/tfjs';
-import { BeliefEmbedding } from './types';
+import { BeliefEmbedding } from '@/utils/analysis/types';
 
 interface AnomalyConfig {
   sensitivityThreshold: number;
@@ -151,7 +151,7 @@ export class AnomalyDetector {
 
     beliefs.forEach(belief => {
       const history = historicalData.get(belief.id) || [];
-      if (history.length < this.config.minSamples) return;
+      if (history.length < this.config.minSamples) {return;}
 
       const recentChanges = this.calculateRecentChanges(history);
       const volatility = this.calculateVolatility(recentChanges);
@@ -316,8 +316,8 @@ export class AnomalyDetector {
   }
 
   private getPriority(severity: number): AnomalyRecommendation['priority'] {
-    if (severity > 0.8) return 'HIGH';
-    if (severity > 0.5) return 'MEDIUM';
+    if (severity > 0.8) {return 'HIGH';}
+    if (severity > 0.5) {return 'MEDIUM';}
     return 'LOW';
   }
 
@@ -334,7 +334,7 @@ export class AnomalyDetector {
   }
 
   private calculateVolatility(changes: number[]): number {
-    if (changes.length === 0) return 0;
+    if (changes.length === 0) {return 0;}
     const mean = changes.reduce((sum, c) => sum + c, 0) / changes.length;
     const variance = changes.reduce(
       (sum, c) => sum + Math.pow(c - mean, 2),

@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 import * as tf from '@tensorflow/tfjs';
 
 interface HistoricalPattern {
@@ -80,7 +80,7 @@ export class HistoricalPatternTracker {
     timeframe?: { start: number; end: number }
   ): Promise<HistoricalPattern | null> {
     const pattern = this.patterns.get(patternId);
-    if (!pattern) return null;
+    if (!pattern) {return null;}
 
     if (timeframe) {
       return this.filterPatternByTimeframe(pattern, timeframe);
@@ -90,10 +90,10 @@ export class HistoricalPatternTracker {
 
   async analyzeEvolution(patternId: string): Promise<EvolutionAnalysis> {
     const pattern = this.patterns.get(patternId);
-    if (!pattern) throw new Error('Pattern not found');
+    if (!pattern) {throw new Error('Pattern not found');}
 
     const timeseries = this.timeseriesData.get(patternId);
-    if (!timeseries) throw new Error('No timeseries data available');
+    if (!timeseries) {throw new Error('No timeseries data available');}
 
     return {
       trends: await this.analyzeTrends(pattern),

@@ -9,7 +9,7 @@ import {
   Typography,
 } from '@mui/material';
 import React from 'react';
-import { StoryArc } from '../../types/narrative';
+import { StoryArc } from '@/features/analysis/components/narrative/types/narrative';
 
 interface StoryArcsProps {
   arcs: StoryArc[];

@@ -3,8 +3,8 @@ import type {
     DetectedCharacter,
     RelationshipType,
     RelationshipEvolution 
-} from '../types/character';
-import { memoize } from './memoization';
+} from '@/utils/types/character';
+import { memoize } from '@/utils/memoization';
 
 interface RelationshipMatch {
     sourceCharacter: string;
@@ -102,10 +102,10 @@ function findRelationshipMatches(
         
         char1Indices.forEach(char1Index => {
             characters.forEach(char2 => {
-                if (char1.name === char2.name) return;
+                if (char1.name === char2.name) {return;}
                 
                 const char2Index = text.indexOf(char2.name, Math.max(0, char1Index - 100));
-                if (char2Index === -1 || char2Index > char1Index + 100) return;
+                if (char2Index === -1 || char2Index > char1Index + 100) {return;}
                 
                 // Extract context window
                 const contextStart = Math.max(0, Math.min(char1Index, char2Index) - 50);
@@ -196,11 +196,11 @@ function calculateRelationshipStrength(context: string, pattern: RelationshipPat
     const diminishers = ['somewhat', 'distant', 'weak', 'uncertain'];
     
     intensifiers.forEach(word => {
-        if (context.toLowerCase().includes(word)) strength += 0.1;
+        if (context.toLowerCase().includes(word)) {strength += 0.1;}
     });
     
     diminishers.forEach(word => {
-        if (context.toLowerCase().includes(word)) strength -= 0.1;
+        if (context.toLowerCase().includes(word)) {strength -= 0.1;}
     });
     
     return Math.max(0, Math.min(1, strength));
@@ -215,8 +215,8 @@ function calculateRelationshipConfidence(context: string, pattern: RelationshipP
     }, 0);
     
     // Adjust based on context clarity
-    if (context.includes('definitely') || context.includes('clearly')) confidence += 0.2;
-    if (context.includes('maybe') || context.includes('perhaps')) confidence -= 0.2;
+    if (context.includes('definitely') || context.includes('clearly')) {confidence += 0.2;}
+    if (context.includes('maybe') || context.includes('perhaps')) {confidence -= 0.2;}
     
     return Math.max(0, Math.min(1, confidence));
 }
@@ -270,7 +270,7 @@ function normalizeConfidence(evolution: RelationshipEvolution[]): number {
 }
 
 function calculateEvolutionConsistency(evolution: RelationshipEvolution[]): number {
-    if (evolution.length < 2) return 0.5;
+    if (evolution.length < 2) {return 0.5;}
     
     const strengths = evolution.map(e => e.strength);
     const variance = strengths.reduce((sum, strength) => {

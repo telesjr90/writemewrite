@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Theme } from '../../types/narrative';
+import type { Theme } from '@/components/narrative/types/narrative';
 
 interface ThematicElementsBreakdownProps {
     themes: Theme[];

@@ -1,10 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import type { DramaticaPattern } from '../../types/narrative';
-import type { DramaticaQuad } from '../../types/dramatica';
-import { DRAMATICA_QUADS, analyzeDramaticaQuad, analyzeProgressionPattern } from '../../utils/dramaticaPatterns';
-import { LineChart, RadarChart } from '../charts/ChartWrapper';
-import type { ChartProps } from '../../types/charts';
+import type { DramaticaPattern } from '@/components/narrative/types/narrative';
+import type { DramaticaQuad } from '@/components/narrative/types/dramatica';
+import { DRAMATICA_QUADS, analyzeDramaticaQuad, analyzeProgressionPattern } from '@/components/narrative/utils/dramaticaPatterns';
+import { LineChart, RadarChart } from '@/components/narrative/charts/ChartWrapper';
+import type { ChartProps } from '@/components/narrative/types/charts';
 
 interface DramaticaPatternViewProps {
   pattern: DramaticaPattern;

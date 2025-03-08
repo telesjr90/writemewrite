@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { RootState } from '../store';
+import { RootState } from '@/features/shared/store/monitoring/store';
 
 // Types
 export interface Metric {
@@ -94,7 +94,7 @@ const monitoringSlice = createSlice({
   initialState,
   reducers: {
     addMetric: (state, action: PayloadAction<Omit<Metric, 'id' | 'timestamp'>>) => {
-      if (!state.isRecording) return;
+      if (!state.isRecording) {return;}
       const id = `metric_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
       state.metrics[id] = {
         ...action.payload,
@@ -103,7 +103,7 @@ const monitoringSlice = createSlice({
       };
     },
     addEvent: (state, action: PayloadAction<Omit<Event, 'id' | 'timestamp'>>) => {
-      if (!state.isRecording) return;
+      if (!state.isRecording) {return;}
       const id = `event_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
       state.events[id] = {
         ...action.payload,
@@ -143,7 +143,7 @@ const monitoringSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(startOperation.fulfilled, (state, action) => {
-        if (!state.isRecording) return;
+        if (!state.isRecording) {return;}
         state.operations[action.payload.id] = {
           ...action.payload,
           status: 'started',

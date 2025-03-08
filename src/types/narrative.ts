@@ -1,5 +1,5 @@
-import { DramaticaQuad, Throughline, StoryPoint } from './dramatica';
-import { CharacterNode } from './character';
+import { DramaticaQuad, Throughline, StoryPoint } from '@/types/dramatica';
+import { CharacterNode } from '@/types/character';
 
 export interface Point {
     id: string;

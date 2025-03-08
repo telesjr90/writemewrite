@@ -17,12 +17,18 @@ export interface DomainNode {
   };
 }
 
-export interface DomainPattern {
-  id: string;
-  type: string;
+export interface DomainElement {
+  name: string;
   description: string;
+  impact: number;
   confidence: number;
-  affected_domains: string[];
+  evidence: string[];
+}
+
+export interface DomainPattern {
+  name: string;
+  elements: DomainElement[];
+  confidence: number;
 }
 
 export interface BiasPattern {

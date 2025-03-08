@@ -5,7 +5,7 @@ import {
     NarrativeMetrics,
     CharacterMetrics,
     DramaticMetrics
-} from '../types/resolutionMetrics';
+} from '@/utils/types/resolutionMetrics';
 
 export class ResolutionMetricsCalculator {
     private emotionAnalyzer: EmotionAnalyzer;

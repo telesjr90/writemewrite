@@ -1,5 +1,5 @@
-import { ProcessingOptions } from '../types/Processing';
-import { WorkerPool, WorkerTask } from './WorkerPool';
+import { ProcessingOptions } from '@/services/processing/core/types/Processing';
+import { WorkerPool, WorkerTask } from '@/services/processing/core/WorkerPool';
 
 export interface ProcessingTask extends WorkerTask {
   status: TaskStatus;
@@ -73,7 +73,7 @@ export class ProcessingQueue {
     }
 
     const task = this.queue.shift();
-    if (!task) return;
+    if (!task) {return;}
 
     try {
       task.status = TaskStatus.PROCESSING;

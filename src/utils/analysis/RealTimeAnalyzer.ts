@@ -1,6 +1,6 @@
-import { BeliefNode, BeliefRelation, Pattern } from '../../types/belief';
-import { BeliefAnalysisSystem } from '../../components/BeliefAnalysisSystem';
-import { CognitiveDissonanceDetector } from './CognitiveDissonanceDetector';
+import { BeliefNode, BeliefRelation, Pattern } from '@/utils/analysis/types/belief';
+import { BeliefAnalysisSystem } from '@/components/BeliefAnalysisSystem';
+import { CognitiveDissonanceDetector } from '@/utils/analysis/CognitiveDissonanceDetector';
 
 interface AnalysisUpdate {
   timestamp: number;

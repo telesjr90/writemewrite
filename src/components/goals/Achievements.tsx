@@ -9,7 +9,7 @@ import {
   Typography,
 } from '@mui/material';
 import React from 'react';
-import { useMetrics } from '../../hooks/useMetrics';
+import { useMetrics } from '@/components/goals/hooks/useMetrics';
 
 interface Achievement {
   id: string;

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useAnalytics } from './useAnalytics';
-import { useProgress } from './useProgress';
+import { useAnalytics } from '@/hooks/useAnalytics';
+import { useProgress } from '@/hooks/useProgress';
 
 interface NavigationOptions {
   steps: NavigationStep[];
@@ -85,7 +85,7 @@ export function useNavigation({
   const isStepAvailable = useCallback(
     (stepId: number) => {
       const step = steps.find((s) => s.id === stepId);
-      if (!step) return false;
+      if (!step) {return false;}
 
       // Check if required steps are completed
       if (step.requiredSteps?.length) {
@@ -102,7 +102,7 @@ export function useNavigation({
   // Validate current step
   const validateCurrentStep = useCallback(async () => {
     const currentStep = getCurrentStep();
-    if (!currentStep) return false;
+    if (!currentStep) {return false;}
 
     try {
       // Clear previous validation errors
@@ -117,7 +117,7 @@ export function useNavigation({
       // Run custom step validation
       if (validateStep) {
         const isValid = await validateStep(currentStep);
-        if (!isValid) return false;
+        if (!isValid) {return false;}
       }
 
       // Run validation rules
@@ -153,7 +153,7 @@ export function useNavigation({
   // Navigate to a specific step
   const navigateToStep = useCallback(
     async (stepId: number) => {
-      if (isNavigatingRef.current) return;
+      if (isNavigatingRef.current) {return;}
       isNavigatingRef.current = true;
 
       try {

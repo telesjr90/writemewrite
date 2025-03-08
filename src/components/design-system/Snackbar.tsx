@@ -11,7 +11,7 @@ import {
   Box,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { useMonitoring } from '../../providers/MonitoringProvider';
+import { useMonitoring } from '@/components/design-system/providers/MonitoringProvider';
 
 export type SnackbarVariant = 'success' | 'error' | 'warning' | 'info';
 

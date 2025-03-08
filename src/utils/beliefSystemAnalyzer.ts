@@ -1,6 +1,6 @@
-import { ConflictDetector } from './conflictDetector';
-import { EmotionAnalyzer } from './emotionAnalyzer';
-import { NLPProcessor } from './nlp/processor';
+import { ConflictDetector } from '@/utils/conflictDetector';
+import { EmotionAnalyzer } from '@/utils/emotionAnalyzer';
+import { NLPProcessor } from '@/utils/nlp/processor';
 
 export class BeliefSystemAnalyzer {
   private nlp: NLPProcessor;

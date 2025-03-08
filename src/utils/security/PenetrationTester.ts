@@ -1,5 +1,5 @@
-import { SecurityContext } from './SecurityContext';
-import { SecurityAuditor } from './SecurityAuditor';
+import { SecurityContext } from '@/utils/security/SecurityContext';
+import { SecurityAuditor } from '@/utils/security/SecurityAuditor';
 
 interface TestConfig {
   maxConcurrentTests: number;

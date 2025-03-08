@@ -1,6 +1,6 @@
 import axios from 'axios';
-import { config } from './config';
-import { validateInputOrThrow } from './validation';
+import { config } from '@/utils/config';
+import { validateInputOrThrow } from '@/utils/validation';
 
 export const sendEventToGoogleAnalytics = async (
     clientId: string,

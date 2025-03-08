@@ -1,4 +1,4 @@
-import { DomainNode, DomainPattern } from '../types/domain';
+import { DomainNode, DomainPattern } from '@/features/analysis/services/types/domain';
 
 export const analyzeDomainPatterns = (
   domains: DomainNode[]

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Alert } from '../types/monitoring';
-import { monitoringService } from '../services/monitoring';
+import { Alert } from '@/hooks/types/monitoring';
+import { monitoringService } from '@/hooks/services/monitoring';
 
 export const useAlertSystem = () => {
   const [alerts, setAlerts] = useState<Alert[]>([]);

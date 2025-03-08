@@ -1,4 +1,4 @@
-import { HighlightInfo, WritingMetrics } from '../../types/writing';
+import { HighlightInfo, WritingMetrics } from '@/store/writing/types/writing';
 
 // Action Types
 export const SET_CONTENT = 'writing/SET_CONTENT' as const;

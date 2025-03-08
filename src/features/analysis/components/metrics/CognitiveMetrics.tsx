@@ -1,7 +1,7 @@
 import { useCognitiveMetrics } from '@/features/analysis/hooks/useCognitiveMetrics';
 import { CognitiveMetricsProps } from '@/features/analysis/types/props';
-import { AnalysisErrorBoundary } from '../shared/AnalysisErrorBoundary';
-import styles from './CognitiveMetrics.module.css';
+import { AnalysisErrorBoundary } from '@/features/analysis/components/metrics/shared/AnalysisErrorBoundary';
+import styles from '@/features/analysis/components/metrics/CognitiveMetrics.module.css';
 
 const CognitiveMetricsContent = ({
   domains,

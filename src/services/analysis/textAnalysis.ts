@@ -3,7 +3,7 @@ import {
   AnalysisResult,
   TextMetrics,
   TextSuggestion,
-} from '../../types/analysis';
+} from '@/services/analysis/types/analysis';
 
 export function analyzeText(text: string, projectId: number): AnalysisResult {
   // Calculate readability using Flesch-Kincaid formula
@@ -68,7 +68,7 @@ function calculateReadability(
   sentenceCount: number,
   syllableCount: number
 ): number {
-  if (wordCount === 0 || sentenceCount === 0) return 0;
+  if (wordCount === 0 || sentenceCount === 0) {return 0;}
 
   const wordsPerSentence = wordCount / sentenceCount;
   const syllablesPerWord = syllableCount / wordCount;
@@ -148,8 +148,8 @@ function calculateSentiment(text: string): number {
   let score = 50; // Neutral starting point
 
   words.forEach(word => {
-    if (positiveWords.includes(word)) score += 5;
-    if (negativeWords.includes(word)) score -= 5;
+    if (positiveWords.includes(word)) {score += 5;}
+    if (negativeWords.includes(word)) {score -= 5;}
   });
 
   return Math.min(Math.max(score, 0), 100);

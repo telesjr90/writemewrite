@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { CharacterArc } from '../../types';
+import { CharacterArc } from '@/features/analysis/components/character/types';
 
 interface CharacterArcDisplayProps {
   arcs: CharacterArc[];
@@ -56,7 +56,7 @@ const CharacterArcDisplay = ({
     payload?: any[];
     label?: string;
   }) => {
-    if (!active || !payload?.length) return null;
+    if (!active || !payload?.length) {return null;}
 
     return (
       <Box

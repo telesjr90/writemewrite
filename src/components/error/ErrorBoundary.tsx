@@ -1,6 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { Box } from '../layout/Box';
-import { Flex } from '../layout/Flex';
+import { Box } from '@/design-system/Box';
+import { Flex } from '@/design-system/Flex';
 
 interface Props {
   children: ReactNode;

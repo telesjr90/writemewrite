@@ -4,7 +4,7 @@ import {
     ThematicContext,
     StructuralContext,
     CharacterContext
-} from '../types/contextAnalysis';
+} from '@/utils/types/contextAnalysis';
 
 export class ContextAnalyzer {
     private narrativeAnalyzer: NarrativeAnalyzer;

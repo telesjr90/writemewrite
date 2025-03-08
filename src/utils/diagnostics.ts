@@ -1,4 +1,4 @@
-import {} from '../../../utils/types';
+import {} from '@/utils/utils/types';
 // ... any other imports with updated paths ...
 
 // Original diagnostics code content would remain largely unchanged

@@ -1,5 +1,5 @@
-import { performanceMonitor } from './performance';
-import { errorTracker } from './errorTracking';
+import { performanceMonitor } from '@/utils/performance';
+import { errorTracker } from '@/utils/errorTracking';
 
 interface MonitoringConfig {
     sampleRate: number;
@@ -37,7 +37,7 @@ class MonitoringService {
     }
 
     start(): void {
-        if (this.isMonitoring) return;
+        if (this.isMonitoring) {return;}
 
         this.isMonitoring = true;
         this.monitoringInterval = setInterval(() => {
@@ -53,7 +53,7 @@ class MonitoringService {
     }
 
     private checkMetrics(): void {
-        if (Math.random() > this.config.sampleRate) return;
+        if (Math.random() > this.config.sampleRate) {return;}
 
         const perfMetrics = performanceMonitor.getMetrics();
         const errorCount = errorTracker.getErrorCount();

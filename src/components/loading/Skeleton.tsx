@@ -1,6 +1,6 @@
 import React from 'react';
-import { Box } from '../layout/Box';
-import { useTheme } from '../../styles/theme';
+import { Box } from '@/design-system/Box';
+import { useTheme } from '@/components/loading/styles/theme';
 
 interface SkeletonProps {
   variant?: 'text' | 'circular' | 'rectangular';

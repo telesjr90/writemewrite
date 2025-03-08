@@ -1,5 +1,5 @@
 import React from 'react';
-import { NarrativeAnalysis } from '../../types/narrative';
+import { NarrativeAnalysis } from '@/components/narrative/types/narrative';
 import { LineChart, RadarChart } from 'react-chartjs-2';
 import { motion } from 'framer-motion';
 

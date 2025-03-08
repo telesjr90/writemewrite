@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 import * as tf from '@tensorflow/tfjs';
 
 interface ContextualPattern {
@@ -66,10 +66,10 @@ export class ContextAwarePatternMatcher {
     context: Record<string, any>
   ): Promise<PatternMatchResult | null> {
     const structuralMatch = this.checkStructuralMatch(pattern, beliefs, relations);
-    if (!structuralMatch) return null;
+    if (!structuralMatch) {return null;}
 
     const contextScore = this.calculateContextScore(pattern.context, context);
-    if (contextScore < 0.6) return null; // Minimum context relevance threshold
+    if (contextScore < 0.6) {return null;} // Minimum context relevance threshold
 
     return {
       patternId: pattern.id,
@@ -92,14 +92,14 @@ export class ContextAwarePatternMatcher {
   ): { nodes: string[]; relations: string[] } | null {
     // Implement subgraph isomorphism check
     const matchedNodes = this.findMatchingNodes(pattern, beliefs);
-    if (matchedNodes.length === 0) return null;
+    if (matchedNodes.length === 0) {return null;}
 
     const matchedRelations = this.findMatchingRelations(
       pattern,
       relations,
       matchedNodes
     );
-    if (matchedRelations.length === 0) return null;
+    if (matchedRelations.length === 0) {return null;}
 
     return { nodes: matchedNodes, relations: matchedRelations };
   }
@@ -185,7 +185,7 @@ export class ContextAwarePatternMatcher {
     pattern: ContextualPattern,
     context: Record<string, any>
   ): number {
-    if (!pattern.context.timeframe || !context.timeframe) return 0;
+    if (!pattern.context.timeframe || !context.timeframe) {return 0;}
     // Implement temporal relevance calculation
     return 0.8; // Placeholder
   }
@@ -194,7 +194,7 @@ export class ContextAwarePatternMatcher {
     pattern: ContextualPattern,
     context: Record<string, any>
   ): number {
-    if (!pattern.context.domain || !context.domain) return 0;
+    if (!pattern.context.domain || !context.domain) {return 0;}
     // Implement domain alignment calculation
     return 0.9; // Placeholder
   }
@@ -211,7 +211,7 @@ export class ContextAwarePatternMatcher {
     patternValue: any,
     contextValue: any
   ): boolean {
-    if (typeof patternValue !== typeof contextValue) return false;
+    if (typeof patternValue !== typeof contextValue) {return false;}
     if (typeof patternValue === 'number') {
       return Math.abs(patternValue - contextValue) < 0.2;
     }

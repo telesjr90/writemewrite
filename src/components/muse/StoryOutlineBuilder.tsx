@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { database } from '../../firebaseConfig';
-import { StoryOutline } from '../../types/storyOutline';
-import GuidedFrameworks from './GuidedFrameworks';
-import FeedbackDisplay from './FeedbackDisplay';
-import { analyzeOutline } from '../../utils/feedback';
-import { exportToPDF, exportToWord, exportToPlainText } from '../../utils/export';
+import { database } from '@/components/muse/firebaseConfig';
+import { StoryOutline } from '@/components/muse/types/storyOutline';
+import GuidedFrameworks from '@/components/muse/GuidedFrameworks';
+import FeedbackDisplay from '@/components/muse/FeedbackDisplay';
+import { analyzeOutline } from '@/components/muse/utils/feedback';
+import { exportToPDF, exportToWord, exportToPlainText } from '@/components/muse/utils/export';
 
 const StoryOutlineBuilder: React.FC = () => {
   const [title, setTitle] = useState('');

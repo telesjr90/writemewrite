@@ -1,5 +1,5 @@
 import { useEffect, useCallback, useState } from 'react';
-import { performanceMonitor } from '../utils/performance';
+import { performanceMonitor } from '@/hooks/utils/performance';
 
 interface PerformanceThresholds {
   apiLatency: number;

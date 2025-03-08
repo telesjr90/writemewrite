@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
-import { useOptimizedState } from '../../hooks/useOptimizedState';
-import { performanceMonitor } from '../../performance/monitor';
-import { logger } from '../../logging/config';
+import { useOptimizedState } from '@/components/narrative/hooks/useOptimizedState';
+import { performanceMonitor } from '@/components/narrative/performance/monitor';
+import { logger } from '@/components/narrative/logging/config';
 
 interface Pattern {
   id: string;

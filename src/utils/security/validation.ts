@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { BeliefSanitizationError, BeliefValidationError } from '../../errors/types';
+import { BeliefSanitizationError, BeliefValidationError } from '@/utils/security/errors/types';
 import DOMPurify from 'dompurify';
 
 /**

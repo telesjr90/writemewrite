@@ -1,4 +1,4 @@
-import { AnalysisResult } from './types';
+import { AnalysisResult } from '@/utils/analysis/types';
 
 export class AnalysisEngine {
   analyzeText(text: string): AnalysisResult {

@@ -3,7 +3,7 @@ import {
     ContentSuggestion,
     SuggestionContext,
     SuggestionPriorities
-} from '../types/contentSuggestion';
+} from '@/utils/types/contentSuggestion';
 
 export class ContentSuggestionGenerator {
     private contextAnalyzer: ContextAnalyzer;

@@ -1,5 +1,5 @@
 import DataLoader from 'dataloader';
-import { performanceMonitor } from '../performance/monitor';
+import { performanceMonitor } from '@/utils/graphql/performance/monitor';
 
 export interface BatchLoaderOptions<K, V> {
   maxBatchSize?: number;

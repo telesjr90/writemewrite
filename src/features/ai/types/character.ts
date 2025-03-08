@@ -1,8 +1,8 @@
 import type {
   Character as BaseCharacter,
   CharacterTrait,
-} from '../../analysis/types/character';
-import type { Mention } from './analysis';
+} from '@/features/ai/types/analysis/types/character';
+import type { Mention } from '@/features/ai/types/analysis';
 
 export interface DramaticaCharacter extends BaseCharacter {
   confidence: number;

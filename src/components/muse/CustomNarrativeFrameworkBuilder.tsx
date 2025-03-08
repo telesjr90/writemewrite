@@ -14,7 +14,7 @@ const CustomNarrativeFrameworkBuilder: React.FC = () => {
     };
 
     const onDragEnd = (result: any) => {
-        if (!result.destination) return;
+        if (!result.destination) {return;}
         const reorderedKeyPoints = Array.from(keyPoints);
         const [removed] = reorderedKeyPoints.splice(result.source.index, 1);
         reorderedKeyPoints.splice(result.destination.index, 0, removed);

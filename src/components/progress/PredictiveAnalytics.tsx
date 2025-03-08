@@ -40,7 +40,7 @@ export const PredictiveAnalytics: React.FC<PredictiveAnalyticsProps> = ({
   });
 
   const calculateEstimates = useCallback(() => {
-    if (historicalData.length === 0) return predictions;
+    if (historicalData.length === 0) {return predictions;}
 
     // Calculate average words per minute
     const totalWords = historicalData.reduce(

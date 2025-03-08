@@ -1,5 +1,5 @@
-import { logging } from '../../../services/logging';
-import { monitoring } from '../infrastructure/observability/monitoring';
+import { logging } from '@/services/services/logging';
+import { monitoring } from '@/services/infrastructure/observability/monitoring';
 
 export interface MetricDefinition {
   name: string;

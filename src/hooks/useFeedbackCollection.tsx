@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { useAnalytics } from './useAnalytics';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 interface FeedbackCollectionOptions {
   enabled?: boolean;
@@ -116,7 +116,7 @@ export function useFeedbackCollection({
   // Submit feedback
   const submitFeedback = useCallback(
     async (data: Omit<FeedbackData, 'id' | 'timestamp' | 'sessionId' | 'browser' | 'url'>) => {
-      if (!enabled) return;
+      if (!enabled) {return;}
 
       setIsSubmitting(true);
       setError(null);
@@ -280,7 +280,7 @@ export function useFeedbackCollection({
 
   // Initialize auto prompting
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled) {return;}
 
     const initialTimeout = setTimeout(() => {
       showFeedbackPrompt();

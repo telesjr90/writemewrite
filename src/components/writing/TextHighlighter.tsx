@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { HighlightInfo } from '../../types/writing';
+import { HighlightInfo } from '@/components/writing/types/writing';
 
 interface TextHighlighterProps {
   content: string;

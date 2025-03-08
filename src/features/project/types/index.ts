@@ -1,44 +1,63 @@
 export interface ProjectMetadata {
-  type: 'novel' | 'short_story' | 'screenplay';
-  genre?: string;
-  targetAudience?: string;
-  exportPreferences?: {
-    format?: string;
+  type: string;
+  genre: string;
+  targetAudience: string;
+  exportPreferences: {
+    format: string;
     template?: string;
-    settings?: Record<string, unknown>;
+    includeNotes?: boolean;
+    includeMeta?: boolean;
   };
 }
 
-export interface Project {
+export interface Collaborator {
+  id: string;
+  name: string;
+  email: string;
+  role: 'owner' | 'editor' | 'viewer';
+  avatarUrl?: string;
+  lastActive?: number;
+}
+
+export type ProjectPhase = 'planning' | 'writing' | 'editing' | 'reviewing' | 'published';
+
+export interface ProjectMilestone {
   id: string;
   title: string;
-  synopsis: string;
-  metadata: ProjectMetadata;
-  createdAt: number;
-  updatedAt: number;
-  lastModified: number;
-  wordCount: number;
-  chapterCount: number;
-  characterCount: number;
+  description?: string;
+  completed: boolean;
+  dueDate?: string;
+}
+
+export interface ProgressHistoryEntry {
+  date: string;
   progress: number;
-  isFavorite: boolean;
-  chapterStatuses?: Map<string, 'draft' | 'review' | 'complete'>;
-  documents: {
-    id: string;
-    title: string;
-    content: string;
-    createdAt: number;
-    updatedAt: number;
-  }[];
+  wordCount: number;
 }
 
 export interface ProjectData {
   title: string;
   synopsis: string;
-  type: ProjectMetadata['type'];
+  type?: string;
   genre?: string;
   targetAudience?: string;
   exportPreferences?: ProjectMetadata['exportPreferences'];
+}
+
+export interface Project extends Required<ProjectData> {
+  id: string;
+  createdAt: number;
+  updatedAt: number;
+  wordCount: number;
+  progress: number;
+  documents: Array<{
+    id: string;
+    title: string;
+    content: string;
+    createdAt: number;
+    updatedAt: number;
+    wordCount?: number;
+  }>;
 }
 
 export interface ProjectStats {
@@ -47,17 +66,56 @@ export interface ProjectStats {
   averageProgress: number;
 }
 
+export type SortField =
+  | 'title'
+  | 'lastModified'
+  | 'progress'
+  | 'wordCount'
+  | 'chapterCount'
+  | 'characterCount';
+export type SortOrder = 'asc' | 'desc';
+
 export interface ProjectFilters {
   type?: ProjectMetadata['type'];
   genre?: string;
   favoritesOnly: boolean;
-  sortBy: 'title' | 'lastModified' | 'progress' | 'wordCount';
-  sortDirection?: 'asc' | 'desc';
+  sortField: SortField;
+  sortOrder: SortOrder;
   search: string;
+  selectedIds: string[];
+}
+
+export interface ProjectSortConfig {
+  field: SortField;
+  order: SortOrder;
+}
+
+export interface ProjectSelectionState {
+  selectedIds: string[];
+  lastSelected?: string;
 }
 
 export interface ProjectError {
   code: string;
   message: string;
-  details?: Record<string, unknown>;
+  details?: unknown;
+}
+
+export interface ProjectTemplate {
+  id: string;
+  name: string;
+  description: string;
+  type: string;
+  genre?: string;
+  metadata: ProjectMetadata;
+  structure: {
+    folders: Array<{
+      name: string;
+      subFolders?: string[];
+      files?: Array<{
+        name: string;
+        content: string;
+      }>;
+    }>;
+  };
 }

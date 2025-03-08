@@ -10,7 +10,7 @@ import {
   Typography,
 } from '@mui/material';
 import React from 'react';
-import { Conflict } from '../../types/narrative';
+import { Conflict } from '@/features/analysis/components/narrative/types/narrative';
 
 interface ConflictAnalysisProps {
   conflicts: Conflict[];

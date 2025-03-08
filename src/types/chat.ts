@@ -1,4 +1,4 @@
-import type { AnalysisResult } from './analysis';
+import type { AnalysisResult } from '@/types/analysis';
 
 export type MessageType = 
     | 'text'

@@ -1,5 +1,5 @@
-import type { SyncConfig, SyncResult } from '../types/sync';
-import { SyncError, DeviceInfo, QueuedOperation } from '../types/sync';
+import type { SyncConfig, SyncResult } from '@/utils/types/sync';
+import { SyncError, DeviceInfo, QueuedOperation } from '@/utils/types/sync';
 
 class SyncService {
     private queue: QueuedOperation[] = [];

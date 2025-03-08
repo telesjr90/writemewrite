@@ -1,5 +1,5 @@
 import React from 'react';
-import { storyTemplates } from '../../types/storyTemplates';
+import { storyTemplates } from '@/components/muse/types/storyTemplates';
 
 const GuidedFrameworks: React.FC<{ onSelectTemplate: (template: any) => void }> = ({ onSelectTemplate }) => {
   return (

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { BeliefDetector } from '../services/BeliefDetector';
-import { BeliefDetectionOptions, BeliefAnalysisResult } from '../types/belief-system';
-import { selectAnalysisState } from '../store/analysis/selectors';
+import { BeliefDetector } from '@/hooks/services/BeliefDetector';
+import { BeliefDetectionOptions, BeliefAnalysisResult } from '@/hooks/types/belief-system';
+import { selectAnalysisState } from '@/hooks/store/analysis/selectors';
 import {
     setBeliefs,
     setBeliefNetwork,
@@ -11,7 +11,7 @@ import {
     setBeliefImpacts,
     setBeliefAnalysisStatus,
     setBeliefAnalysisError
-} from '../store/analysis/slice';
+} from '@/hooks/store/analysis/slice';
 
 // TODO: Replace with actual NLP model
 const mockNlpModel = {
@@ -81,7 +81,7 @@ export const useBeliefAnalysis = () => {
     }, [beliefDetector, dispatch]);
 
     const analyzeBeliefNetwork = useCallback(async () => {
-        if (!beliefs.length) return;
+        if (!beliefs.length) {return;}
 
         try {
             dispatch(setBeliefAnalysisStatus('loading'));
@@ -97,7 +97,7 @@ export const useBeliefAnalysis = () => {
     }, [beliefs, beliefDetector, dispatch]);
 
     const detectConflicts = useCallback(async () => {
-        if (!beliefNetwork) return;
+        if (!beliefNetwork) {return;}
 
         try {
             dispatch(setBeliefAnalysisStatus('loading'));
@@ -116,7 +116,7 @@ export const useBeliefAnalysis = () => {
         previousNetwork = beliefNetwork,
         currentNetwork = beliefNetwork
     ) => {
-        if (!previousNetwork || !currentNetwork) return;
+        if (!previousNetwork || !currentNetwork) {return;}
 
         try {
             dispatch(setBeliefAnalysisStatus('loading'));
@@ -137,7 +137,7 @@ export const useBeliefAnalysis = () => {
     const assessImpacts = useCallback(async (
         context: Parameters<typeof beliefDetector.assessImpact>[1]
     ) => {
-        if (!beliefs.length) return;
+        if (!beliefs.length) {return;}
 
         try {
             dispatch(setBeliefAnalysisStatus('loading'));

@@ -1,4 +1,4 @@
-import { BeliefNode, BeliefRelation } from '../../types/belief';
+import { BeliefNode, BeliefRelation } from '@/utils/analysis/types/belief';
 
 interface DomainContext {
   id: string;
@@ -37,7 +37,7 @@ export class CrossDomainMapper {
     // Compare beliefs across different domains
     for (const [sourceDomain, sourceBeliefs] of domainGroups.entries()) {
       for (const [targetDomain, targetBeliefs] of domainGroups.entries()) {
-        if (sourceDomain === targetDomain) continue;
+        if (sourceDomain === targetDomain) {continue;}
 
         const domainMappings = this.findCrossDomainConnections(
           sourceBeliefs,
@@ -126,7 +126,7 @@ export class CrossDomainMapper {
 
     while (currentDomain !== targetDomain) {
       const nextDomain = this.findNextDomainInPath(currentDomain, targetDomain);
-      if (!nextDomain || path.includes(nextDomain)) break;
+      if (!nextDomain || path.includes(nextDomain)) {break;}
       
       path.push(nextDomain);
       currentDomain = nextDomain;

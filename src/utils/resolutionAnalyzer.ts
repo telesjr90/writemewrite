@@ -3,9 +3,9 @@ import {
     Resolution,
     ResolutionPathway,
     ResolutionImpact
-} from '../types/resolutionAnalysis';
-import { EmotionAnalyzer } from './emotionAnalyzer';
-import { CharacterDevelopmentAnalyzer } from './characterDevelopmentAnalyzer';
+} from '@/utils/types/resolutionAnalysis';
+import { EmotionAnalyzer } from '@/utils/emotionAnalyzer';
+import { CharacterDevelopmentAnalyzer } from '@/utils/characterDevelopmentAnalyzer';
 
 export class ResolutionAnalyzer {
     private emotionAnalyzer: EmotionAnalyzer;
@@ -89,7 +89,7 @@ export class ResolutionAnalyzer {
     ): Promise<CharacterGrowthImpact[]> {
         return Promise.all(resolution.participants.map(async participant => {
             const character = characters.find(c => c.id === participant.characterId);
-            if (!character) return null;
+            if (!character) {return null;}
 
             const beforeState = await this.characterAnalyzer
                 .analyzeCharacterState(character, 'before_resolution');

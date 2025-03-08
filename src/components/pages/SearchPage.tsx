@@ -22,8 +22,7 @@ const SearchPage: React.FC = () => {
       id: '1',
       title: 'The Mysterious Stranger',
       type: 'character',
-      content:
-        'A tall figure emerged from the shadows, their face obscured by a dark hood...',
+      content: 'A tall figure emerged from the shadows, their face obscured by a dark hood...',
       location: 'Characters > Main Cast',
       lastEdited: '2024-01-15',
       matches: 3,
@@ -59,7 +58,9 @@ const SearchPage: React.FC = () => {
   };
 
   const highlightMatches = (text: string, query: string) => {
-    if (!query) return text;
+    if (!query) {
+      return text;
+    }
     const regex = new RegExp(`(${query})`, 'gi');
     return text.replace(regex, '<span class="highlight">$1</span>');
   };
@@ -76,9 +77,7 @@ const SearchPage: React.FC = () => {
         case 'relevance':
           return b.matches - a.matches;
         case 'date':
-          return (
-            new Date(b.lastEdited).getTime() - new Date(a.lastEdited).getTime()
-          );
+          return new Date(b.lastEdited).getTime() - new Date(a.lastEdited).getTime();
         case 'title':
           return a.title.localeCompare(b.title);
         default:
@@ -103,10 +102,7 @@ const SearchPage: React.FC = () => {
           />
         </div>
         <div className={styles.filters}>
-          <select
-            value={typeFilter}
-            onChange={e => setTypeFilter(e.target.value)}
-          >
+          <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)}>
             <option value="all">All Types</option>
             <option value="chapter">Chapters</option>
             <option value="character">Characters</option>

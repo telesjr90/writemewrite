@@ -1,5 +1,5 @@
-import { APIError } from './errors';
-import { makeAPICall } from './api';
+import { APIError } from '@/utils/errors';
+import { makeAPICall } from '@/utils/api';
 
 interface Edge {
     start: string;

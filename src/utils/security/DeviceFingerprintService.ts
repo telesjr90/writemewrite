@@ -1,5 +1,5 @@
 import { createHash } from 'crypto';
-import { performanceMonitor } from '../performance/monitor';
+import { performanceMonitor } from '@/utils/security/performance/monitor';
 
 export interface DeviceInfo {
   userAgent: string;

@@ -1,6 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { RootState } from '../store';
-import { AnalysisState } from './slice';
+import { RootState } from '@/store/analysis/store';
+import { AnalysisState } from '@/store/analysis/slice';
 
 export const selectAnalysisState = (state: RootState): AnalysisState => state.analysis;
 
